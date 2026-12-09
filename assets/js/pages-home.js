@@ -113,7 +113,7 @@
       let html = '<section class="car" data-carousel aria-roledescription="carousel" aria-label="中国风景轮播">' +
         '<div class="home-h1"><h1>中国旅行图鉴</h1><p>收录中国大陆 ' + index.length + ' 处值得专程前往的目的地，覆盖 ' + Object.keys(byProv).length + ' 个省级地区。</p></div>' +
         '<nav class="hero-top-nav" aria-label="首屏快捷导航">' +
-        '<a href="#/discover">发现</a><a href="#/planner">规划</a><a href="#/favorites">收藏</a>' +
+        '<a href="#/discover">发现</a><a href="#/map">地图</a><a href="#/planner">规划</a><a href="#/favorites">收藏</a>' +
         '<button type="button" data-open-qs aria-label="快速搜索目的地 (Ctrl+K)">快搜</button></nav>' +
         preload +
         '<div class="car-track">' + carSlides + '</div>' +
@@ -126,9 +126,10 @@
       /* —— 全宽磨砂页内导航 —— */
       html += '<header class="home-nav"><div class="home-nav-inner">' +
         '<div class="home-nav-left"><a class="brand" href="#/">中国旅行图鉴</a><span class="masthead-meta">CHINA TRAVEL ATLAS · ' + index.length + ' PLACES</span></div>' +
-        '<nav aria-label="主导航"><a href="#/" class="active">首页</a><a href="#/discover">发现</a><a href="#/planner">规划</a>' +
+        '<nav aria-label="主导航"><a href="#/" class="active">首页</a><a href="#/discover">发现</a><a href="#/map">地图</a><a href="#/planner">规划</a>' +
         '<a href="#/favorites">收藏<span class="nav-fav-badge" hidden aria-hidden="true"></span></a>' +
-        '<button type="button" class="nav-search-trigger" data-open-qs aria-label="快速搜索目的地 (Ctrl+K)">快搜 <kbd>Ctrl K</kbd></button></nav></div></header>';
+        '<button type="button" class="nav-search-trigger" data-open-qs aria-label="快速搜索目的地 (Ctrl+K)">快搜 <kbd>Ctrl K</kbd></button>' +
+        '<button type="button" class="theme-toggle-btn" data-toggle-theme aria-label="切换深色或浅色模式">☾</button></nav></div></header>';
 
       /* —— 首页探索指令栏（搜索 + 当季直达 + 行程规划入口） —— */
       const curSeason = currentSeasonId();

@@ -90,6 +90,36 @@
   }
  },
  {
+  "id": "mutianyu-great-wall",
+  "name": "慕田峪长城",
+  "province": "北京市",
+  "city": "北京市",
+  "district": "怀柔区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "hiking",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "明代万里长城精华段之一，敌楼密集且建筑形制罕见，两侧山峦植被茂密，相对游人从容，四季山色与雄关相映。",
+  "coverThumb": "assets/img/thumb/mutianyu-great-wall-1.jpg",
+  "coverFull": "assets/img/full/mutianyu-great-wall-1.jpg",
+  "shard": "b16-expansion10",
+  "location": {
+   "lat": 40.4319,
+   "lng": 116.5603,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "summer-palace",
   "name": "颐和园",
   "province": "北京市",
@@ -238,6 +268,36 @@
   "location": {
    "lat": 27.6602,
    "lng": 117.9462,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "mingsha-crescent-lake",
+  "name": "鸣沙山月牙泉",
+  "province": "甘肃省",
+  "city": "酒泉市",
+  "district": "敦煌市",
+  "type": "desert",
+  "themes": [
+   "grassland-desert",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "敦煌城南沙漠奇观，连绵沙山环抱一弯千年不涸的新月形清泉，泉畔古阁与金色沙脊在夕阳下呈现出极致丝路大漠美学。",
+  "coverThumb": "assets/img/thumb/mingsha-crescent-lake-1.jpg",
+  "coverFull": "assets/img/full/mingsha-crescent-lake-1.jpg",
+  "shard": "b16-expansion10",
+  "location": {
+   "lat": 40.0867,
+   "lng": 94.6694,
    "coordSystem": "WGS-84"
   }
  },
@@ -414,6 +474,37 @@
   "location": {
    "lat": 24.9176,
    "lng": 110.534,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "weizhou-island",
+  "name": "涠洲岛",
+  "province": "广西壮族自治区",
+  "city": "北海市",
+  "district": "海城区",
+  "type": "coastal",
+  "themes": [
+   "coastal",
+   "nature",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 2,
+   "max": 3
+  },
+  "summary": "北部湾海域中经海底火山喷发堆积而成的海岛，兼具鳄鱼山海蚀火山岩地貌、碧海礁石与热带海岛慢生活。",
+  "coverThumb": "assets/img/thumb/weizhou-island-1.jpg",
+  "coverFull": "assets/img/full/weizhou-island-1.jpg",
+  "shard": "b16-expansion10",
+  "location": {
+   "lat": 21.045,
+   "lng": 109.115,
    "coordSystem": "WGS-84"
   }
  },
@@ -657,6 +748,35 @@
   }
  },
  {
+  "id": "harbin-ice-snow-world",
+  "name": "哈尔滨冰雪大世界",
+  "province": "黑龙江省",
+  "city": "哈尔滨市",
+  "district": "松北区",
+  "type": "cultural",
+  "themes": [
+   "snow",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "以松花江天然采冰雕琢而成的超大型冰雪主题园区，每逢隆冬以晶莹冰建城堡与绚丽夜灯闻名全国。",
+  "coverThumb": "assets/img/thumb/harbin-ice-snow-world-1.jpg",
+  "coverFull": "assets/img/full/harbin-ice-snow-world-1.jpg",
+  "shard": "b16-expansion10",
+  "location": {
+   "lat": 45.7789,
+   "lng": 126.5578,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "harbin-central-street",
   "name": "哈尔滨中央大街",
   "province": "黑龙江省",
@@ -773,6 +893,36 @@
   "location": {
    "lat": 30.5471,
    "lng": 114.297,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "fenghuang-ancient-town",
+  "name": "凤凰古城",
+  "province": "湖南省",
+  "city": "湘西土家族苗族自治州",
+  "district": "凤凰县",
+  "type": "cultural",
+  "themes": [
+   "ancient-town",
+   "historic",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "沱江穿城而过的湘西历史古城，两岸临水吊脚楼错落排布，石板老街、跳岩与虹桥勾勒出浓郁苗族土家族风情。",
+  "coverThumb": "assets/img/thumb/fenghuang-ancient-town-1.jpg",
+  "coverFull": "assets/img/full/fenghuang-ancient-town-1.jpg",
+  "shard": "b16-expansion10",
+  "location": {
+   "lat": 27.9483,
+   "lng": 109.5992,
    "coordSystem": "WGS-84"
   }
  },
@@ -1404,6 +1554,36 @@
   }
  },
  {
+  "id": "mount-hua",
+  "name": "华山",
+  "province": "陕西省",
+  "city": "渭南市",
+  "district": "华阴市",
+  "type": "mountain",
+  "themes": [
+   "mountains",
+   "hiking",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "五岳之西岳，以花岗岩绝壁险峰著称，东、西、南、北、中五峰耸立，长空栈道与东峰日出展现奇险天下第一山气势。",
+  "coverThumb": "assets/img/thumb/mount-hua-1.jpg",
+  "coverFull": "assets/img/full/mount-hua-1.jpg",
+  "shard": "b16-expansion10",
+  "location": {
+   "lat": 34.4889,
+   "lng": 110.0894,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "terracotta-army",
   "name": "秦始皇帝陵博物院",
   "province": "陕西省",
@@ -1786,6 +1966,67 @@
   }
  },
  {
+  "id": "sayram-lake",
+  "name": "赛里木湖",
+  "province": "新疆维吾尔自治区",
+  "city": "博尔塔拉蒙古自治州",
+  "district": "博乐市",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "grassland-desert",
+   "photography"
+  ],
+  "bestSeasons": [
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "天山北坡海拔约2073米的高山冷水湖，湖水湛蓝通透，四周雪山松林与草原花海环绕，是大西洋暖湿气流最后眷顾的高原明珠。",
+  "coverThumb": "assets/img/thumb/sayram-lake-1.jpg",
+  "coverFull": "assets/img/full/sayram-lake-1.jpg",
+  "shard": "b16-expansion10",
+  "location": {
+   "lat": 44.5975,
+   "lng": 81.1678,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "tianshan-tianchi",
+  "name": "天山天池",
+  "province": "新疆维吾尔自治区",
+  "city": "昌吉回族自治州",
+  "district": "阜康市",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "mountains",
+   "snow",
+   "photography"
+  ],
+  "bestSeasons": [
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "坐落于天山博格达峰北坡半山腰的高山冰碛湖，以博格达雪峰为背景，湖畔云杉挺拔、碧水如镜，属世界自然遗产新疆天山组成部分。",
+  "coverThumb": "assets/img/thumb/tianshan-tianchi-1.jpg",
+  "coverFull": "assets/img/full/tianshan-tianchi-1.jpg",
+  "shard": "b16-expansion10",
+  "location": {
+   "lat": 43.8861,
+   "lng": 88.1322,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "dali-ancient-city",
   "name": "大理古城",
   "province": "云南省",
@@ -1846,6 +2087,38 @@
   }
  },
  {
+  "id": "yulong-snow-mountain",
+  "name": "玉龙雪山",
+  "province": "云南省",
+  "city": "丽江市",
+  "district": "玉龙纳西族自治县",
+  "type": "mountain",
+  "themes": [
+   "nature",
+   "mountains",
+   "snow",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "北半球纬度最南的现代海洋性冰川雪山，十三座雪峰连绵如银龙，山下蓝月谷与云杉坪相映成画。",
+  "coverThumb": "assets/img/thumb/yulong-snow-mountain-1.jpg",
+  "coverFull": "assets/img/full/yulong-snow-mountain-1.jpg",
+  "shard": "b16-expansion10",
+  "location": {
+   "lat": 27.1,
+   "lng": 100.1833,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "yuanyang-terraces",
   "name": "元阳梯田",
   "province": "云南省",
@@ -1902,6 +2175,36 @@
   "location": {
    "lat": 30.2439,
    "lng": 120.1341,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "mount-putuo",
+  "name": "普陀山",
+  "province": "浙江省",
+  "city": "舟山市",
+  "district": "普陀区",
+  "type": "coastal",
+  "themes": [
+   "coastal",
+   "historic",
+   "mountains"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "舟山群岛中的东海名山，山海相依、古刹林立，普济禅寺、南海观音与千步沙海滩共同构成海天佛国清幽画卷。",
+  "coverThumb": "assets/img/thumb/mount-putuo-1.jpg",
+  "coverFull": "assets/img/full/mount-putuo-1.jpg",
+  "shard": "b16-expansion10",
+  "location": {
+   "lat": 29.9928,
+   "lng": 122.3883,
    "coordSystem": "WGS-84"
   }
  },

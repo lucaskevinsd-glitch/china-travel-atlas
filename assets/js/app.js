@@ -2,6 +2,7 @@
   const NAV_ICONS = {
     home: '<svg class="nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
     discover: '<svg class="nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>',
+    map: '<svg class="nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>',
     planner: '<svg class="nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="3.5" y1="10" x2="20.5" y2="10"/></svg>',
     favorites: '<svg class="nav-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3.2 14.9 9.08 21.4 10.02 16.7 14.6 17.81 21.08 12 18.02 6.19 21.08 7.3 14.6 2.6 10.02 9.1 9.08 12 3.2"/></svg>',
   };
@@ -24,7 +25,8 @@
     ).join('') +
     '<button type="button" class="nav-search-trigger" id="open-quick-search" aria-label="快速搜索目的地 (Ctrl+K)">' +
     '<svg class="nav-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>' +
-    '<span>快搜</span><kbd>Ctrl K</kbd></button>';
+    '<span>快搜</span><kbd>Ctrl K</kbd></button>' +
+    '<button type="button" class="theme-toggle-btn" data-toggle-theme aria-label="切换深色或浅色模式">☾</button>';
     tabs.innerHTML = cfg.tabs.map(n =>
       '<a data-route="' + n.id + '" href="' + n.route + '"><span class="tab-icon">' +
       (NAV_ICONS[n.id] || n.icon) +
@@ -62,6 +64,7 @@
     syncBackTop();
     setupQuickSearch();
     setupCompareWidget();
+    setupThemeToggle();
     window.addEventListener('hashchange', CTA.router.render);
     try { await CTA.dataService.loadThemes(); } catch (e) { /* 主题标签加载失败时回退显示 id */ }
     CTA.router.render();
@@ -337,5 +340,29 @@
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) modal.hidden = true; });
     window.addEventListener('hashchange', () => { setTimeout(syncButtons, 80); });
+  }
+
+  /* B19：全站深色/浅色主题切换（暖黑曜石夜间主题，保存在 cta.theme.v1）。 */
+  function setupThemeToggle() {
+    function applyTheme(t) {
+      document.documentElement.dataset.theme = t;
+      document.querySelectorAll('[data-toggle-theme]').forEach(b => {
+        b.textContent = t === 'dark' ? '☀' : '☾';
+        b.setAttribute('aria-label', t === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+      });
+    }
+    let saved = null;
+    try { saved = localStorage.getItem('cta.theme.v1'); } catch (e) {}
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
+    document.addEventListener('click', e => {
+      if (!e.target.closest || !e.target.closest('[data-toggle-theme]')) return;
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('cta.theme.v1', next); } catch (err) {}
+      applyTheme(next);
+      CTA.ui.toast(next === 'dark' ? '已切换至深色夜间模式' : '已切换至浅色羊皮纸模式');
+    });
+    window.addEventListener('hashchange', () => {
+      setTimeout(() => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'), 50);
+    });
   }
 })();

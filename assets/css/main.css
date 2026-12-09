@@ -1041,3 +1041,77 @@ body.home-hero .feat-card img{width:170px;min-height:156px}
 .cmp-dl dd{margin:0;text-align:right;font-weight:600;color:var(--ink)}
 .cmp-sum{margin:4px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.6}
 .cmp-dialog-foot{margin-top:18px;display:flex;justify-content:flex-end}
+
+/* ================= B17 行程方案库 + 智能行前清单 + 杂志级打印样式 ================= */
+.saved-plans-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 18px;box-shadow:var(--shadow-sm)}
+.saved-plans-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.saved-plans-head h3{margin:0;font-size:17px}
+.saved-plans-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.saved-plan-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.saved-plan-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.saved-plan-info strong{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved-plan-info span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved-plan-acts{display:flex;gap:6px;flex:none}
+.saved-plan-acts button{min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--brand);font-size:12px;font-weight:600;cursor:pointer}
+.saved-plan-acts button:hover{border-color:var(--brand);background:#E9F2ED}
+.plan-save-btn{border-color:var(--accent);color:var(--accent-deep)}
+.plan-save-btn:hover{background:var(--warn-bg)}
+
+.plan-packing{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0;box-shadow:var(--shadow-sm)}
+.plan-packing-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.plan-packing-head h4{margin:0;font-size:16px;color:var(--ink)}
+.plan-packing-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 14px}
+.plan-packing-list label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);cursor:pointer;padding:6px 8px;border-radius:8px;transition:background var(--t-fast)}
+.plan-packing-list label:hover{background:var(--surface-2)}
+.plan-packing-list input{width:18px;height:18px;accent-color:var(--brand);margin:0;cursor:pointer}
+.plan-packing-list input:checked+span{text-decoration:line-through;color:var(--muted)}
+
+@media print{
+  .topbar,.bottom-tabs,.site-footer,.back-to-top,.cmp-bar,#plan-form,.pin-picker,#saved-plans-box,.plan-head-tools,.plan-actions,.plan-insert,.geo-reorder-actions{display:none !important}
+  body{background:#fff !important;color:#000 !important}
+  .plan-day,.plan-route-map,.plan-packing{break-inside:avoid;box-shadow:none !important;border-color:#ccc !important}
+}
+
+/* ================= B18 探索地图专页 (#/map) ================= */
+.map-controls{margin:0 0 18px;align-items:center}
+.map-stat-pill{padding:8px 16px;border-radius:999px;background:#E9F2ED;color:var(--brand);font-size:14px;font-weight:700;white-space:nowrap}
+.map-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
+.map-canvas-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow-sm)}
+.map-full-svg{min-height:360px}
+.map-pin{cursor:pointer}
+.map-pin circle{transition:r .18s ease,fill .18s ease}
+.map-preview-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-md)}
+.map-preview-img{display:block;aspect-ratio:16/10;overflow:hidden;background:#E7E2D4}
+.map-preview-img img{width:100%;height:100%;object-fit:cover;display:block}
+.map-preview-body{padding:18px 20px}
+.map-preview-body h2{margin:4px 0 8px;font-size:24px}
+.map-preview-body h2 a{color:var(--ink);text-decoration:none}
+.map-preview-body h2 a:hover{color:var(--brand)}
+.map-preview-seasons{margin:0 0 10px;font-size:13px;color:var(--brand);font-weight:700}
+.map-preview-sum{margin:0 0 16px;font-size:14px;color:var(--ink-soft);line-height:1.65}
+.map-preview-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.map-preview-acts .btn-ghost{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600}
+.map-preview-acts .fav-btn{margin:0}
+.map-nearby{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.map-nearby h4{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.map-nearby-chips{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:960px){
+  .map-layout{grid-template-columns:1fr}
+}
+
+/* ================= B19 暖黑曜石夜间模式 ([data-theme="dark"]) ================= */
+.theme-toggle-btn{min-width:36px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink);font-size:16px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color var(--t-fast),background var(--t-fast)}
+.theme-toggle-btn:hover{border-color:var(--brand);background:var(--surface)}
+[data-theme="dark"]{
+  --bg:#121715; --surface:#1A221F; --surface-2:#212B27; --ink:#ECE8DF; --muted:#9AA8A1; --ink-soft:#C5CFC9;
+  --brand:#4EB599; --brand-2:#56B4D3; --brand-ink:#0D1512; --accent:#E08A47; --accent-deep:#E69A5C;
+  --line:#2E3B36; --warn-bg:#2D2315; --warn-ink:#F2C48D; --err-bg:#331B1B; --err-ink:#F2A2A2;
+  --shadow-sm:0 1px 4px rgba(0,0,0,.35); --shadow-md:0 8px 24px rgba(0,0,0,.45); --shadow-lg:0 16px 40px rgba(0,0,0,.55);
+}
+[data-theme="dark"] .topbar,[data-theme="dark"] .home-nav,[data-theme="dark"] .bottom-tabs{background:rgba(20,27,24,.90);border-color:var(--line)}
+[data-theme="dark"] .top-nav a.active,[data-theme="dark"] .home-nav nav a.active,[data-theme="dark"] .plan-status,[data-theme="dark"] .plan-dayno,[data-theme="dark"] .map-stat-pill,[data-theme="dark"] .cmp-chip,[data-theme="dark"] .cmd-pill.is-now{background:rgba(78,181,153,.18);color:#7CE0C4}
+[data-theme="dark"] .filter-form input,[data-theme="dark"] .filter-form select,[data-theme="dark"] .pin-picker input[type="search"],[data-theme="dark"] .pin-row,[data-theme="dark"] .disc-sort select,[data-theme="dark"] .feat-card{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .china-atlas-svg{background:radial-gradient(circle at 58% 52%, #1E2824 0%, #141B18 100%)}
+[data-theme="dark"] .cmp-bar{background:rgba(26,34,31,.94)}
+[data-theme="dark"] .dest-card>.fav-btn{background:rgba(26,34,31,.88);color:var(--ink)}
+[data-theme="dark"] .gallery-prev,[data-theme="dark"] .gallery-next{background:rgba(26,34,31,.86);color:var(--ink)}

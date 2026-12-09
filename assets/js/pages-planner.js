@@ -27,6 +27,7 @@
       '<div id="pin-list"></div>' +
       '<p id="pin-count" class="muted pin-count-line"></p>' +
       '</section>' +
+      '<div id="saved-plans-box"></div>' +
       '<div id="plan-result"></div>';
     const result = el.querySelector('#plan-result');
     let index = [];
@@ -386,11 +387,61 @@
       });
       return lines.join('\n');
     }
+    function renderSavedPlansBox() {
+      const box = el.querySelector('#saved-plans-box');
+      if (!box || !CTA.store || typeof CTA.store.getSavedPlans !== 'function') return;
+      const list = CTA.store.getSavedPlans();
+      if (!list.length) { box.innerHTML = ''; return; }
+      box.innerHTML =
+        '<section class="saved-plans-box" aria-label="已保存的行程方案">' +
+        '<div class="saved-plans-head"><h3>我的行程方案库（' + list.length + '）</h3><span class="muted">保存在本机浏览器，点击一键载入</span></div>' +
+        '<div class="saved-plans-grid">' + list.map(sp => {
+          const days = (sp.plan && sp.plan.itinerary) ? sp.plan.itinerary.length : 0;
+          const uniq = new Set(((sp.plan && sp.plan.itinerary) || []).map(d => d.destinationName));
+          return '<div class="saved-plan-card"><div class="saved-plan-info"><strong>' + esc(sp.name) + '</strong>' +
+            '<span>' + days + ' 天 · ' + Array.from(uniq).slice(0, 3).map(esc).join(' / ') + '</span></div>' +
+            '<div class="saved-plan-acts"><button type="button" data-load-plan="' + esc(sp.id) + '">载入</button>' +
+            '<button type="button" data-del-plan="' + esc(sp.id) + '" aria-label="删除方案">✕</button></div></div>';
+        }).join('') + '</div></section>';
+    }
+    /* B17：根据行程中真实目的地的主题、省份与季节生成实用行前清单（无虚构数据）。 */
+    function buildPackingItems(days) {
+      const items = ['身份证 / 有效证件', '手机充电器与充电宝', '常用个人药品与创可贴'];
+      const entries = (days || []).map(d => index.find(x => x.id === d.destinationId)).filter(Boolean);
+      const hasTheme = t => entries.some(d => (d.themes || []).indexOf(t) !== -1);
+      const hasHighAlt = entries.some(d => d.province === '西藏自治区' || d.province === '青海省' || d.id === 'daocheng-yading' || d.id === 'yulong-snow-mountain');
+      const hasWinter = entries.some(d => (d.bestSeasons || []).length === 1 && d.bestSeasons[0] === 'winter') || hasTheme('snow');
+      if (hasTheme('hiking') || hasTheme('mountain')) items.push('防滑徒步鞋', '轻便冲锋衣或折叠雨具');
+      if (hasTheme('coastal')) items.push('高倍防晒霜与遮阳帽', '泳衣与涉水凉鞋');
+      if (hasTheme('grassland-desert')) items.push('防风沙面巾与墨镜', '保湿护肤品与唇膏');
+      if (hasHighAlt) items.push('高原防晒与保温水杯', '保暖外套（应对高原昼夜温差）');
+      if (hasWinter) items.push('加厚羽绒服与防风手套', '暖宝宝与防滑保暖鞋');
+      if (hasTheme('photography')) items.push('相机备用电池与存储卡');
+      return Array.from(new Set(items));
+    }
+    function renderPackingHtml(plan) {
+      const days = plan.itinerary || [];
+      if (!days.length) return '';
+      const sig = planSignature(plan);
+      const items = buildPackingItems(days);
+      const checked = (CTA.store && typeof CTA.store.getPackingChecked === 'function') ? CTA.store.getPackingChecked(sig) : [];
+      const doneCnt = items.filter(it => checked.indexOf(it) !== -1).length;
+      return '<section class="plan-packing" aria-label="智能行前清单">' +
+        '<div class="plan-packing-head"><h4>智能行前准备清单</h4><span class="muted">根据行程目的地特点自动生成 · 已准备 ' + doneCnt + ' / ' + items.length + ' 项</span></div>' +
+        '<ul class="plan-packing-list">' + items.map(it => {
+          const on = checked.indexOf(it) !== -1;
+          return '<li><label><input type="checkbox" data-pack-item="' + esc(it) + '"' + (on ? ' checked' : '') + '><span>' + esc(it) + '</span></label></li>';
+        }).join('') + '</ul></section>';
+    }
     function renderPlan(plan, savedText, errorCode) {
       if (savedText) lastSavedText = savedText;
       const days = plan.itinerary || [];
       let html = '<div class="plan-result-head"><h3>行程草案（' + days.length + ' 天，自 ' + esc(plan.startDate) + '）</h3>' +
-        (days.length ? '<div class="plan-head-tools"><button type="button" class="btn-ghost plan-copy-btn" data-act="copy-plan">复制行程文本</button><button type="button" class="btn-ghost plan-clear-btn" data-act="clear-draft">清空草案</button></div>' : '') + '</div>';
+        (days.length ? '<div class="plan-head-tools">' +
+          '<button type="button" class="btn-ghost plan-save-btn" data-act="save-named">保存为方案</button>' +
+          '<button type="button" class="btn-ghost plan-copy-btn" data-act="copy-plan">复制行程文本</button>' +
+          '<button type="button" class="btn-ghost" data-act="print-plan">打印行程</button>' +
+          '<button type="button" class="btn-ghost plan-clear-btn" data-act="clear-draft">清空草案</button></div>' : '') + '</div>';
       /* C2-A：计划短于所选天数时说明原因（候选池与已指定目的地的建议天数之和不足，不超 max 凑数）。 */
       if (plan.shortfall) html += '<p class="muted">已指定目的地与符合条件的目的地共可安排 ' + plan.shortfall.plannedDays + ' 天，少于所选 ' + plan.shortfall.requestedDays + ' 天（每个指定目的地不超过建议停留天数）。可减少天数，或放宽主题/季节筛选。</p>';
       /* C2-B-1：单点连住替代说明——符合条件的多个目的地相距较远时，改为单点连续游玩以避免长距离转移。 */
@@ -479,6 +530,7 @@
           '<div class="plan-insert"><label>末尾新增一天<select id="add-end-select" aria-label="末尾新增一天的目的地">' + destOptions('') + '</select></label>' +
           '<button type="button" data-act="add-end">新增一天</button></div>';
       }
+      html += renderPackingHtml(plan);
       html += '<p class="muted">草案已保存在本机，可在收藏页外随时回此页查看。距离为目的地之间的直线距离，不等于实际道路距离。</p>';
       result.innerHTML = html;
     }
@@ -508,6 +560,18 @@
       if (!btn || !currentPlan) return;
       const act = btn.getAttribute('data-act');
       const i = parseInt(btn.getAttribute('data-i'), 10);
+      if (act === 'save-named') {
+        const firstDest = (currentPlan.itinerary && currentPlan.itinerary[0]) ? currentPlan.itinerary[0].destinationName : '中国';
+        const defName = firstDest + '等 ' + (currentPlan.itinerary ? currentPlan.itinerary.length : 0) + ' 日游';
+        const ok = CTA.store && CTA.store.saveNamedPlan && CTA.store.saveNamedPlan(defName, currentPlan);
+        if (ok) { renderSavedPlansBox(); CTA.ui.toast('已保存到方案库：「' + defName + '」'); }
+        else CTA.ui.toast('保存方案失败');
+        return;
+      }
+      if (act === 'print-plan') {
+        window.print();
+        return;
+      }
       if (act === 'clear-draft') {
         CTA.store.setPlanDraft(null);
         currentPlan = null;
@@ -592,6 +656,41 @@
       saveEdited(plan);
     });
 
+    result.addEventListener('change', function (e) {
+      const cb = e.target.closest && e.target.closest('[data-pack-item]');
+      if (!cb || !currentPlan) return;
+      if (CTA.store && typeof CTA.store.togglePackingItem === 'function') {
+        CTA.store.togglePackingItem(planSignature(currentPlan), cb.getAttribute('data-pack-item'));
+        const headSpan = result.querySelector('.plan-packing-head .muted');
+        const allCbs = result.querySelectorAll('[data-pack-item]');
+        const done = Array.from(allCbs).filter(x => x.checked).length;
+        if (headSpan) headSpan.textContent = '根据行程目的地特点自动生成 · 已准备 ' + done + ' / ' + allCbs.length + ' 项';
+      }
+    });
+    const savedBox = el.querySelector('#saved-plans-box');
+    if (savedBox) {
+      savedBox.addEventListener('click', function (e) {
+        const loadBtn = e.target.closest('[data-load-plan]');
+        if (loadBtn) {
+          const id = loadBtn.getAttribute('data-load-plan');
+          const hit = CTA.store.getSavedPlans().find(x => x.id === id);
+          if (hit && hit.plan) {
+            currentPlan = hit.plan;
+            CTA.store.setPlanDraft({ savedAt: new Date().toISOString(), plan: hit.plan });
+            renderPlan(hit.plan, '已载入方案「' + hit.name + '」', null);
+            CTA.ui.toast('已载入方案：' + hit.name);
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-plan]');
+        if (delBtn) {
+          CTA.store.deleteSavedPlan(delBtn.getAttribute('data-del-plan'));
+          renderSavedPlansBox();
+          CTA.ui.toast('已删除该保存方案');
+        }
+      });
+    }
+    renderSavedPlansBox();
     const draft = CTA.store.getPlanDraft();
     if (draft && draft.plan && draft.plan.ok && Array.isArray(draft.plan.itinerary)) {
       currentPlan = draft.plan;

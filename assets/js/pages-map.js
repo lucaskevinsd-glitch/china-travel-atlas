@@ -1,0 +1,154 @@
+/* B18：交互式中国旅行图鉴探索地图专页（#/map）
+ * 纯 SVG + 真实 WGS-84 经纬度坐标，零外部地图密钥、100% 离线可用。
+ * 支持按地理大区 / 主题 / 季节实时筛选全部 75 处目的地，点击坐标点即刻预览图文卡片与 300km 邻近联动。 */
+(function () {
+  window.CTA = window.CTA || {};
+  CTA.pages = CTA.pages || {};
+  const REGIONS = [
+    { id: '', label: '全国 7 区', provs: null },
+    { id: 'east', label: '华东', provs: ['浙江省', '江苏省', '上海市', '安徽省', '福建省', '江西省', '山东省'] },
+    { id: 'southwest', label: '西南', provs: ['四川省', '云南省', '贵州省', '重庆市', '西藏自治区'] },
+    { id: 'north', label: '华北', provs: ['北京市', '天津市', '河北省', '山西省', '内蒙古自治区'] },
+    { id: 'northwest', label: '西北', provs: ['陕西省', '甘肃省', '青海省', '宁夏回族自治区', '新疆维吾尔自治区'] },
+    { id: 'south', label: '华南', provs: ['广东省', '广西壮族自治区', '海南省'] },
+    { id: 'central', label: '华中', provs: ['河南省', '湖北省', '湖南省'] },
+    { id: 'northeast', label: '东北', provs: ['辽宁省', '吉林省', '黑龙江省'] },
+  ];
+
+  function project(lat, lng) {
+    const x = 44 + ((lng - 73) / (135 - 73)) * 632;
+    const y = 446 - ((lat - 18) / (54 - 18)) * 400;
+    return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+  }
+
+  CTA.pages.map = async function (el) {
+    const esc = CTA.ui.esc;
+    el.innerHTML =
+      '<div class="page-head"><p class="kicker">Atlas Map · 图鉴地图</p><h1>中国旅行图鉴地图</h1>' +
+      '<p class="page-lede">按真实 WGS-84 经纬度浏览全国目的地分布，按区域、主题与季节筛选，点击坐标点即刻查看详情与周边联动。</p></div>' +
+      '<div class="map-controls filter-form">' +
+      '<label>地理区域<select id="map-region">' + REGIONS.map(r => '<option value="' + r.id + '">' + r.label + '</option>').join('') + '</select></label>' +
+      '<label>旅行主题<select id="map-theme"><option value="">全部主题</option></select></label>' +
+      '<label>适宜季节<select id="map-season"><option value="">不限季节</option><option value="spring">春季</option><option value="summer">夏季</option><option value="autumn">秋季</option><option value="winter">冬季</option></select></label>' +
+      '<div class="map-stat-pill" id="map-count">加载中…</div></div>' +
+      '<div class="map-layout">' +
+      '<div class="map-canvas-card"><div id="map-svg-host"></div><p class="atlas-map-tip" id="map-hover-tip">点击任意橙色坐标点查看目的地详情与 300km 内邻近景点。</p></div>' +
+      '<aside class="map-preview-panel" id="map-preview" aria-label="目的地预览"></aside></div>';
+
+    let index = [];
+    try {
+      const [idx, themesDoc] = await Promise.all([CTA.dataService.loadIndex(), CTA.dataService.loadThemes()]);
+      index = idx.filter(d => d.location && typeof d.location.lat === 'number');
+      const tSel = el.querySelector('#map-theme');
+      (themesDoc.themes || []).forEach(t => {
+        const o = document.createElement('option');
+        o.value = t.id; o.textContent = t.label;
+        tSel.appendChild(o);
+      });
+    } catch (e) {
+      el.querySelector('#map-svg-host').innerHTML = CTA.ui.errorBox('DATA_LOAD_FAILED');
+      return;
+    }
+
+    let activeId = index.some(x => x.id === 'west-lake-hangzhou') ? 'west-lake-hangzhou' : (index[0] ? index[0].id : null);
+    const regSel = el.querySelector('#map-region');
+    const themeSel = el.querySelector('#map-theme');
+    const seasonSel = el.querySelector('#map-season');
+    const countEl = el.querySelector('#map-count');
+    const svgHost = el.querySelector('#map-svg-host');
+    const previewEl = el.querySelector('#map-preview');
+    const tipEl = el.querySelector('#map-hover-tip');
+
+    function filteredList() {
+      const reg = REGIONS.find(r => r.id === regSel.value);
+      const th = themeSel.value;
+      const se = seasonSel.value;
+      return index.filter(d => {
+        if (reg && reg.provs && reg.provs.indexOf(d.province) === -1) return false;
+        if (th && (d.themes || []).indexOf(th) === -1) return false;
+        if (se && (d.bestSeasons || []).indexOf(se) === -1) return false;
+        return true;
+      });
+    }
+
+    function renderPreview(d) {
+      if (!d) {
+        previewEl.innerHTML = '<div class="empty-state"><p class="empty-title">暂无匹配目的地</p><p class="empty-hint">试试放宽区域、主题或季节筛选条件。</p></div>';
+        return;
+      }
+      const fav = CTA.store.isFavorite(d.id);
+      const place = d.province + (d.city && d.city !== d.province ? ' · ' + d.city : '');
+      const seasons = (d.bestSeasons || []).map(s => CTA.ui.seasonLabel(s)).join(' / ') || '四季皆宜';
+      const days = d.suggestedDays ? d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天' : '';
+      let nearbyHtml = '';
+      if (CTA.plannerGeo) {
+        const near = index.filter(x => x.id !== d.id).map(x => ({
+          d: x, km: Math.round(CTA.plannerGeo.haversineKm(d.location, x.location) || 99999)
+        })).filter(x => x.km <= 300).sort((a, b) => a.km - b.km).slice(0, 4);
+        if (near.length) {
+          nearbyHtml = '<div class="map-nearby"><h4>300km 内顺路景点</h4><div class="map-nearby-chips">' +
+            near.map(n => '<button type="button" class="cmd-pill" data-pick-dest="' + esc(n.d.id) + '">' + esc(n.d.name) + ' · ' + n.km + 'km</button>').join('') +
+            '</div></div>';
+        }
+      }
+      previewEl.innerHTML =
+        '<article class="map-preview-card">' +
+        '<a class="map-preview-img" href="#/dest/' + encodeURIComponent(d.id) + '">' +
+        '<img src="' + esc(d.coverThumb || d.coverFull) + '" alt="' + esc(d.name) + '" decoding="async" onerror="CTA.imgErr(this,\'card\')"></a>' +
+        '<div class="map-preview-body">' +
+        '<p class="lucky-meta">' + esc(place) + (days ? ' · 建议 ' + esc(days) : '') + '</p>' +
+        '<h2><a href="#/dest/' + encodeURIComponent(d.id) + '">' + esc(d.name) + '</a></h2>' +
+        '<p class="map-preview-seasons">适游季节：' + esc(seasons) + '</p>' +
+        '<p class="map-preview-sum">' + esc(d.summary || '') + '</p>' +
+        '<div class="map-preview-acts">' +
+        '<a class="btn" href="#/dest/' + encodeURIComponent(d.id) + '">查看详情</a>' +
+        '<a class="btn-ghost" href="#/planner?dest=' + encodeURIComponent(d.id) + '">加入规划</a>' +
+        '<button type="button" class="fav-btn" data-fav="' + esc(d.id) + '" aria-pressed="' + fav + '">' + (fav ? '⭐ 已收藏' : '☆ 收藏') + '</button>' +
+        '</div>' + nearbyHtml + '</div></article>';
+    }
+
+    function renderMap() {
+      const list = filteredList();
+      countEl.textContent = '已显示 ' + list.length + ' / ' + index.length + ' 处';
+      if (list.length && !list.some(x => x.id === activeId)) activeId = list[0].id;
+      if (!list.length) activeId = null;
+      const activeDest = list.find(x => x.id === activeId) || null;
+      const listIds = new Set(list.map(x => x.id));
+      const W = 720, H = 480;
+      const grid = [85, 100, 115, 130].map(lng => {
+        const p = project(36, lng);
+        return '<line x1="' + p.x + '" y1="22" x2="' + p.x + '" y2="458" stroke="var(--line)" stroke-width="0.7" stroke-dasharray="3 4"/>';
+      }).join('') + [25, 35, 45].map(lat => {
+        const p = project(lat, 100);
+        return '<line x1="22" y1="' + p.y + '" x2="698" y2="' + p.y + '" stroke="var(--line)" stroke-width="0.7" stroke-dasharray="3 4"/>';
+      }).join('');
+      const dots = index.map(d => {
+        const p = project(d.location.lat, d.location.lng);
+        const on = listIds.has(d.id);
+        const sel = d.id === activeId;
+        return '<g class="map-pin' + (on ? ' is-on' : '') + (sel ? ' is-sel' : '') + '" data-pick-dest="' + esc(d.id) + '" data-tip="' + esc(d.name + ' · ' + d.province) + '" tabindex="' + (on ? '0' : '-1') + '" role="button" aria-label="' + esc(d.name) + '">' +
+          (sel ? '<circle cx="' + p.x + '" cy="' + p.y + '" r="13" fill="rgba(31,92,77,.18)" stroke="var(--brand)" stroke-width="1.5"/>' : '') +
+          '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (sel ? 7 : (on ? 5.2 : 3.2)) + '" fill="' + (sel ? 'var(--brand)' : (on ? 'var(--accent)' : '#9BA9A2')) + '" stroke="#FFFFFF" stroke-width="' + (sel ? 2 : 1.3) + '"/>' +
+          (sel ? '<text x="' + p.x + '" y="' + (p.y - 16) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">' + esc(d.name) + '</text>' : '') +
+          '<title>' + esc(d.name) + '（' + esc(d.province) + '）</title></g>';
+      }).join('');
+      svgHost.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="china-atlas-svg map-full-svg" role="img" aria-label="中国目的地坐标分布图">' +
+        grid + '<text x="690" y="28" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted)">N ↑ · WGS-84 · ' + list.length + ' 处</text>' +
+        dots + '</svg>';
+      renderPreview(activeDest);
+    }
+
+    [regSel, themeSel, seasonSel].forEach(s => s.addEventListener('change', renderMap));
+    el.addEventListener('click', e => {
+      const pin = e.target.closest('[data-pick-dest]');
+      if (!pin) return;
+      activeId = pin.getAttribute('data-pick-dest');
+      renderMap();
+    });
+    svgHost.addEventListener('mouseover', e => {
+      const pin = e.target.closest('[data-tip]');
+      if (pin && tipEl) tipEl.textContent = pin.getAttribute('data-tip') + '（点击锁定预览）';
+    });
+    renderMap();
+  };
+})();

@@ -58,6 +58,49 @@
     clearRecent() {
       try { localStorage.removeItem('cta.recent.v1'); } catch (e) {}
     },
+    /* B17：多行程方案库（独立键 cta.savedPlans.v1，最多 8 套）与行前清单勾选（cta.packing.v1）。 */
+    getSavedPlans() {
+      try {
+        const raw = localStorage.getItem('cta.savedPlans.v1');
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter(x => x && x.id && x.plan) : [];
+      } catch (e) { return []; }
+    },
+    saveNamedPlan(name, plan) {
+      if (!plan || !plan.ok) return false;
+      try {
+        const list = this.getSavedPlans();
+        const item = { id: 'p_' + Date.now().toString(36), name: String(name || '').trim() || ('行程方案 ' + (list.length + 1)), savedAt: new Date().toISOString(), plan };
+        list.unshift(item);
+        localStorage.setItem('cta.savedPlans.v1', JSON.stringify(list.slice(0, 8)));
+        return true;
+      } catch (e) { return false; }
+    },
+    deleteSavedPlan(id) {
+      try {
+        const next = this.getSavedPlans().filter(x => x.id !== id);
+        localStorage.setItem('cta.savedPlans.v1', JSON.stringify(next));
+      } catch (e) {}
+    },
+    getPackingChecked(sig) {
+      try {
+        const raw = localStorage.getItem('cta.packing.v1');
+        const map = raw ? JSON.parse(raw) : {};
+        return Array.isArray(map[sig]) ? map[sig] : [];
+      } catch (e) { return []; }
+    },
+    togglePackingItem(sig, item) {
+      try {
+        const raw = localStorage.getItem('cta.packing.v1');
+        const map = raw ? JSON.parse(raw) : {};
+        const cur = Array.isArray(map[sig]) ? map[sig] : [];
+        const i = cur.indexOf(item);
+        if (i === -1) cur.push(item); else cur.splice(i, 1);
+        map[sig] = cur;
+        localStorage.setItem('cta.packing.v1', JSON.stringify(map));
+        return cur;
+      } catch (e) { return []; }
+    },
     _resetForTest() { state = emptyState(); save(); },
   };
 })();

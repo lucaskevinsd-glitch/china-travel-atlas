@@ -21,6 +21,7 @@
   const ROUTE_TITLES = {
     home: 'China Travel Atlas · 中国旅行图鉴',
     discover: '发现目的地 · 中国旅行图鉴',
+    map: '图鉴地图 · 中国旅行图鉴',
     planner: '旅行规划 · 中国旅行图鉴',
     favorites: '我的收藏 · 中国旅行图鉴',
     credits: '摄影版权 · 中国旅行图鉴',
@@ -43,6 +44,7 @@
     try {
       if (parts.length === 0) { setActive('home'); await CTA.pages.home(main); titleKey = 'home'; }
       else if (parts[0] === 'discover') { setActive('discover'); await CTA.pages.discover(main, params); titleKey = 'discover'; }
+      else if (parts[0] === 'map') { setActive('map'); await CTA.pages.map(main, params); titleKey = 'map'; }
       else if (parts[0] === 'dest' && parts[1]) { setActive('discover'); await CTA.pages.detail(main, { id: decodeURIComponent(parts[1]) }); titleKey = 'detail'; }
       else if (parts[0] === 'planner') { setActive('planner'); await CTA.pages.planner(main, params); titleKey = 'planner'; }
       else if (parts[0] === 'favorites') { setActive('favorites'); await CTA.pages.favorites(main); titleKey = 'favorites'; }

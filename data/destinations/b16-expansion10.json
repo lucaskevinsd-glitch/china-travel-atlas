@@ -1,0 +1,655 @@
+[
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "yulong-snow-mountain",
+    "name": "玉龙雪山",
+    "province": "云南省",
+    "city": "丽江市",
+    "district": "玉龙纳西族自治县",
+    "adcode": "530721",
+    "location": {
+      "lat": 27.1,
+      "lng": 100.1833,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "nature",
+      "mountains",
+      "snow",
+      "photography"
+    ],
+    "summary": "北半球纬度最南的现代海洋性冰川雪山，十三座雪峰连绵如银龙，山下蓝月谷与云杉坪相映成画。",
+    "highlights": [
+      "冰川公园索道登临雪线观景",
+      "蓝月谷碧蓝阶梯水潭与雪峰倒影",
+      "云杉坪高山草甸与原始冷杉林"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "雪山观景",
+      "蓝月谷漫步",
+      "高原摄影"
+    ],
+    "transportNotes": "距丽江古城约25公里，可乘101路雪山专线公交、包车或跟团前往景区游客中心。",
+    "seasonNotes": "冬春积雪最为丰厚、晴日能见度高；海拔较高，游览需防寒并循序渐进。",
+    "images": [
+      {
+        "src": "assets/img/full/yulong-snow-mountain-1.jpg",
+        "thumb": "assets/img/thumb/yulong-snow-mountain-1.jpg",
+        "alt": "丽江玉龙雪山连绵雪峰与高原晴空",
+        "credit": "Colin W / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gondolas,_Jade_Dragon_Snow_Mountain,_near_Lijiang_-_panoramio.jpg"
+      },
+      {
+        "src": "assets/img/full/yulong-snow-mountain-2.jpg",
+        "thumb": "assets/img/thumb/yulong-snow-mountain-2.jpg",
+        "alt": "玉龙雪山冰川山脊与云雾景观",
+        "credit": "ChiralJon / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jade_Dragon_Snow_Mountain,_China.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：玉龙雪山",
+      "url": "https://zh.wikipedia.org/wiki/%E7%8E%89%E9%BE%99%E9%9B%AA%E5%B1%B1",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "harbin-ice-snow-world",
+    "name": "哈尔滨冰雪大世界",
+    "province": "黑龙江省",
+    "city": "哈尔滨市",
+    "district": "松北区",
+    "adcode": "230109",
+    "location": {
+      "lat": 45.7789,
+      "lng": 126.5578,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "snow",
+      "family",
+      "photography"
+    ],
+    "summary": "以松花江天然采冰雕琢而成的超大型冰雪主题园区，每逢隆冬以晶莹冰建城堡与绚丽夜灯闻名全国。",
+    "highlights": [
+      "巨型松花江天然冰雕建筑群",
+      "入夜后的梦幻冰灯夜景",
+      "超长冰滑梯与冰雪娱乐体验"
+    ],
+    "bestSeasons": [
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "夜游冰雕建筑",
+      "冰雪滑梯体验",
+      "冬夜灯光摄影"
+    ],
+    "transportNotes": "可乘哈尔滨地铁2号线直达冰雪大世界站，出站即达园区入口。",
+    "seasonNotes": "仅冬季开放（通常12月下旬至次年2月中下旬），气温常在零下二十度以下，务必做好极寒保暖。",
+    "images": [
+      {
+        "src": "assets/img/full/harbin-ice-snow-world-1.jpg",
+        "thumb": "assets/img/thumb/harbin-ice-snow-world-1.jpg",
+        "alt": "哈尔滨冰雪大世界璀璨冰雕建筑群夜景",
+        "credit": "Rincewind42 from China / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_church_of_snow,_Harbin_International_Ice_and_Snow_Sculpture_Festival_(3237690883).jpg"
+      },
+      {
+        "src": "assets/img/full/harbin-ice-snow-world-2.jpg",
+        "thumb": "assets/img/thumb/harbin-ice-snow-world-2.jpg",
+        "alt": "哈尔滨冰雪大世界晶莹冰塔与彩灯景观",
+        "credit": "Rincewind42 from China / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Finnish_folk_tales,_Harbin_International_Ice_and_Snow_Sculpture_Festival_(3237645849).jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：哈尔滨冰雪大世界",
+      "url": "https://zh.wikipedia.org/wiki/%E5%93%88%E5%B0%94%E6%BB%A8%E5%86%B0%E9%9B%AA%E5%A4%A7%E4%B8%96%E7%95%8C",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "sayram-lake",
+    "name": "赛里木湖",
+    "province": "新疆维吾尔自治区",
+    "city": "博尔塔拉蒙古自治州",
+    "district": "博乐市",
+    "adcode": "652701",
+    "location": {
+      "lat": 44.5975,
+      "lng": 81.1678,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "grassland-desert",
+      "photography"
+    ],
+    "summary": "天山北坡海拔约2073米的高山冷水湖，湖水湛蓝通透，四周雪山松林与草原花海环绕，是大西洋暖湿气流最后眷顾的高原明珠。",
+    "highlights": [
+      "90公里环湖公路自驾观景",
+      "初夏湖畔野花草甸与天鹅栖息",
+      "雪山倒映湛蓝湖面的高原画卷"
+    ],
+    "bestSeasons": [
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "环湖自驾",
+      "草原花海摄影",
+      "湖岸露营观星"
+    ],
+    "transportNotes": "位于连霍高速沿线，常从伊宁或乌鲁木齐自驾、包车前往，距果子沟大桥极近。",
+    "seasonNotes": "6–7月湖畔山花烂漫，9月秋色澄澈；湖区风大温差显著，四季均需备防风外套。",
+    "images": [
+      {
+        "src": "assets/img/full/sayram-lake-1.jpg",
+        "thumb": "assets/img/thumb/sayram-lake-1.jpg",
+        "alt": "新疆赛里木湖湛蓝湖面与远处天山雪峰",
+        "credit": "User:CatOnMars / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:DJI_-_Lake_Sayram_-_Buildings.jpg"
+      },
+      {
+        "src": "assets/img/full/sayram-lake-2.jpg",
+        "thumb": "assets/img/thumb/sayram-lake-2.jpg",
+        "alt": "赛里木湖开阔湖岸与高原草甸风光",
+        "credit": "User:CatOnMars / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:DJI_-_Lake_Sayram_-_Lake_%26_Island_Drone_View.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：赛里木湖",
+      "url": "https://zh.wikipedia.org/wiki/%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "tianshan-tianchi",
+    "name": "天山天池",
+    "province": "新疆维吾尔自治区",
+    "city": "昌吉回族自治州",
+    "district": "阜康市",
+    "adcode": "652302",
+    "location": {
+      "lat": 43.8861,
+      "lng": 88.1322,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "mountains",
+      "snow",
+      "photography"
+    ],
+    "summary": "坐落于天山博格达峰北坡半山腰的高山冰碛湖，以博格达雪峰为背景，湖畔云杉挺拔、碧水如镜，属世界自然遗产新疆天山组成部分。",
+    "highlights": [
+      "博格达雪峰与高山湖泊同框",
+      "马牙山索道俯瞰雪岭云杉",
+      "环湖木栈道与西小天池飞瀑"
+    ],
+    "bestSeasons": [
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "环湖徒步",
+      "索道观雪峰",
+      "高山风光摄影"
+    ],
+    "transportNotes": "距乌鲁木齐约100公里，可从乌鲁木齐北郊客运站乘专线班车或自驾直达景区游客中心。",
+    "seasonNotes": "夏秋气候凉爽舒适，是避暑胜地；冬季湖面冰封、雪峰巍峨，适合静谧赏雪。",
+    "images": [
+      {
+        "src": "assets/img/full/tianshan-tianchi-1.jpg",
+        "thumb": "assets/img/thumb/tianshan-tianchi-1.jpg",
+        "alt": "新疆天山天池碧绿湖水与博格达雪峰背景",
+        "credit": "Tomskyhaha / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_tour_in_Tian_Mountain_Heavenly_Lake_Scenic_Area_20.jpg"
+      },
+      {
+        "src": "assets/img/full/tianshan-tianchi-2.jpg",
+        "thumb": "assets/img/thumb/tianshan-tianchi-2.jpg",
+        "alt": "天山天池沿岸雪岭云杉与高山湖景",
+        "credit": "Bernard Gagnon / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tianchi_Lake.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：天山天池",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E5%B1%B1%E5%A4%A9%E6%B1%A0",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "mutianyu-great-wall",
+    "name": "慕田峪长城",
+    "province": "北京市",
+    "city": "北京市",
+    "district": "怀柔区",
+    "adcode": "110116",
+    "location": {
+      "lat": 40.4319,
+      "lng": 116.5603,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "hiking",
+      "photography"
+    ],
+    "summary": "明代万里长城精华段之一，敌楼密集且建筑形制罕见，两侧山峦植被茂密，相对游人从容，四季山色与雄关相映。",
+    "highlights": [
+      "正关台三座敌楼并立奇观",
+      "大角楼与牛犄角边险峻城墙",
+      "秋日漫山红叶映衬蜿蜒长城"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "长城徒步",
+      "缆车登城",
+      "四季山色摄影"
+    ],
+    "transportNotes": "距北京市区约70公里，可从东直门乘旅游直通车、916快车转怀柔当地公交或自驾前往。",
+    "seasonNotes": "春秋气候宜人，10月中下旬红叶季景色最盛；穿防滑运动鞋以应对陡峭台阶。",
+    "images": [
+      {
+        "src": "assets/img/full/mutianyu-great-wall-1.jpg",
+        "thumb": "assets/img/thumb/mutianyu-great-wall-1.jpg",
+        "alt": "北京慕田峪长城蜿蜒于苍翠燕山山脊",
+        "credit": "Velatrix / Wikimedia Commons（本站已缩放）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG"
+      },
+      {
+        "src": "assets/img/full/mutianyu-great-wall-2.jpg",
+        "thumb": "assets/img/thumb/mutianyu-great-wall-2.jpg",
+        "alt": "慕田峪长城敌楼与山峦全景",
+        "credit": "Another Believer / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_at_Mutianyu_in_November_2016_13.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：慕田峪长城",
+      "url": "https://zh.wikipedia.org/wiki/%E6%85%95%E7%94%B0%E5%B3%AA%E9%95%BF%E5%9F%8E",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "mount-hua",
+    "name": "华山",
+    "province": "陕西省",
+    "city": "渭南市",
+    "district": "华阴市",
+    "adcode": "610582",
+    "location": {
+      "lat": 34.4889,
+      "lng": 110.0894,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "hiking",
+      "photography"
+    ],
+    "summary": "五岳之西岳，以花岗岩绝壁险峰著称，东、西、南、北、中五峰耸立，长空栈道与东峰日出展现奇险天下第一山气势。",
+    "highlights": [
+      "西峰绝壁与南峰最高点俯瞰秦川",
+      "东峰观日台云海日出",
+      "苍龙岭与险峻花岗岩山脊步道"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "高山徒步",
+      "索道穿越五峰",
+      "日出云海摄影"
+    ],
+    "transportNotes": "乘高铁至华山北站后乘公交接驳车约15分钟即达华山游客中心。",
+    "seasonNotes": "4–5月及9–10月少雨凉爽、视野开阔；山顶风大温差大，夜爬观日出需备防风保暖衣物。",
+    "images": [
+      {
+        "src": "assets/img/full/mount-hua-1.jpg",
+        "thumb": "assets/img/thumb/mount-hua-1.jpg",
+        "alt": "陕西华山陡峭花岗岩峰峦与云海景观",
+        "credit": "::::=UT=:::: / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fantastic_view_from_top_of_Huashan_Mountain_,Shaanxi_province,China_-_panoramio.jpg"
+      },
+      {
+        "src": "assets/img/full/mount-hua-2.jpg",
+        "thumb": "assets/img/thumb/mount-hua-2.jpg",
+        "alt": "华山绝壁山脊与群峰全景",
+        "credit": "Alexey Komarov / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Hua,_May,_2018-1.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：华山",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%8E%E5%B1%B1",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "fenghuang-ancient-town",
+    "name": "凤凰古城",
+    "province": "湖南省",
+    "city": "湘西土家族苗族自治州",
+    "district": "凤凰县",
+    "adcode": "433123",
+    "location": {
+      "lat": 27.9483,
+      "lng": 109.5992,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "ancient-town",
+      "historic",
+      "photography"
+    ],
+    "summary": "沱江穿城而过的湘西历史古城，两岸临水吊脚楼错落排布，石板老街、跳岩与虹桥勾勒出浓郁苗族土家族风情。",
+    "highlights": [
+      "沱江两岸临水木质吊脚楼群",
+      "清晨江雾薄纱与虹桥倒影",
+      "石板古街与夜色灯火画卷"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "古城漫步",
+      "沱江泛舟",
+      "夜景人文摄影"
+    ],
+    "transportNotes": "可乘张吉怀高铁至凤凰古城站，出站换乘磁浮观光快线或景区接驳车进入古城。",
+    "seasonNotes": "春秋气候温润，清晨6–8点游人较少且常见沱江晨雾，最适合静赏古城原貌。",
+    "images": [
+      {
+        "src": "assets/img/full/fenghuang-ancient-town-1.jpg",
+        "thumb": "assets/img/thumb/fenghuang-ancient-town-1.jpg",
+        "alt": "湖南凤凰古城沱江两岸木质吊脚楼与虹桥",
+        "credit": "chensiyuan / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_fenghuang_ancient_town_hunan_china.jpg"
+      },
+      {
+        "src": "assets/img/full/fenghuang-ancient-town-2.jpg",
+        "thumb": "assets/img/thumb/fenghuang-ancient-town-2.jpg",
+        "alt": "凤凰古城清澈江水与传统青瓦建筑群",
+        "credit": "chensiyuan / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_fenghuang_ancient_town_hunan_china_2.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：凤凰古城",
+      "url": "https://zh.wikipedia.org/wiki/%E5%87%A4%E5%87%B0%E5%8F%A4%E5%9F%8E",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "weizhou-island",
+    "name": "涠洲岛",
+    "province": "广西壮族自治区",
+    "city": "北海市",
+    "district": "海城区",
+    "adcode": "450502",
+    "location": {
+      "lat": 21.045,
+      "lng": 109.115,
+      "coordSystem": "WGS-84"
+    },
+    "type": "coastal",
+    "themes": [
+      "coastal",
+      "nature",
+      "photography"
+    ],
+    "summary": "北部湾海域中经海底火山喷发堆积而成的海岛，兼具鳄鱼山海蚀火山岩地貌、碧海礁石与热带海岛慢生活。",
+    "highlights": [
+      "鳄鱼山火山地质公园海蚀崖壁",
+      "五彩滩日出与滴水丹屏海滨落日",
+      "清澈海湾骑行与珊瑚礁海岸"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 2,
+      "max": 3
+    },
+    "activities": [
+      "环岛骑行",
+      "火山海岸徒步",
+      "海滨日落摄影"
+    ],
+    "transportNotes": "需从北海国际客运港乘高速客船登岛（航程约70–90分钟），受海况影响建议提前核对船班。",
+    "seasonNotes": "4–5月及10–11月气候温暖少台风；夏季需关注台风停航预警。",
+    "images": [
+      {
+        "src": "assets/img/full/weizhou-island-1.jpg",
+        "thumb": "assets/img/thumb/weizhou-island-1.jpg",
+        "alt": "广西北海涠洲岛火山海蚀崖壁与碧蓝海水",
+        "credit": "N509FZ / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beihai_International_Passenger_Port_(20240220092034).jpg"
+      },
+      {
+        "src": "assets/img/full/weizhou-island-2.jpg",
+        "thumb": "assets/img/thumb/weizhou-island-2.jpg",
+        "alt": "涠洲岛海岸礁石与开阔海景",
+        "credit": "William Denniss / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Weizhou_Banner.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：涠洲岛",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B6%A0%E6%B4%B2%E5%B2%9B",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "mount-putuo",
+    "name": "普陀山",
+    "province": "浙江省",
+    "city": "舟山市",
+    "district": "普陀区",
+    "adcode": "330903",
+    "location": {
+      "lat": 29.9928,
+      "lng": 122.3883,
+      "coordSystem": "WGS-84"
+    },
+    "type": "coastal",
+    "themes": [
+      "coastal",
+      "historic",
+      "mountains"
+    ],
+    "summary": "舟山群岛中的东海名山，山海相依、古刹林立，普济禅寺、南海观音与千步沙海滩共同构成海天佛国清幽画卷。",
+    "highlights": [
+      "普济寺、法雨寺与慧济寺古刹建筑",
+      "南海观音临海眺望东海碧波",
+      "千步沙、百步沙金色沙滩与海蚀奇石"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "古刹寻访",
+      "海岛步游",
+      "海滨观日出"
+    ],
+    "transportNotes": "可先抵舟山朱家尖蜈蚣峙码头，再乘渡轮约15分钟登岛；岛内以步行与景区接驳车为主。",
+    "seasonNotes": "春秋海风温和宜人；夏季海岛湿热且偶有台风，出行前留意渡轮公告。",
+    "images": [
+      {
+        "src": "assets/img/full/mount-putuo-1.jpg",
+        "thumb": "assets/img/thumb/mount-putuo-1.jpg",
+        "alt": "浙江舟山普陀山临海古刹与山海景致",
+        "credit": "Tokiwa Daijō / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puji_Temple_in_Mount_Putuo.jpg"
+      },
+      {
+        "src": "assets/img/full/mount-putuo-2.jpg",
+        "thumb": "assets/img/thumb/mount-putuo-2.jpg",
+        "alt": "普陀山传统寺院建筑与林木山色",
+        "credit": "Tokiwa Daijō / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puji_Temple_in_Mount_Putuo_(Panorama).jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：普陀山",
+      "url": "https://zh.wikipedia.org/wiki/%E6%99%AE%E9%99%80%E5%B1%B1",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "mingsha-crescent-lake",
+    "name": "鸣沙山月牙泉",
+    "province": "甘肃省",
+    "city": "酒泉市",
+    "district": "敦煌市",
+    "adcode": "620982",
+    "location": {
+      "lat": 40.0867,
+      "lng": 94.6694,
+      "coordSystem": "WGS-84"
+    },
+    "type": "desert",
+    "themes": [
+      "grassland-desert",
+      "family",
+      "photography"
+    ],
+    "summary": "敦煌城南沙漠奇观，连绵沙山环抱一弯千年不涸的新月形清泉，泉畔古阁与金色沙脊在夕阳下呈现出极致丝路大漠美学。",
+    "highlights": [
+      "沙丘环抱中的月牙形清泉与古阁",
+      "登鸣沙山顶俯瞰大漠日落与星空",
+      "丝路驼队漫步金色沙脊"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "登沙山观日落",
+      "沙漠驼队体验",
+      "大漠风光摄影"
+    ],
+    "transportNotes": "距敦煌市区仅约5公里，乘3路公交、打车或骑行十余分钟即可直达景区入口。",
+    "seasonNotes": "5–6月与9–10月气候舒适，建议傍晚前后入园避开烈日暴晒并欣赏日落光影。",
+    "images": [
+      {
+        "src": "assets/img/full/mingsha-crescent-lake-1.jpg",
+        "thumb": "assets/img/thumb/mingsha-crescent-lake-1.jpg",
+        "alt": "甘肃敦煌鸣沙山金色沙丘环抱月牙泉全景",
+        "credit": "David Stanley from Nanaimo, Canada / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crescent_Lake_(41853077232).jpg"
+      },
+      {
+        "src": "assets/img/full/mingsha-crescent-lake-2.jpg",
+        "thumb": "assets/img/thumb/mingsha-crescent-lake-2.jpg",
+        "alt": "鸣沙山沙脊驼队与夕阳大漠景观",
+        "credit": "Roy kiki / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crescent_Spring.JPG"
+      }
+    ],
+    "source": {
+      "name": "维基百科：鸣沙山月牙泉",
+      "url": "https://zh.wikipedia.org/wiki/%E9%B8%A3%E6%B2%99%E5%B1%B1%E6%9C%88%E7%89%99%E6%B3%89",
+      "retrievedAt": "2026-12-09"
+    }
+  }
+]

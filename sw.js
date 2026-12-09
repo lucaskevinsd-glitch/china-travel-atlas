@@ -9,7 +9,7 @@
  *   → activate 清理旧版本缓存 + clients.claim → 页面 controllerchange 后按确认状态决定是否刷新。
  * 改任何静态资源必须同步递增 AV（与 index.html、config.js 的 assetV 一致）。
  * 旧版缓存名 'cta-v1-<ver>'（无后缀）仍会被 activate 按 'cta-v1-' 前缀清理，升级迁移无残留。 */
-const AV = '20261209f';
+const AV = '20261209j';
 const APP_CACHE = 'cta-v1-' + AV + '-app';
 const DATA_CACHE = 'cta-v1-' + AV + '-data';
 const IMG_CACHE = 'cta-v1-img';
@@ -22,7 +22,7 @@ const CORE = [
   './assets/js/ui.js?v=' + AV, './assets/js/data-service.js?v=' + AV,
   './assets/js/services/weather-service.js?v=' + AV, './assets/js/services/planner-service.js?v=' + AV,
   './assets/js/services/planner-edit.js?v=' + AV, './assets/js/services/planner-geo.js?v=' + AV, './assets/js/services/recommendations.js?v=' + AV,
-  './assets/js/pages-home.js?v=' + AV, './assets/js/pages-discover.js?v=' + AV,
+  './assets/js/pages-home.js?v=' + AV, './assets/js/pages-discover.js?v=' + AV, './assets/js/pages-map.js?v=' + AV,
   './assets/js/pages-detail.js?v=' + AV, './assets/js/pages-planner.js?v=' + AV,
   './assets/js/pages-credits.js?v=' + AV, './assets/js/pages-favorites.js?v=' + AV, './assets/js/router.js?v=' + AV, './assets/js/app.js?v=' + AV,
   './data/provinces.json?v=' + AV, './data/themes.json?v=' + AV,
