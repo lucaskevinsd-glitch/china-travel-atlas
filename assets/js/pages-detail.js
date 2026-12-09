@@ -71,8 +71,25 @@
     /* B7-A/B：首屏重组——画廊主视觉 → 眉题 + 名称 + 导语 → 主要操作（加入规划主按钮 + 收藏）→ 主题标签 → 规格条；
        * 信息区按实际可用字段分节（每节 kicker + 标题，B6 模块标题语言）；seasonNotes 仅 3 条有，有则附在季节节、无则不渲染；
        * 无 tips 字段，「旅行注意事项」模块不设、不编造。规格条、页内导航、推荐区与既有测试锚点（sec-* id、data-scroll-to）保持不变。 */
+    /* B13：四季适游图谱小组件（4 季网格清晰标示推荐季节与当季状态，完全基于真实 bestSeasons，不编造）。 */
+    const nowMonth = new Date().getMonth() + 1;
+    const curSeasonId = nowMonth >= 3 && nowMonth <= 5 ? 'spring' : nowMonth >= 6 && nowMonth <= 8 ? 'summer' : nowMonth >= 9 && nowMonth <= 11 ? 'autumn' : 'winter';
+    const ALL_SEASONS = [
+      { id: 'spring', name: '春季', months: '3–5 月' },
+      { id: 'summer', name: '夏季', months: '6–8 月' },
+      { id: 'autumn', name: '秋季', months: '9–11 月' },
+      { id: 'winter', name: '冬季', months: '12–2 月' },
+    ];
     const seasonHtml = (d.bestSeasons && d.bestSeasons.length)
-      ? '<div class="chip-row">' + d.bestSeasons.map(s => '<span class="chip">' + esc(CTA.ui.seasonLabel(s)) + '</span>').join('') + '</div>' +
+      ? '<div class="season-matrix" role="list" aria-label="四季适游图谱">' +
+        ALL_SEASONS.map(s => {
+          const best = d.bestSeasons.indexOf(s.id) !== -1;
+          const isNow = s.id === curSeasonId;
+          return '<div class="season-cell' + (best ? ' is-best' : '') + (isNow ? ' is-now' : '') + '" role="listitem">' +
+            '<div class="season-cell-top"><strong>' + s.name + '</strong>' + (isNow ? '<span class="season-now-tag">当季</span>' : '') + '</div>' +
+            '<span class="season-months">' + s.months + '</span>' +
+            '<span class="season-state">' + (best ? '推荐前往' : '非主推季') + '</span></div>';
+        }).join('') + '</div>' +
         (d.seasonNotes ? '<p class="info-note">' + esc(d.seasonNotes) + '</p>' : '')
       : '';
     el.innerHTML =

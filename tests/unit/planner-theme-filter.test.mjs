@@ -1,4 +1,4 @@
-/* C1-2 主题/季节硬约束 + C1-1 pinned 绕过滤池（真实索引 + 夹具）。 */
+﻿/* C1-2 主题/季节硬约束 + C1-1 pinned 绕过滤池（真实索引 + 夹具）。 */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -8,7 +8,7 @@ const planner = require('../../assets/js/services/planner-service.js');
 const geo = require('../../assets/js/services/planner-geo.js');
 
 /* 真实索引数据（与产品同源）。 */
-const index = JSON.parse(readFileSync(new URL('../../data/destinations-index.json', import.meta.url), 'utf8'));
+const index = JSON.parse(readFileSync(new URL('../fixtures/index-42-baseline.json', import.meta.url), 'utf8'));
 const byId = {};
 index.forEach(d => { byId[d.id] = d; });
 

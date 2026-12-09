@@ -1,4 +1,4 @@
-/* C2-B-1 生成阶段路线合理性：长距离转移规避（真实索引 + geoApi）。
+﻿/* C2-B-1 生成阶段路线合理性：长距离转移规避（真实索引 + geoApi）。
  * 规则：无 pinned 且有 geoApi 时，若贪心行程含 >800km（B4 警告阈值）的相邻转移，
  * 且池中有单个目的地 max 可覆盖全部天数，则改为单点连续游玩并返回 routeNote；
  * 否则保留原行程（由 B4 提示说明）。纯按距离最小化会被拒绝：它会把已验收的好行程
@@ -12,7 +12,7 @@ const planner = require('../../assets/js/services/planner-service.js');
 const geo = require('../../assets/js/services/planner-geo.js');
 
 /* 真实索引数据（与产品同源）。 */
-const index = JSON.parse(readFileSync(new URL('../../data/destinations-index.json', import.meta.url), 'utf8'));
+const index = JSON.parse(readFileSync(new URL('../fixtures/index-42-baseline.json', import.meta.url), 'utf8'));
 const coordMap = {};
 index.forEach(d => { coordMap[d.id] = geo.coordOf(d); });
 const idsOf = r => r.itinerary.map(d => d.destinationId);

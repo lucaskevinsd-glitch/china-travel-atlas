@@ -21,7 +21,10 @@
       '<a data-route="' + n.id + '" href="' + n.route + '">' +
       (NAV_ICONS[n.id] || n.icon) + '<span>' + n.label + '</span>' +
       (n.id === 'favorites' ? '<span class="nav-fav-badge" hidden aria-hidden="true"></span>' : '') + '</a>'
-    ).join('');
+    ).join('') +
+    '<button type="button" class="nav-search-trigger" id="open-quick-search" aria-label="快速搜索目的地 (Ctrl+K)">' +
+    '<svg class="nav-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>' +
+    '<span>快搜</span><kbd>Ctrl K</kbd></button>';
     tabs.innerHTML = cfg.tabs.map(n =>
       '<a data-route="' + n.id + '" href="' + n.route + '"><span class="tab-icon">' +
       (NAV_ICONS[n.id] || n.icon) +
@@ -57,6 +60,7 @@
       window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
     syncBackTop();
+    setupQuickSearch();
     window.addEventListener('hashchange', CTA.router.render);
     try { await CTA.dataService.loadThemes(); } catch (e) { /* 主题标签加载失败时回退显示 id */ }
     CTA.router.render();
@@ -148,6 +152,86 @@
     /* 页面重新可见时主动检查一次更新（Hash 导航不触发浏览器自动检查） */
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) reg.update().catch(function () { /* 检查失败不影响使用 */ });
+    });
+  }
+
+  /* B13：全站目的地快速搜索弹窗（Ctrl+K / 顶栏快搜按钮），即时检索全部已发布目的地并一键直达。 */
+  function setupQuickSearch() {
+    const trigger = document.getElementById('open-quick-search');
+    const modal = document.createElement('div');
+    modal.id = 'cta-quick-search';
+    modal.className = 'qs-backdrop';
+    modal.hidden = true;
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', '快速搜索目的地');
+    modal.innerHTML =
+      '<div class="qs-dialog">' +
+      '<div class="qs-input-row">' +
+      '<svg class="qs-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>' +
+      '<input type="search" id="qs-input" placeholder="输入目的地、省份或城市，如 西湖、重庆、雾凇…" autocomplete="off">' +
+      '<button type="button" class="qs-close" id="qs-close" aria-label="关闭搜索">Esc</button>' +
+      '</div>' +
+      '<div class="qs-results" id="qs-results"></div>' +
+      '</div>';
+    document.body.appendChild(modal);
+    const input = modal.querySelector('#qs-input');
+    const listEl = modal.querySelector('#qs-results');
+    let cachedIndex = null;
+
+    function renderHits(q) {
+      const esc = CTA.ui.esc;
+      if (!cachedIndex) { listEl.innerHTML = '<p class="qs-hint">正在加载目的地索引…</p>'; return; }
+      const kw = (q || '').trim().toLowerCase();
+      const hits = kw
+        ? cachedIndex.filter(d =>
+            d.name.toLowerCase().indexOf(kw) !== -1 ||
+            d.province.toLowerCase().indexOf(kw) !== -1 ||
+            (d.city || '').toLowerCase().indexOf(kw) !== -1 ||
+            (d.themes || []).some(t => ((CTA.themeLabels || {})[t] || t).toLowerCase().indexOf(kw) !== -1)
+          ).slice(0, 8)
+        : cachedIndex.slice(0, 6);
+      if (!hits.length) {
+        listEl.innerHTML = '<p class="qs-hint">未找到与「' + esc(q) + '」匹配的目的地，可试试省份或城市名。</p>';
+        return;
+      }
+      listEl.innerHTML =
+        '<p class="qs-meta">' + (kw ? '匹配结果（前 ' + hits.length + ' 项）' : '精选速览 · 共收录 ' + cachedIndex.length + ' 处目的地') + '</p>' +
+        '<ul class="qs-list">' + hits.map(d => {
+          const place = d.province + (d.city && d.city !== d.province ? ' · ' + d.city : '');
+          const days = d.suggestedDays ? d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天' : '';
+          return '<li><a class="qs-item" href="#/dest/' + encodeURIComponent(d.id) + '">' +
+            (d.coverThumb ? '<img src="' + esc(d.coverThumb) + '" alt="" width="64" height="40" loading="lazy">' : '') +
+            '<span class="qs-item-text"><strong>' + esc(d.name) + '</strong><span>' + esc(place) + (days ? ' · ' + esc(days) : '') + '</span></span>' +
+            '<span class="qs-go" aria-hidden="true">→</span></a></li>';
+        }).join('') + '</ul>';
+    }
+
+    async function openModal() {
+      modal.hidden = false;
+      input.value = '';
+      renderHits('');
+      input.focus();
+      if (!cachedIndex) {
+        try { cachedIndex = await CTA.dataService.loadIndex(); renderHits(input.value); }
+        catch (e) { listEl.innerHTML = '<p class="qs-hint">索引加载失败，请稍后重试。</p>'; }
+      }
+    }
+    function closeModal() { modal.hidden = true; }
+
+    if (trigger) trigger.addEventListener('click', openModal);
+    modal.querySelector('#qs-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal || e.target.closest('.qs-item')) closeModal();
+    });
+    input.addEventListener('input', () => renderHits(input.value));
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.hidden) openModal(); else closeModal();
+      } else if (e.key === 'Escape' && !modal.hidden) {
+        closeModal();
+      }
     });
   }
 })();

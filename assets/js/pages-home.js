@@ -108,7 +108,8 @@
         '<div class="car-ctl"><span class="car-count" aria-hidden="true">1 / ' + slides.length + '</span><button type="button" data-car-pause aria-label="暂停或播放轮播">❚❚</button>' +
         '<button type="button" data-car-prev aria-label="上一张">‹</button>' +
         '<button type="button" data-car-next aria-label="下一张">›</button></div>' +
-        '<div class="car-dots" role="group" aria-label="轮播指示">' + carDots + '</div></section>';
+        '<div class="car-dots" role="group" aria-label="轮播指示">' + carDots + '</div>' +
+        '<div class="car-progress" aria-hidden="true"><span class="car-progress-fill"></span></div></section>';
 
       /* —— 粘性页内导航（首屏之后出现） —— */
       html += '<header class="home-nav"><a class="brand" href="#/">中国旅行图鉴</a>' +
@@ -128,6 +129,30 @@
       /* C3-2.4：此处原为嵌套 <main>（#app 本身已是 main），改为普通 div，消除嵌套 landmark；无 CSS 依赖 main 标签，视觉不变 */
       html += '<div class="home-sections"><div class="wrap"><p class="kicker">Themes · 旅行主题</p><h2 class="sec-title">先选一种心情，再选目的地</h2>' +
         '<div class="theme-grid">' + themeCards + '</div></div>';
+
+      /* —— B13：今日旅行灵感签互动小组件（从全部 65 处真实目的地中随机抽取明信片） —— */
+      const luckyIdx = Math.floor(Math.random() * index.length);
+      function renderLuckyCard(d) {
+        if (!d) return '';
+        const place = esc(d.province) + (d.city && d.city !== d.province ? ' · ' + esc(d.city) : '');
+        const seasons = (d.bestSeasons || []).map(s => CTA.ui.seasonLabel(s)).join(' / ');
+        const days = d.suggestedDays ? d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天' : '';
+        return '<div class="lucky-card">' +
+          '<a class="lucky-media" href="#/dest/' + encodeURIComponent(d.id) + '">' +
+          '<img src="' + esc(d.coverFull || d.coverThumb) + '" alt="' + esc(d.name) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')"></a>' +
+          '<div class="lucky-body">' +
+          '<p class="lucky-meta">' + place + (days ? ' · 建议 ' + esc(days) : '') + (seasons ? ' · 适游' + esc(seasons) : '') + '</p>' +
+          '<h3><a href="#/dest/' + encodeURIComponent(d.id) + '">' + esc(d.name) + '</a></h3>' +
+          '<p class="lucky-desc">' + esc(trunc(d.summary, 72)) + '</p>' +
+          '<div class="lucky-actions">' +
+          '<a class="btn" href="#/dest/' + encodeURIComponent(d.id) + '">查看详情</a>' +
+          '<a class="btn-ghost" href="#/planner?dest=' + encodeURIComponent(d.id) + '">加入规划</a>' +
+          '<button type="button" class="btn-ghost lucky-draw-btn" data-lucky-draw>换一张灵感签</button>' +
+          '</div></div></div>';
+      }
+      html += '<section class="lucky-band" id="home-lucky-widget" aria-label="旅行灵感抽签"><div class="wrap">' +
+        '<p class="kicker">Serendipity · 旅行灵感签</p><h2 class="sec-title">不知道下一站去哪？抽一张目的地明信片</h2>' +
+        '<div id="lucky-stage">' + renderLuckyCard(index[luckyIdx]) + '</div></div></section>';
 
       /* —— 第三屏：精选目的地（索引前 3 条，1 大 + 2 卡；No. 眉题保留编辑式层级） —— */
       const feat = index.slice(0, 3);
@@ -180,6 +205,21 @@
           const sec = body.querySelector('#home-recent-band');
           if (sec) sec.remove();
           CTA.ui.toast('已清除最近浏览记录');
+        });
+      }
+      const luckyStage = body.querySelector('#lucky-stage');
+      if (luckyStage && index.length > 1) {
+        let curLucky = luckyIdx;
+        luckyStage.addEventListener('click', function (e) {
+          if (!e.target.closest('[data-lucky-draw]')) return;
+          let next = curLucky;
+          while (next === curLucky) next = Math.floor(Math.random() * index.length);
+          curLucky = next;
+          luckyStage.classList.add('is-swapping');
+          setTimeout(function () {
+            luckyStage.innerHTML = renderLuckyCard(index[curLucky]);
+            luckyStage.classList.remove('is-swapping');
+          }, 120);
         });
       }
       const provInput = body.querySelector('#home-prov-filter');
@@ -238,6 +278,13 @@
         s.tabIndex = k === i ? 0 : -1;
       });
       dots.forEach((d2, k) => d2.classList.toggle('on', k === i));
+      /* B13：重启动画进度条 */
+      const fill = root.querySelector('.car-progress-fill');
+      if (fill && !reduce) {
+        fill.classList.remove('running');
+        void fill.offsetWidth;
+        if (!userPaused) fill.classList.add('running');
+      }
       /* 切到某张即装载该张与下一张：自动播放 6 秒间隔内完成加载，圆点跳转也不闪白 */
       armSlide(i); armSlide(i + 1);
     }

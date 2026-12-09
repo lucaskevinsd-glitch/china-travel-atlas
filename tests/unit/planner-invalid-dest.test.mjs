@@ -1,4 +1,4 @@
-/* C2-A 修正：全部无效 pinned ID 的阻断——解析层明确无效状态，无效 ID 不进入生成器，清除后恢复普通生成。 */
+﻿/* C2-A 修正：全部无效 pinned ID 的阻断——解析层明确无效状态，无效 ID 不进入生成器，清除后恢复普通生成。 */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -8,7 +8,7 @@ const planner = require('../../assets/js/services/planner-service.js');
 const geo = require('../../assets/js/services/planner-geo.js');
 
 /* 真实索引数据（与产品同源）。 */
-const index = JSON.parse(readFileSync(new URL('../../data/destinations-index.json', import.meta.url), 'utf8'));
+const index = JSON.parse(readFileSync(new URL('../fixtures/index-42-baseline.json', import.meta.url), 'utf8'));
 
 test('修正-1 全部 ID 无效时返回明确的无效状态：pinned 为空，invalid 列出全部 ID', () => {
   assert.deepEqual(

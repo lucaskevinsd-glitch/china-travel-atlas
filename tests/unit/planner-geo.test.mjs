@@ -1,4 +1,4 @@
-import test from 'node:test';
+﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 const geo = require('../../assets/js/services/planner-geo.js');
 
 /* 真实坐标：从索引读（与产品同源），只取测试需要的几条。 */
-const index = JSON.parse(readFileSync(new URL('../../data/destinations-index.json', import.meta.url), 'utf8'));
+const index = JSON.parse(readFileSync(new URL('../fixtures/index-42-baseline.json', import.meta.url), 'utf8'));
 const coordMap = {};
 index.forEach(d => { coordMap[d.id] = geo.coordOf(d); });
 

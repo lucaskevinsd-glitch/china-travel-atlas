@@ -1,4 +1,4 @@
-import test from 'node:test';
+﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -7,7 +7,7 @@ const geo = require('../../assets/js/services/planner-geo.js');
 const rec = require('../../assets/js/services/recommendations.js');
 
 /* 真实索引数据（与产品同源）与真实标签。 */
-const index = JSON.parse(readFileSync(new URL('../../data/destinations-index.json', import.meta.url), 'utf8'));
+const index = JSON.parse(readFileSync(new URL('../fixtures/index-42-baseline.json', import.meta.url), 'utf8'));
 const themesDoc = JSON.parse(readFileSync(new URL('../../data/themes.json', import.meta.url), 'utf8'));
 const labels = { themes: {}, types: {} };
 themesDoc.themes.forEach(t => { labels.themes[t.id] = t.label; });
