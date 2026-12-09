@@ -1163,3 +1163,6 @@ h1,.sec-title,.disc-mod-head h3,.info-sec h3,.credits-page h1,.map-preview-body 
 .days-quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 18px}
 .days-quick-label{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
 .days-quick-chip{min-height:34px;padding:4px 13px;font-size:13px}
+.map-nearby-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.map-nearby-head h4{margin:0}
+.map-nearby-head .rec-nearby-cta{margin-left:0}

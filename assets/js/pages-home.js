@@ -149,7 +149,13 @@
         '<div class="home-cmd-group"><span class="home-cmd-label">按季节</span>' +
         SEASONS.map(s => '<a class="cmd-pill' + (s.id === curSeason ? ' is-now' : '') + '" href="#/discover?season=' + s.id + '">' + s.label + (s.id === curSeason ? ' · 当季' : '') + '</a>').join('') +
         '</div>' +
+        '<div class="home-cmd-group"><span class="home-cmd-label">按时长</span>' +
+        '<a class="cmd-pill" href="#/discover?days=short">周末 1–2 天</a>' +
+        '<a class="cmd-pill" href="#/discover?days=medium">小长假 2–3 天</a>' +
+        '<a class="cmd-pill" href="#/discover?days=long">深度 3 天+</a>' +
+        '</div>' +
         '<div class="home-cmd-group"><span class="home-cmd-label">快速出发</span>' +
+        '<a class="cmd-pill" href="#/map">全国图鉴地图</a>' +
         '<a class="cmd-pill cmd-pill-accent" href="#/planner">定制逐日行程 →</a>' +
         '</div></div></div></section>';
 

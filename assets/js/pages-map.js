@@ -45,6 +45,7 @@
       '<div class="page-head"><p class="kicker">Atlas Map · 图鉴地图</p><h1>中国旅行图鉴地图</h1>' +
       '<p class="page-lede">按真实 WGS-84 经纬度浏览全国目的地分布，按区域、主题与季节筛选，点击坐标点即刻查看详情与周边联动。</p></div>' +
       '<div class="map-controls filter-form">' +
+      '<label>快速定位<input type="search" id="map-search" placeholder="输入景点或城市定位…" autocomplete="off"></label>' +
       '<label>地理区域<select id="map-region">' + REGIONS.map(r => '<option value="' + r.id + '">' + r.label + '</option>').join('') + '</select></label>' +
       '<label>旅行主题<select id="map-theme"><option value="">全部主题</option></select></label>' +
       '<label>适宜季节<select id="map-season"><option value="">不限季节</option><option value="spring">春季</option><option value="summer">夏季</option><option value="autumn">秋季</option><option value="winter">冬季</option></select></label>' +
@@ -72,6 +73,7 @@
     let activeId = (reqId && index.some(x => x.id === reqId))
       ? reqId
       : (index.some(x => x.id === 'west-lake-hangzhou') ? 'west-lake-hangzhou' : (index[0] ? index[0].id : null));
+    const searchEl = el.querySelector('#map-search');
     const regSel = el.querySelector('#map-region');
     const themeSel = el.querySelector('#map-theme');
     const seasonSel = el.querySelector('#map-season');
@@ -107,7 +109,9 @@
           d: x, km: Math.round(CTA.plannerGeo.haversineKm(d.location, x.location) || 99999)
         })).filter(x => x.km <= 300).sort((a, b) => a.km - b.km).slice(0, 4);
         if (near.length) {
-          nearbyHtml = '<div class="map-nearby"><h4>300km 内顺路景点</h4><div class="map-nearby-chips">' +
+          const chainIds = [d.id].concat(near.slice(0, 2).map(n => n.d.id));
+          nearbyHtml = '<div class="map-nearby"><div class="map-nearby-head"><h4>300km 内顺路景点（' + near.length + ' 处）</h4>' +
+            '<a class="rec-nearby-cta" href="#/planner?dest=' + chainIds.map(encodeURIComponent).join(',') + '">一键串联规划 →</a></div><div class="map-nearby-chips">' +
             near.map(n => '<button type="button" class="cmd-pill" data-pick-dest="' + esc(n.d.id) + '">' + esc(n.d.name) + ' · ' + n.km + 'km</button>').join('') +
             '</div></div>';
         }
@@ -143,21 +147,52 @@
         const p = project(lat, 100);
         return '<line x1="22" y1="' + p.y + '" x2="698" y2="' + p.y + '" stroke="var(--line)" stroke-width="0.7" stroke-dasharray="3 4"/>';
       }).join('');
+      /* B24：选中目的地的 300km 地理雷达圈 + 邻近连线 */
+      let radarSvg = '';
+      const nearIds = new Set();
+      if (activeDest && CTA.plannerGeo) {
+        const ap = project(activeDest.location.lat, activeDest.location.lng);
+        const rx = Math.round(((300 / (111 * Math.max(0.35, Math.cos(activeDest.location.lat * Math.PI / 180)))) / 62) * 632 * 10) / 10;
+        const ry = Math.round(((300 / 111) / 36) * 400 * 10) / 10;
+        const nearPts = index.filter(x => x.id !== activeDest.id && (CTA.plannerGeo.haversineKm(activeDest.location, x.location) || 99999) <= 300);
+        nearPts.forEach(n => nearIds.add(n.id));
+        const links = nearPts.map(n => {
+          const np = project(n.location.lat, n.location.lng);
+          return '<line x1="' + ap.x + '" y1="' + ap.y + '" x2="' + np.x + '" y2="' + np.y + '" stroke="var(--brand)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.55"/>';
+        }).join('');
+        radarSvg = '<ellipse cx="' + ap.x + '" cy="' + ap.y + '" rx="' + rx + '" ry="' + ry + '" fill="rgba(31,92,77,.07)" stroke="var(--brand)" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.7"/>' + links;
+      }
       const dots = index.map(d => {
         const p = project(d.location.lat, d.location.lng);
         const on = listIds.has(d.id);
         const sel = d.id === activeId;
+        const isNear = nearIds.has(d.id);
         return '<g class="map-pin' + (on ? ' is-on' : '') + (sel ? ' is-sel' : '') + '" data-pick-dest="' + esc(d.id) + '" data-tip="' + esc(d.name + ' · ' + d.province) + '" tabindex="' + (on ? '0' : '-1') + '" role="button" aria-label="' + esc(d.name) + '">' +
           (sel ? '<circle cx="' + p.x + '" cy="' + p.y + '" r="13" fill="rgba(31,92,77,.18)" stroke="var(--brand)" stroke-width="1.5"/>' : '') +
-          '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (sel ? 7 : (on ? 5.2 : 3.2)) + '" fill="' + (sel ? 'var(--brand)' : (on ? 'var(--accent)' : '#9BA9A2')) + '" stroke="#FFFFFF" stroke-width="' + (sel ? 2 : 1.3) + '"/>' +
+          '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (sel ? 7 : (isNear ? 5.8 : (on ? 5.2 : 3.2))) + '" fill="' + (sel ? 'var(--brand)' : (isNear ? 'var(--brand)' : (on ? 'var(--accent)' : '#9BA9A2'))) + '" stroke="#FFFFFF" stroke-width="' + (sel ? 2 : 1.3) + '"/>' +
           (sel ? '<text x="' + p.x + '" y="' + (p.y - 16) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">' + esc(d.name) + '</text>' : '') +
           '<title>' + esc(d.name) + '（' + esc(d.province) + '）</title></g>';
       }).join('');
       svgHost.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="china-atlas-svg map-full-svg" role="img" aria-label="中国目的地坐标分布图">' +
-        grid + (CTA.chinaSilhouetteSvg ? CTA.chinaSilhouetteSvg(project) : '') +
+        grid + (CTA.chinaSilhouetteSvg ? CTA.chinaSilhouetteSvg(project) : '') + radarSvg +
         '<text x="690" y="28" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted)">N ↑ · WGS-84 · ' + list.length + ' 处</text>' +
         dots + '</svg>';
       renderPreview(activeDest);
+    }
+
+    if (searchEl) {
+      searchEl.addEventListener('input', () => {
+        const q = searchEl.value.trim();
+        if (!q) return;
+        const hit = index.find(d => d.name.indexOf(q) !== -1 || d.city.indexOf(q) !== -1 || d.province.indexOf(q) !== -1);
+        if (hit) {
+          activeId = hit.id;
+          if (!filteredList().some(x => x.id === hit.id)) {
+            regSel.value = ''; themeSel.value = ''; seasonSel.value = '';
+          }
+          renderMap();
+        }
+      });
     }
 
     [regSel, themeSel, seasonSel].forEach(s => s.addEventListener('change', renderMap));

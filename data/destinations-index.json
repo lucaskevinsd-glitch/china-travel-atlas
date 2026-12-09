@@ -272,6 +272,37 @@
   }
  },
  {
+  "id": "jiayuguan-pass",
+  "name": "嘉峪关关城",
+  "province": "甘肃省",
+  "city": "嘉峪关市",
+  "district": "峪泉镇",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "grassland-desert",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "明代万里长城西端起点与河西走廊咽喉要塞，内外城三重瓮城矗立戈壁之上，远眺祁连雪峰壮阔苍茫。",
+  "coverThumb": "assets/img/thumb/jiayuguan-pass-1.jpg",
+  "coverFull": "assets/img/full/jiayuguan-pass-1.jpg",
+  "shard": "b23-expansion10",
+  "location": {
+   "lat": 39.8017,
+   "lng": 98.2156,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "mingsha-crescent-lake",
   "name": "鸣沙山月牙泉",
   "province": "甘肃省",
@@ -509,6 +540,38 @@
   }
  },
  {
+  "id": "fanjing-mountain",
+  "name": "梵净山",
+  "province": "贵州省",
+  "city": "铜仁市",
+  "district": "江口县",
+  "type": "mountain",
+  "themes": [
+   "mountains",
+   "nature",
+   "hiking",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "武陵山脉主峰与世界自然遗产，以红云金顶孤峰双庙、层叠蘑菇石与原始亚热带森林生态系统闻名。",
+  "coverThumb": "assets/img/thumb/fanjing-mountain-1.jpg",
+  "coverFull": "assets/img/full/fanjing-mountain-1.jpg",
+  "shard": "b23-expansion10",
+  "location": {
+   "lat": 27.9089,
+   "lng": 108.6989,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "huangguoshu-waterfall",
   "name": "黄果树瀑布",
   "province": "贵州省",
@@ -717,6 +780,36 @@
   }
  },
  {
+  "id": "shaolin-temple",
+  "name": "嵩山少林寺",
+  "province": "河南省",
+  "city": "郑州市",
+  "district": "登封市",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "mountains",
+   "family"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "位于中岳嵩山少室山麓的禅宗祖庭与少林武术发源地，古刹常住院、历代高僧塔林与三皇寨峡谷栈道相接。",
+  "coverThumb": "assets/img/thumb/shaolin-temple-1.jpg",
+  "coverFull": "assets/img/full/shaolin-temple-1.jpg",
+  "shard": "b23-expansion10",
+  "location": {
+   "lat": 34.5078,
+   "lng": 112.9356,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "yuntai-mountain",
   "name": "云台山",
   "province": "河南省",
@@ -893,6 +986,37 @@
   "location": {
    "lat": 30.5471,
    "lng": 114.297,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "wudang-mountains",
+  "name": "武当山",
+  "province": "湖北省",
+  "city": "十堰市",
+  "district": "丹江口市",
+  "type": "mountain",
+  "themes": [
+   "mountains",
+   "historic",
+   "hiking",
+   "nature"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 2,
+   "max": 3
+  },
+  "summary": "中国道教圣地与明代皇家道观建筑群所在，七十二峰朝大顶，金顶铜殿、南岩悬崖宫观与古神道相映成奇。",
+  "coverThumb": "assets/img/thumb/wudang-mountains-1.jpg",
+  "coverFull": "assets/img/full/wudang-mountains-1.jpg",
+  "shard": "b23-expansion10",
+  "location": {
+   "lat": 32.4006,
+   "lng": 111.0044,
    "coordSystem": "WGS-84"
   }
  },
@@ -1077,6 +1201,37 @@
   }
  },
  {
+  "id": "slender-west-lake",
+  "name": "扬州瘦西湖",
+  "province": "江苏省",
+  "city": "扬州市",
+  "district": "邗江区",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "historic",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "清代扬州园林盛景的代表，狭长曲折的湖面串联五亭桥、二十四桥、白塔与堤岸垂柳，尽显江南水乡雅韵。",
+  "coverThumb": "assets/img/thumb/slender-west-lake-1.jpg",
+  "coverFull": "assets/img/full/slender-west-lake-1.jpg",
+  "shard": "b23-expansion10",
+  "location": {
+   "lat": 32.4116,
+   "lng": 119.4239,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "sun-yat-sen-mausoleum",
   "name": "中山陵",
   "province": "江苏省",
@@ -1135,6 +1290,37 @@
   "location": {
    "lat": 29.5716,
    "lng": 115.9766,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "tengwang-pavilion",
+  "name": "滕王阁",
+  "province": "江西省",
+  "city": "南昌市",
+  "district": "东湖区",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "矗立赣江东岸的江南名楼，因初唐王勃《滕王阁序》流传千古，现存主体仿宋式明三暗七重檐楼阁气势恢宏。",
+  "coverThumb": "assets/img/thumb/tengwang-pavilion-1.jpg",
+  "coverFull": "assets/img/full/tengwang-pavilion-1.jpg",
+  "shard": "b23-expansion10",
+  "location": {
+   "lat": 28.6811,
+   "lng": 115.8814,
    "coordSystem": "WGS-84"
   }
  },
@@ -1495,6 +1681,37 @@
   }
  },
  {
+  "id": "hanging-temple",
+  "name": "悬空寺",
+  "province": "山西省",
+  "city": "大同市",
+  "district": "浑源县",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "mountains",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "始建于北魏末年的恒山绝壁木构建筑群，凭榫卯横梁嵌于翠屏峰半崖之间，融儒释道三教于一体。",
+  "coverThumb": "assets/img/thumb/hanging-temple-1.jpg",
+  "coverFull": "assets/img/full/hanging-temple-1.jpg",
+  "shard": "b23-expansion10",
+  "location": {
+   "lat": 39.6594,
+   "lng": 113.7086,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "yungang-grottoes",
   "name": "云冈石窟",
   "province": "山西省",
@@ -1732,6 +1949,38 @@
   }
  },
  {
+  "id": "dujiangyan",
+  "name": "都江堰",
+  "province": "四川省",
+  "city": "成都市",
+  "district": "都江堰市",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "nature",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "始建于战国秦昭王时期的无坝引水水利工程，由鱼嘴、飞沙堰与宝瓶口构成，两千余年来仍滋养成都平原。",
+  "coverThumb": "assets/img/thumb/dujiangyan-1.jpg",
+  "coverFull": "assets/img/full/dujiangyan-1.jpg",
+  "shard": "b23-expansion10",
+  "location": {
+   "lat": 31.0005,
+   "lng": 103.6105,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "mount-emei",
   "name": "峨眉山",
   "province": "四川省",
@@ -1787,6 +2036,36 @@
   "location": {
    "lat": 33.268,
    "lng": 103.9177,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "leshan-giant-buddha",
+  "name": "乐山大佛",
+  "province": "四川省",
+  "city": "乐山市",
+  "district": "市中区",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "开凿于唐代岷江、青衣江、大渡河三江汇流处的摩崖石刻弥勒坐像，通高约七十一米，是世界文化与自然遗产。",
+  "coverThumb": "assets/img/thumb/leshan-giant-buddha-1.jpg",
+  "coverFull": "assets/img/full/leshan-giant-buddha-1.jpg",
+  "shard": "b23-expansion10",
+  "location": {
+   "lat": 29.5446,
+   "lng": 103.7734,
    "coordSystem": "WGS-84"
   }
  },
@@ -1903,6 +2182,36 @@
   "location": {
    "lat": 30.7,
    "lng": 90.55,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "yamdrok-lake",
+  "name": "羊卓雍措",
+  "province": "西藏自治区",
+  "city": "山南市",
+  "district": "浪卡子县",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "mountains",
+   "photography"
+  ],
+  "bestSeasons": [
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "西藏三大圣湖之一的高原堰塞湖，湖岸线蜿蜒曲折如珊瑚枝，湖水随天光云影呈现出深浅不一的松石蓝。",
+  "coverThumb": "assets/img/thumb/yamdrok-lake-1.jpg",
+  "coverFull": "assets/img/full/yamdrok-lake-1.jpg",
+  "shard": "b23-expansion10",
+  "location": {
+   "lat": 28.9481,
+   "lng": 90.6928,
    "coordSystem": "WGS-84"
   }
  },

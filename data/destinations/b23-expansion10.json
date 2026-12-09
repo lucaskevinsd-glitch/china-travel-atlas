@@ -1,0 +1,661 @@
+[
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "leshan-giant-buddha",
+    "name": "乐山大佛",
+    "province": "四川省",
+    "city": "乐山市",
+    "district": "市中区",
+    "adcode": "511102",
+    "location": {
+      "lat": 29.5446,
+      "lng": 103.7734,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "开凿于唐代岷江、青衣江、大渡河三江汇流处的摩崖石刻弥勒坐像，通高约七十一米，是世界文化与自然遗产。",
+    "highlights": [
+      "依凌云山峭壁开凿的唐代巨型石刻造像",
+      "沿九曲栈道近观佛像细节与三江汇流",
+      "乘船江上远眺大佛全身与卧佛山势"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "凌云山登高瞻仰",
+      "九曲栈道步行",
+      "三江游船远眺"
+    ],
+    "transportNotes": "成都东站乘成贵高铁约1小时可达乐山站，出站后换乘市内公交或打车约20分钟抵达景区。",
+    "seasonNotes": "春秋气候温和湿润、江面视野清晰，可与附近的峨眉山串联安排。",
+    "source": {
+      "name": "维基百科：乐山大佛",
+      "url": "https://zh.wikipedia.org/wiki/%E4%B9%90%E5%B1%B1%E5%A4%A7%E4%BD%9B",
+      "retrievedAt": "2026-12-09"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/leshan-giant-buddha-1.jpg",
+        "thumb": "assets/img/thumb/leshan-giant-buddha-1.jpg",
+        "alt": "乐山大佛唐代摩崖石刻弥勒坐像正面景观",
+        "credit": "王计 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leshan_Giant_Buddha,_20161102.jpg"
+      },
+      {
+        "src": "assets/img/full/leshan-giant-buddha-2.jpg",
+        "thumb": "assets/img/thumb/leshan-giant-buddha-2.jpg",
+        "alt": "岷江畔凌云山峭壁与乐山大佛全景",
+        "credit": "Calistemon / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leshan_Giant_Buddha,_March_2000_02.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "dujiangyan",
+    "name": "都江堰",
+    "province": "四川省",
+    "city": "成都市",
+    "district": "都江堰市",
+    "adcode": "510181",
+    "location": {
+      "lat": 31.0005,
+      "lng": 103.6105,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "nature",
+      "family",
+      "photography"
+    ],
+    "summary": "始建于战国秦昭王时期的无坝引水水利工程，由鱼嘴、飞沙堰与宝瓶口构成，两千余年来仍滋养成都平原。",
+    "highlights": [
+      "鱼嘴分水堤、飞沙堰与宝瓶口三大主体工程",
+      "安澜索桥横跨岷江内外江",
+      "伏龙观、二王庙与南桥滨江古街"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "水利工程古迹参观",
+      "安澜索桥漫步",
+      "南桥夜景赏水"
+    ],
+    "transportNotes": "成都犀浦站乘城际铁路约30分钟直达离堆公园站，步行即可进入景区。",
+    "seasonNotes": "夏秋岷江丰水期水流奔腾壮观，春季气候宜人，适合与青城山同日游览。",
+    "source": {
+      "name": "维基百科：都江堰",
+      "url": "https://zh.wikipedia.org/wiki/%E9%83%BD%E6%B1%9F%E5%A0%B0",
+      "retrievedAt": "2026-12-09"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/dujiangyan-1.jpg",
+        "thumb": "assets/img/thumb/dujiangyan-1.jpg",
+        "alt": "都江堰岷江鱼嘴分水堤与青山景观",
+        "credit": "Colin W / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Current_Dujiangyan_Irrigation_System_-_panoramio.jpg"
+      },
+      {
+        "src": "assets/img/full/dujiangyan-2.jpg",
+        "thumb": "assets/img/thumb/dujiangyan-2.jpg",
+        "alt": "都江堰安澜索桥与古水利工程风光",
+        "credit": "星星 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dujiang_Weir.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "wudang-mountains",
+    "name": "武当山",
+    "province": "湖北省",
+    "city": "十堰市",
+    "district": "丹江口市",
+    "adcode": "420381",
+    "location": {
+      "lat": 32.4006,
+      "lng": 111.0044,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "historic",
+      "hiking",
+      "nature"
+    ],
+    "summary": "中国道教圣地与明代皇家道观建筑群所在，七十二峰朝大顶，金顶铜殿、南岩悬崖宫观与古神道相映成奇。",
+    "highlights": [
+      "天柱峰绝顶明代鎏金铜殿金顶",
+      "南岩宫悬崖石殿与龙头香遗迹",
+      "紫霄宫、太子坡古建筑群与山间云海"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 2,
+      "max": 3
+    },
+    "activities": [
+      "古建筑群巡礼",
+      "山脊步道徒步",
+      "金顶观日出云海"
+    ],
+    "transportNotes": "可乘汉十高铁至武当山西站，出站换乘景区接驳车约30分钟抵达山门。",
+    "seasonNotes": "春秋山色明朗、气温舒适；冬季雪后古观红墙覆雪颇具意境，登高需注意防滑。",
+    "source": {
+      "name": "维基百科：武当山",
+      "url": "https://zh.wikipedia.org/wiki/%E6%AD%A6%E5%BD%93%E5%B1%B1",
+      "retrievedAt": "2026-12-09"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/wudang-mountains-1.jpg",
+        "thumb": "assets/img/thumb/wudang-mountains-1.jpg",
+        "alt": "湖北武当山天柱峰金顶古建筑群",
+        "credit": "Li Qun / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22North_Wudang_Mountain%22_by_Li_Qun_1991.jpg"
+      },
+      {
+        "src": "assets/img/full/wudang-mountains-2.jpg",
+        "thumb": "assets/img/thumb/wudang-mountains-2.jpg",
+        "alt": "武当山云雾群峰与明代道观风光",
+        "credit": "H2v5o68z / Wikimedia Commons（本站已缩放）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rainbow_Bridge,_Gu_Wudang_Mountain.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "fanjing-mountain",
+    "name": "梵净山",
+    "province": "贵州省",
+    "city": "铜仁市",
+    "district": "江口县",
+    "adcode": "520621",
+    "location": {
+      "lat": 27.9089,
+      "lng": 108.6989,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "nature",
+      "hiking",
+      "photography"
+    ],
+    "summary": "武陵山脉主峰与世界自然遗产，以红云金顶孤峰双庙、层叠蘑菇石与原始亚热带森林生态系统闻名。",
+    "highlights": [
+      "红云金顶绝壁天桥与云海奇观",
+      "风化层叠的标志性蘑菇石群",
+      "黔金丝猴与珙桐栖息的原始森林"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "登山观云海",
+      "红云金顶攀登",
+      "自然生态摄影"
+    ],
+    "transportNotes": "可乘高铁至铜仁站或铜仁南站，再转乘景区直通巴士前往东门或西门。",
+    "seasonNotes": "夏秋避暑且云海频现；山顶天气多变、风大温差明显，建议提前备防风外套。",
+    "source": {
+      "name": "维基百科：梵净山",
+      "url": "https://zh.wikipedia.org/wiki/%E6%A2%B5%E5%87%80%E5%B1%B1",
+      "retrievedAt": "2026-12-09"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/fanjing-mountain-1.jpg",
+        "thumb": "assets/img/thumb/fanjing-mountain-1.jpg",
+        "alt": "贵州梵净山红云金顶与天桥云海景观",
+        "credit": "Huangdan2060 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gorge,_Mount_Fanjing,_31_March_2020D.jpg"
+      },
+      {
+        "src": "assets/img/full/fanjing-mountain-2.jpg",
+        "thumb": "assets/img/thumb/fanjing-mountain-2.jpg",
+        "alt": "梵净山蘑菇石奇岩与武陵山脉远景",
+        "credit": "Huangdan2060 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jinding,_Mount_Fanjing,_31_March_2020a.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "slender-west-lake",
+    "name": "扬州瘦西湖",
+    "province": "江苏省",
+    "city": "扬州市",
+    "district": "邗江区",
+    "adcode": "321003",
+    "location": {
+      "lat": 32.4116,
+      "lng": 119.4239,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "清代扬州园林盛景的代表，狭长曲折的湖面串联五亭桥、二十四桥、白塔与堤岸垂柳，尽显江南水乡雅韵。",
+    "highlights": [
+      "五亭桥十五孔石拱与莲花亭阁倒影",
+      "长堤春柳、徐园与白塔园林水景",
+      "二十四桥与泛舟画舫的古典湖景"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "湖堤园林漫步",
+      "摇橹船游湖",
+      "古桥亭阁摄影"
+    ],
+    "transportNotes": "扬州东站或扬州站均可乘市内公交或打车约20–30分钟抵达瘦西湖南门。",
+    "seasonNotes": "阳春三月柳絮琼花盛放最为经典，秋季银杏桂花相伴亦适合慢游。",
+    "source": {
+      "name": "维基百科：瘦西湖",
+      "url": "https://zh.wikipedia.org/wiki/%E7%98%A6%E8%A5%BF%E6%B9%96",
+      "retrievedAt": "2026-12-09"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/slender-west-lake-1.jpg",
+        "thumb": "assets/img/thumb/slender-west-lake-1.jpg",
+        "alt": "扬州瘦西湖五亭桥与湖面碧波倒影",
+        "credit": "Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Slender_West_Lake_%E7%98%A6%E8%A5%BF%E6%B9%96_(5811418163).jpg"
+      },
+      {
+        "src": "assets/img/full/slender-west-lake-2.jpg",
+        "thumb": "assets/img/thumb/slender-west-lake-2.jpg",
+        "alt": "瘦西湖白塔园林与垂柳水岸景观",
+        "credit": "Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Slender_West_Lake_%E7%98%A6%E8%A5%BF%E6%B9%96_(5811982300).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "hanging-temple",
+    "name": "悬空寺",
+    "province": "山西省",
+    "city": "大同市",
+    "district": "浑源县",
+    "adcode": "140225",
+    "location": {
+      "lat": 39.6594,
+      "lng": 113.7086,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "mountains",
+      "photography"
+    ],
+    "summary": "始建于北魏末年的恒山绝壁木构建筑群，凭榫卯横梁嵌于翠屏峰半崖之间，融儒释道三教于一体。",
+    "highlights": [
+      "依托半崖横梁承重的惊险木构殿阁",
+      "佛道儒三教合一的古老泥塑与彩绘",
+      "恒山金龙峡谷悬崖奇险地形"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "悬崖古建仰望与登临",
+      "建筑结构摄影",
+      "与恒山或云冈石窟串联游览"
+    ],
+    "transportNotes": "距大同市区约65公里，可自驾、包车或乘旅游专线前往浑源县恒山景区方向。",
+    "seasonNotes": "夏秋山谷气候凉爽、日照角度适合上午拍摄悬崖建筑正面。",
+    "source": {
+      "name": "维基百科：悬空寺",
+      "url": "https://zh.wikipedia.org/wiki/%E6%82%AC%E7%A9%BA%E5%AF%BA",
+      "retrievedAt": "2026-12-09"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/hanging-temple-1.jpg",
+        "thumb": "assets/img/thumb/hanging-temple-1.jpg",
+        "alt": "山西恒山绝壁上的北魏悬空寺木构建筑群",
+        "credit": "Charlotte Marillet from Tokyo, Japan / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CHINA_-_Shanxi_-_Vue_depuis_le_temple_Xuankong_(2179766384).jpg"
+      },
+      {
+        "src": "assets/img/full/hanging-temple-2.jpg",
+        "thumb": "assets/img/thumb/hanging-temple-2.jpg",
+        "alt": "悬空寺栈道飞檐与金龙峡谷山崖景观",
+        "credit": "Charlotte Marillet from Tokyo, Japan / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CHINA_-_Shanxi_-_Vue_du_temple_Xuankong_(2179763132).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "jiayuguan-pass",
+    "name": "嘉峪关关城",
+    "province": "甘肃省",
+    "city": "嘉峪关市",
+    "district": "峪泉镇",
+    "adcode": "620201",
+    "location": {
+      "lat": 39.8017,
+      "lng": 98.2156,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "grassland-desert",
+      "photography"
+    ],
+    "summary": "明代万里长城西端起点与河西走廊咽喉要塞，内外城三重瓮城矗立戈壁之上，远眺祁连雪峰壮阔苍茫。",
+    "highlights": [
+      "内城、外城与罗城三重明代军事防御体系",
+      "光化楼、柔远楼与“天下雄关”城楼",
+      "戈壁大漠与祁连山雪峰同框的边塞风光"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "登明长城关城遗址",
+      "河西走廊边塞摄影",
+      "游览长城第一墩与悬壁长城"
+    ],
+    "transportNotes": "可乘兰新高铁至嘉峪关南站，出站打车或乘公交约20分钟抵达关城景区。",
+    "seasonNotes": "5至10月气候相对温和、晴日能见度高，傍晚落日斜照夯土城墙层次极佳。",
+    "source": {
+      "name": "维基百科：嘉峪关",
+      "url": "https://zh.wikipedia.org/wiki/%E5%98%89%E5%B3%AA%E5%85%B3",
+      "retrievedAt": "2026-12-09"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/jiayuguan-pass-1.jpg",
+        "thumb": "assets/img/thumb/jiayuguan-pass-1.jpg",
+        "alt": "甘肃嘉峪关明代关城城楼与戈壁远景",
+        "credit": "Dan Lundberg / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20160507_China_6087_crop_Jiayuguan_sRGB_(29881729872).jpg"
+      },
+      {
+        "src": "assets/img/full/jiayuguan-pass-2.jpg",
+        "thumb": "assets/img/thumb/jiayuguan-pass-2.jpg",
+        "alt": "嘉峪关内外城墙与祁连山脉边塞风光",
+        "credit": "David Stanley from Nanaimo, Canada / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jiayuguan_Fortress_(27473074547).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "yamdrok-lake",
+    "name": "羊卓雍措",
+    "province": "西藏自治区",
+    "city": "山南市",
+    "district": "浪卡子县",
+    "adcode": "540531",
+    "location": {
+      "lat": 28.9481,
+      "lng": 90.6928,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "mountains",
+      "photography"
+    ],
+    "summary": "西藏三大圣湖之一的高原堰塞湖，湖岸线蜿蜒曲折如珊瑚枝，湖水随天光云影呈现出深浅不一的松石蓝。",
+    "highlights": [
+      "岗巴拉山口俯瞰蜿蜒如玉带的松石蓝湖面",
+      "沿环湖公路近观水鸟、牧场与宁金抗沙雪峰",
+      "高原晴空下层次分明的湖光山色"
+    ],
+    "bestSeasons": [
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "山口全景眺望",
+      "环湖自驾观光",
+      "高原湖泊摄影"
+    ],
+    "transportNotes": "距拉萨市区约100公里，通常从拉萨包车、自驾或参团翻越岗巴拉山口前往。",
+    "seasonNotes": "夏秋草甸泛绿、晴天云影富于变化；湖面海拔约4441米，需注意高原反应与防风防晒。",
+    "source": {
+      "name": "维基百科：羊卓雍错",
+      "url": "https://zh.wikipedia.org/wiki/%E7%BE%8A%E5%8D%93%E9%9B%8D%E9%94%99",
+      "retrievedAt": "2026-12-09"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/yamdrok-lake-1.jpg",
+        "thumb": "assets/img/thumb/yamdrok-lake-1.jpg",
+        "alt": "西藏羊卓雍措高原松石蓝湖面与连绵山脉",
+        "credit": "Dennis G. Jarvis / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bos_grunniens_at_Yundrok_Yumtso_Lake.jpg"
+      },
+      {
+        "src": "assets/img/full/yamdrok-lake-2.jpg",
+        "thumb": "assets/img/thumb/yamdrok-lake-2.jpg",
+        "alt": "岗巴拉山口俯瞰蜿蜒的羊卓雍措湖湾",
+        "credit": "Luca Galuzzi (Lucag) / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:IMG_1565_Yamdrok_Tso.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "shaolin-temple",
+    "name": "嵩山少林寺",
+    "province": "河南省",
+    "city": "郑州市",
+    "district": "登封市",
+    "adcode": "410185",
+    "location": {
+      "lat": 34.5078,
+      "lng": 112.9356,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "mountains",
+      "family"
+    ],
+    "summary": "位于中岳嵩山少室山麓的禅宗祖庭与少林武术发源地，古刹常住院、历代高僧塔林与三皇寨峡谷栈道相接。",
+    "highlights": [
+      "禅宗祖庭常住院古建与千年银杏",
+      "中国现存规模最大的历代砖石塔林",
+      "少室山三皇寨石英岩绝壁栈道"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "古寺与塔林参观",
+      "观少林武术展演",
+      "三皇寨登山徒步"
+    ],
+    "transportNotes": "可从郑州或洛阳乘长途客车至登封市，再转乘市内公交前往嵩山少林景区。",
+    "seasonNotes": "春秋不冷不热，深秋常住院古银杏金黄尤为动人，可与龙门石窟串联游览。",
+    "source": {
+      "name": "维基百科：少林寺",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B0%91%E6%9E%97%E5%AF%BA",
+      "retrievedAt": "2026-12-09"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/shaolin-temple-1.jpg",
+        "thumb": "assets/img/thumb/shaolin-temple-1.jpg",
+        "alt": "河南嵩山少林寺山门与古建院落",
+        "credit": "Windmemories / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20241103_Sign_of_Cultural_Heritage_of_Shaolin_Temple.jpg"
+      },
+      {
+        "src": "assets/img/full/shaolin-temple-2.jpg",
+        "thumb": "assets/img/thumb/shaolin-temple-2.jpg",
+        "alt": "嵩山少林寺历代高僧砖石塔林景观",
+        "credit": "Gary Todd from Xinzheng, China / Wikimedia Commons（本站已缩放）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shaolin_Temple_(10199450903).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "tengwang-pavilion",
+    "name": "滕王阁",
+    "province": "江西省",
+    "city": "南昌市",
+    "district": "东湖区",
+    "adcode": "360102",
+    "location": {
+      "lat": 28.6811,
+      "lng": 115.8814,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "矗立赣江东岸的江南名楼，因初唐王勃《滕王阁序》流传千古，现存主体仿宋式明三暗七重檐楼阁气势恢宏。",
+    "highlights": [
+      "登临仿宋式九层飞檐主阁俯瞰赣江",
+      "馆内《滕王阁序》碑刻与江西历史文化展陈",
+      "华灯初上时的赣江两岸楼阁夜景"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "登名楼赏赣江落霞",
+      "历史文化展厅游览",
+      "滨江夜景漫步"
+    ],
+    "transportNotes": "南昌地铁1号线万寿宫站或滕王阁站出站步行即可抵达，交通十分便利。",
+    "seasonNotes": "春秋气候舒适、傍晚登楼观赏赣江落霞与亮灯夜景体验最佳。",
+    "source": {
+      "name": "维基百科：滕王阁",
+      "url": "https://zh.wikipedia.org/wiki/%E6%BB%95%E7%8E%8B%E9%98%81",
+      "retrievedAt": "2026-12-09"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/tengwang-pavilion-1.jpg",
+        "thumb": "assets/img/thumb/tengwang-pavilion-1.jpg",
+        "alt": "江西南昌赣江畔滕王阁仿宋式重檐楼阁",
+        "credit": "梦夕琳 / Wikimedia Commons（本站已缩放）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_4_of_Tengwang_Pavilion_Station_20240822.jpg"
+      },
+      {
+        "src": "assets/img/full/tengwang-pavilion-2.jpg",
+        "thumb": "assets/img/thumb/tengwang-pavilion-2.jpg",
+        "alt": "滕王阁飞檐斗拱与晴空江岸景观",
+        "credit": "Sherbet / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pavilion_of_Prince_Teng,_Nanchang,_China3.jpg"
+      }
+    ]
+  }
+]

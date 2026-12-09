@@ -308,7 +308,7 @@
       { title: '江南诗画 3 日', sub: '西湖 · 乌镇 · 拙政园', days: 3, ids: ['west-lake-hangzhou', 'wuzhen', 'suzhou-humble-garden'] },
       { title: '川西秘境 5 日', sub: '九寨沟 · 稻城亚丁', days: 5, ids: ['jiuzhaigou', 'daocheng-yading'] },
       { title: '古都人文 4 日', sub: '故宫 · 平遥古城 · 兵马俑', days: 4, ids: ['forbidden-city', 'pingyao-ancient-city', 'terracotta-army'] },
-      { title: '丝路大漠 5 日', sub: '张掖丹霞 · 鸣沙山月牙泉 · 莫高窟', days: 5, ids: ['zhangye-danxia', 'mingsha-mountain-crescent-spring', 'mogao-caves'] },
+      { title: '丝路大漠 5 日', sub: '张掖丹霞 · 鸣沙山月牙泉 · 莫高窟', days: 5, ids: ['zhangye-danxia', 'mingsha-crescent-lake', 'mogao-caves'] },
     ];
     /* B22：生成标准 RFC 5545 .ics 日历文件并触发浏览器下载，零外部依赖、支持苹果/谷歌/手机日历直接导入。 */
     function buildPlanIcs(plan) {
