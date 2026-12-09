@@ -1,0 +1,522 @@
+[
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "summer-palace",
+    "name": "颐和园",
+    "province": "北京市",
+    "city": "北京市",
+    "district": "海淀区",
+    "adcode": "110108",
+    "location": {
+      "lat": 39.9997,
+      "lng": 116.2755,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "清代皇家园林，以昆明湖与万寿山为基址，汲取江南园林造景手法，佛香阁、长廊与十七孔桥构成经典湖山画卷，1998年列入世界文化遗产。",
+    "highlights": [
+      "昆明湖与万寿山山水格局",
+      "长廊彩画与佛香阁中轴建筑群",
+      "十七孔桥与湖岸四季光影"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "园林漫步",
+      "古建鉴赏",
+      "湖畔摄影"
+    ],
+    "transportNotes": "可乘北京地铁4号线至北宫门站或西苑站，或乘西郊线至颐和园西门站；各门区步行可达核心景区。",
+    "seasonNotes": "春季湖岸柳色与西堤花木清新，秋季金叶映照昆明湖；冬季湖面结冰别具北国景致。",
+    "images": [
+      {
+        "src": "assets/img/full/summer-palace-1.jpg",
+        "thumb": "assets/img/thumb/summer-palace-1.jpg",
+        "alt": "北京颐和园昆明湖与远处万寿山佛香阁全景",
+        "credit": "HoweyYuan / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kunming_Lake_of_Summer_Palace_(20240706140421).jpg"
+      },
+      {
+        "src": "assets/img/full/summer-palace-2.jpg",
+        "thumb": "assets/img/thumb/summer-palace-2.jpg",
+        "alt": "颐和园万寿山与佛香阁建筑群",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Longevity_Hill_of_the_Summer_Palace.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：颐和园",
+      "url": "https://zh.wikipedia.org/wiki/%E9%A2%90%E5%92%8C%E5%9B%AD",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "yungang-grottoes",
+    "name": "云冈石窟",
+    "province": "山西省",
+    "city": "大同市",
+    "district": "云冈区",
+    "adcode": "140214",
+    "location": {
+      "lat": 40.1097,
+      "lng": 113.122,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "photography"
+    ],
+    "summary": "北魏时期开凿于武周山南麓的大型佛教石窟群，现存主要洞窟45座、大小造像数万尊，代表公元5世纪中国石窟雕刻艺术高峰，2001年列入世界文化遗产。",
+    "highlights": [
+      "昙曜五窟宏伟露天大佛造像",
+      "第5、6窟富丽彩绘与塔庙浮雕",
+      "北魏石窟艺术与东西方风格交融"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "石窟艺术参观",
+      "历史文化研学",
+      "博物馆游览"
+    ],
+    "transportNotes": "位于大同市西郊约16公里，可从大同市区乘公交旅游专线或出租车直达景区入口。",
+    "seasonNotes": "夏秋气候凉爽干燥，适宜户外步行游览；冬季风大寒冷，注意防风保暖。",
+    "images": [
+      {
+        "src": "assets/img/full/yungang-grottoes-1.jpg",
+        "thumb": "assets/img/thumb/yungang-grottoes-1.jpg",
+        "alt": "山西大同云冈石窟山崖洞窟与雕刻立面",
+        "credit": "Marcin Białek / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yungang11_2010.JPG"
+      },
+      {
+        "src": "assets/img/full/yungang-grottoes-2.jpg",
+        "thumb": "assets/img/thumb/yungang-grottoes-2.jpg",
+        "alt": "通往云冈石窟的景区礼佛大道与柱廊",
+        "credit": "Marcin Białek / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yungang_road_to_grottoes.JPG"
+      }
+    ],
+    "source": {
+      "name": "维基百科：云冈石窟",
+      "url": "https://zh.wikipedia.org/wiki/%E4%BA%91%E5%86%88%E7%9F%B3%E7%AA%9F",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "shanhaiguan",
+    "name": "山海关",
+    "province": "河北省",
+    "city": "秦皇岛市",
+    "district": "山海关区",
+    "adcode": "130303",
+    "location": {
+      "lat": 40.0094,
+      "lng": 119.7544,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "ancient-town",
+      "photography"
+    ],
+    "summary": "明代万里长城东部重要关隘，北倚燕山、南临渤海，素有“天下第一关”之称，连同老龙头入海长城与古城街巷构成完整的山海防卫体系。",
+    "highlights": [
+      "天下第一关箭楼与古城墙",
+      "老龙头长城入海奇观",
+      "燕山与渤海交汇的雄关地势"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "登关城遗址",
+      "古城漫步",
+      "海滨长城摄影"
+    ],
+    "transportNotes": "可乘高铁或普速列车至山海关站或秦皇岛站，出站后换乘市内公交或出租车即可抵达天下第一关与老龙头。",
+    "seasonNotes": "5月至10月气候舒适，海风宜人；初秋晴日能见度高，最适合远眺长城山海。",
+    "images": [
+      {
+        "src": "assets/img/full/shanhaiguan-1.jpg",
+        "thumb": "assets/img/thumb/shanhaiguan-1.jpg",
+        "alt": "河北秦皇岛山海关附近蜿蜒于山脊的明长城",
+        "credit": "PQ77wd / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_Wall_near_the_Shanhai_Pass.jpg"
+      },
+      {
+        "src": "assets/img/full/shanhaiguan-2.jpg",
+        "thumb": "assets/img/thumb/shanhaiguan-2.jpg",
+        "alt": "山海关城门与传统关城风貌历史影像",
+        "credit": "J. R. Harding / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:DV239_Shanhaiguan,_China.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：山海关",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B1%B1%E6%B5%B7%E5%85%B3",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "detian-waterfall",
+    "name": "德天跨国瀑布",
+    "province": "广西壮族自治区",
+    "city": "崇左市",
+    "district": "大新县",
+    "adcode": "451424",
+    "location": {
+      "lat": 22.8556,
+      "lng": 106.7225,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "photography"
+    ],
+    "summary": "位于中越边境归春河上的喀斯特阶梯瀑布，三级跌落气势磅礴，与越南一侧板约瀑布相连，四周峰丛翠竹环抱，是广西崇左最具代表性的山水奇观。",
+    "highlights": [
+      "归春河三级跌落跨国大瀑布",
+      "喀斯特峰林与亚热带河谷风光",
+      "多角度观景栈道与竹筏近观水雾"
+    ],
+    "bestSeasons": [
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "观瀑徒步",
+      "山水摄影",
+      "边境河谷游览"
+    ],
+    "transportNotes": "可乘高铁至崇左南站或南宁站，再换乘旅游直通车、客运班车或自驾前往大新县硕龙镇德天瀑布景区。",
+    "seasonNotes": "夏秋丰水期水量充沛、瀑布最为壮观；枯水期水流清澈秀美，各具风味。",
+    "images": [
+      {
+        "src": "assets/img/full/detian-waterfall-1.jpg",
+        "thumb": "assets/img/thumb/detian-waterfall-1.jpg",
+        "alt": "广西崇左德天跨国瀑布丰水期多级跌落全景",
+        "credit": "张元柏 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_%E5%B9%BF%E8%A5%BF_%E5%B4%87%E5%B7%A6_%E5%BE%B7%E5%A4%A9%E7%80%91%E5%B8%83_-_panoramio_(6).jpg"
+      },
+      {
+        "src": "assets/img/full/detian-waterfall-2.jpg",
+        "thumb": "assets/img/thumb/detian-waterfall-2.jpg",
+        "alt": "德天瀑布碧绿河水与喀斯特青山背景",
+        "credit": "kenner116 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ban_Gioc_-_Detian_Falls11.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：德天瀑布",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BE%B7%E5%A4%A9%E7%80%91%E5%B8%83",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "chaka-salt-lake",
+    "name": "茶卡盐湖",
+    "province": "青海省",
+    "city": "海西蒙古族藏族自治州",
+    "district": "乌兰县",
+    "adcode": "632821",
+    "location": {
+      "lat": 36.7014,
+      "lng": 99.0853,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "photography"
+    ],
+    "summary": "柴达木盆地东缘的天然结晶盐湖，海拔约3059米，晴朗微风时浅水盐面如明镜般倒映蓝天白云与远山雪峰，盐田小火车轨道深入湖心。",
+    "highlights": [
+      "高原盐湖倒影与开阔天际线",
+      "深入湖心的怀旧运盐小火车铁轨",
+      "盐雕景观与高原日落光影"
+    ],
+    "bestSeasons": [
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "高原风光摄影",
+      "湖心栈道漫步",
+      "乘坐观光小火车"
+    ],
+    "transportNotes": "常与青海湖串联游览，可从西宁自驾、包车或乘旅游班车/季节性旅游列车前往乌兰县茶卡镇。",
+    "seasonNotes": "6月至9月气候较温和，晴朗无风的清晨与傍晚最易拍出清晰倒影；高原紫外线强、昼夜温差大，注意防晒保暖。",
+    "images": [
+      {
+        "src": "assets/img/full/chaka-salt-lake-1.jpg",
+        "thumb": "assets/img/thumb/chaka-salt-lake-1.jpg",
+        "alt": "青海茶卡盐湖辽阔盐面与高原云影倒影",
+        "credit": "ZhengZhou / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chaqia_Salt_Lake.JPG"
+      },
+      {
+        "src": "assets/img/full/chaka-salt-lake-2.jpg",
+        "thumb": "assets/img/thumb/chaka-salt-lake-2.jpg",
+        "alt": "茶卡盐湖景区入口与远方高原群山",
+        "credit": "Woudloper / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entry_gate_to_the_Chaka_Salt_Lake_scenic_area,_Qinghai,_China.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：茶卡盐湖",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8C%B6%E5%8D%A1%E7%9B%90%E6%B9%96",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "western-xia-tombs",
+    "name": "西夏王陵",
+    "province": "宁夏回族自治区",
+    "city": "银川市",
+    "district": "西夏区",
+    "adcode": "640105",
+    "location": {
+      "lat": 38.4267,
+      "lng": 106.0006,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "grassland-desert",
+      "photography"
+    ],
+    "summary": "贺兰山东麓绵延戈壁上的西夏王朝皇家陵园遗址群，包含9座帝陵与众多陪葬墓，夯土陵台在苍茫山影下苍凉雄浑，配合西夏博物馆系统呈现党项历史文化。",
+    "highlights": [
+      "贺兰山麓辽阔戈壁中的夯土帝陵遗址",
+      "西夏博物馆西夏文碑刻与鎏金铜牛等文物",
+      "黄昏斜阳下的大漠遗址剪影"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "遗址徒步观览",
+      "博物馆历史研学",
+      "戈壁风光摄影"
+    ],
+    "transportNotes": "位于银川市区以西约30公里，可从银川市乘旅游专线、打车或自驾沿贺兰山路前往。",
+    "seasonNotes": "春秋气候干爽宜人，光线通透；夏季午间暴晒，建议上午或傍晚参观。",
+    "images": [
+      {
+        "src": "assets/img/full/western-xia-tombs-1.jpg",
+        "thumb": "assets/img/thumb/western-xia-tombs-1.jpg",
+        "alt": "西夏王陵三号陵复原展示与陵园格局",
+        "credit": "BabelStone / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reconstruction_of_Western_Xia_Mausoleum_3.jpg"
+      },
+      {
+        "src": "assets/img/full/western-xia-tombs-2.jpg",
+        "thumb": "assets/img/thumb/western-xia-tombs-2.jpg",
+        "alt": "西夏王陵七号陵出土石雕碑座文物",
+        "credit": "BabelStone / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stele_base_from_Western_Xia_Mausoleum_Number_7.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：西夏王陵",
+      "url": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%A4%8F%E7%8E%8B%E9%99%B5",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "jingpo-lake",
+    "name": "镜泊湖",
+    "province": "黑龙江省",
+    "city": "牡丹江市",
+    "district": "宁安市",
+    "adcode": "231084",
+    "location": {
+      "lat": 43.8833,
+      "lng": 128.95,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "family",
+      "photography"
+    ],
+    "summary": "约一万年前火山喷发玄武岩熔岩堰塞牡丹江河道形成的中国最大高山堰塞湖，兼具百里长湖、吊水楼瀑布与地下火山口森林等世界地质公园奇观。",
+    "highlights": [
+      "火山玄武岩峡谷上的吊水楼瀑布",
+      "百里火山堰塞湖碧波与林海倒影",
+      "镜泊湖世界地质公园火山熔岩地貌"
+    ],
+    "bestSeasons": [
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "游船观湖",
+      "瀑布观景",
+      "避暑休闲"
+    ],
+    "transportNotes": "可乘高铁至牡丹江站或东京城站，再换乘景区班车或包车前往镜泊湖风景区。",
+    "seasonNotes": "夏季凉爽宜人、瀑布水量丰沛，是东北著名避暑胜地；初秋层林尽染，湖山色彩丰富。",
+    "images": [
+      {
+        "src": "assets/img/full/jingpo-lake-1.jpg",
+        "thumb": "assets/img/thumb/jingpo-lake-1.jpg",
+        "alt": "黑龙江镜泊湖世界地质公园开阔湖面与苍翠群山",
+        "credit": "William L. Farr / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jingpohu_Lake,_Jingpohu_Global_Geopark,_Heilongjiang,_China_(10_September_2014).jpg"
+      },
+      {
+        "src": "assets/img/full/jingpo-lake-2.jpg",
+        "thumb": "assets/img/thumb/jingpo-lake-2.jpg",
+        "alt": "镜泊湖黄昏晚霞与平静湖面倒影",
+        "credit": "Kelly Zhang120 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_of_Jingpo_Lake_in_Heilongjiang_Province,_China.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：镜泊湖",
+      "url": "https://zh.wikipedia.org/wiki/%E9%95%9C%E6%B3%8A%E6%B9%96",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "tianya-haijiao",
+    "name": "天涯海角",
+    "province": "海南省",
+    "city": "三亚市",
+    "district": "天涯区",
+    "adcode": "460204",
+    "location": {
+      "lat": 18.2925,
+      "lng": 109.3519,
+      "coordSystem": "WGS-84"
+    },
+    "type": "coastal",
+    "themes": [
+      "coastal",
+      "family",
+      "photography"
+    ],
+    "summary": "位于三亚马岭山下南海之滨的热带海岸地标，椰林沙滩间耸立着刻有“天涯”“海角”字样的花岗岩巨石，海浪拍岸、落日壮阔，承载深厚的历史人文意象。",
+    "highlights": [
+      "“天涯”“海角”摩崖石刻花岗岩巨石",
+      "绵延椰林沙滩与南海开阔海岸线",
+      "傍晚热带海滨日落景观"
+    ],
+    "bestSeasons": [
+      "winter",
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "海岸漫步",
+      "礁石地标打卡",
+      "海滨日落摄影"
+    ],
+    "transportNotes": "距三亚凤凰国际机场约15公里，可乘三亚市区公交专线、出租车或自驾沿滨海路直达。",
+    "seasonNotes": "11月至次年4月气候温暖晴朗、少台风，是避寒观海的理想季节。",
+    "images": [
+      {
+        "src": "assets/img/full/tianya-haijiao-1.jpg",
+        "thumb": "assets/img/thumb/tianya-haijiao-1.jpg",
+        "alt": "海南三亚天涯海角椰林沙滩与南海碧波",
+        "credit": "钉钉 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tianya_Haijiao,_Sanya.jpg"
+      },
+      {
+        "src": "assets/img/full/tianya-haijiao-2.jpg",
+        "thumb": "assets/img/thumb/tianya-haijiao-2.jpg",
+        "alt": "天涯海角海岸花岗岩巨石与浪花",
+        "credit": "Anna Frodesiak / Wikimedia Commons（本站已缩放）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tianya_Haijiao_-_01.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：天涯海角",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E6%B6%AF%E6%B5%B7%E8%A7%92",
+      "retrievedAt": "2026-12-09"
+    }
+  }
+]

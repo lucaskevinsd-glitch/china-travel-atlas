@@ -10,7 +10,11 @@
     let d;
     try { d = await CTA.dataService.getById(params.id); }
     catch (e) {
-      el.innerHTML = '<h2>未找到</h2>' + CTA.ui.errorBox(e.code === 'DATA_NOT_FOUND' ? 'DATA_NOT_FOUND' : 'DATA_LOAD_FAILED') +
+      /* C3-3：加载失败与“不存在”分开表述——离线未缓存时显示“暂时无法加载”而非误导性的“未找到”，
+       * 并在离线时追加说明；DATA_NOT_FOUND 分支原样不变。 */
+      const notFound = e.code === 'DATA_NOT_FOUND';
+      el.innerHTML = '<h1>' + (notFound ? '未找到' : '暂时无法加载') + '</h1>' + CTA.ui.errorBox(notFound ? 'DATA_NOT_FOUND' : 'DATA_LOAD_FAILED') +
+        (!notFound && !navigator.onLine ? '<p class="muted">当前处于离线状态，该目的地的内容尚未缓存；恢复网络后可正常查看。</p>' : '') +
         '<p><a href="#/discover">返回发现页</a></p>';
       return;
     }
@@ -18,21 +22,41 @@
     const imgs = (d.images || []).filter(i => i && i.src);
     /* 横向画廊：第一张优先加载，其余懒加载；srcset 两档（缩略图 640w / 原图 1600w） */
     const hero = imgs.length
-      ? '<div class="gallery" data-gallery><div class="gallery-stage"><div class="gallery-track">' +
-        imgs.map((im, i) =>
-          '<figure class="slide"><img class="slide-img" src="' + esc(im.src) + '"' +
-          (im.thumb ? ' srcset="' + esc(im.thumb) + ' 640w, ' + esc(im.src) + ' 1600w" sizes="(max-width: 720px) 100vw, 1080px"' : '') +
-          (im.focus ? ' style="object-position:' + esc(CTA.ui.focusPos(im.focus)) + '"' : '') +
-          ' alt="' + esc(im.alt || d.name) + '" width="1600" height="1000" ' +
-          (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') +
-          ' onerror="CTA.galleryImgErr(this)"></figure>').join('') +
+      ? '<div class="gallery" data-gallery><div class="gallery-stage">' +
+        /* C3-2.8：画廊横滑轨道可键盘聚焦（tabindex=0，聚焦后方向键原生滚动；滚动事件经既有 setCur 同步计数与缩略图态） */
+        '<div class="gallery-track" tabindex="0" role="region" aria-label="图片画廊，可左右滚动查看">' +
+        /* B7-C：首屏只加载第 1 张全图；第 2 张起先以 640w 缩略图占位（data-full-* 暂存全图地址），
+           * 进入当前/相邻位置时 promote() 再换入全图 + srcset。此前三张全图都在首屏附近即加载（约 380KB，C3-4/C3-5 遗留）：
+           * 横向滚动轨道内的懒加载图仍在视口邻近距离内被浏览器提前加载，srcset 按 sizes 直接取 1600w。
+           * 换入后仍保留响应式 srcset、懒加载、异步解码与 onerror 降级；无 thumb 时回退原行为。 */
+        imgs.map((im, i) => {
+          if (i === 0) {
+            return '<figure class="slide"><img class="slide-img" src="' + esc(im.src) + '"' +
+              (im.thumb ? ' srcset="' + esc(im.thumb) + ' 640w, ' + esc(im.src) + ' 1600w" sizes="(max-width: 720px) 100vw, 1080px"' : '') +
+              (im.focus ? ' style="object-position:' + esc(CTA.ui.focusPos(im.focus)) + '"' : '') +
+              ' alt="' + esc(im.alt || d.name) + '" width="1600" height="1000" fetchpriority="high" decoding="async"' +
+              ' onerror="CTA.galleryImgErr(this)"></figure>';
+          }
+          if (im.thumb) {
+            return '<figure class="slide"><img class="slide-img" src="' + esc(im.thumb) + '"' +
+              ' data-full-src="' + esc(im.src) + '" data-full-srcset="' + esc(im.thumb) + ' 640w, ' + esc(im.src) + ' 1600w"' +
+              ' sizes="(max-width: 720px) 100vw, 1080px"' +
+              (im.focus ? ' style="object-position:' + esc(CTA.ui.focusPos(im.focus)) + '"' : '') +
+              ' alt="' + esc(im.alt || d.name) + '" width="1600" height="1000" decoding="async" loading="lazy"' +
+              ' onerror="CTA.galleryImgErr(this)"></figure>';
+          }
+          return '<figure class="slide"><img class="slide-img" src="' + esc(im.src) + '"' +
+            (im.focus ? ' style="object-position:' + esc(CTA.ui.focusPos(im.focus)) + '"' : '') +
+            ' alt="' + esc(im.alt || d.name) + '" width="1600" height="1000" decoding="async" loading="lazy"' +
+            ' onerror="CTA.galleryImgErr(this)"></figure>';
+        }).join('') +
         '</div><button type="button" class="gallery-prev" data-prev aria-label="上一张">‹</button>' +
         '<button type="button" class="gallery-next" data-next aria-label="下一张">›</button></div>' +
         '<div class="gallery-thumbs" role="group" aria-label="图片缩略图">' +
         imgs.map((im, i) =>
           '<button type="button" data-thumb="' + i + '" class="' + (i === 0 ? 'active' : '') + '" aria-label="第' + (i + 1) + '张图片">' +
-          '<img src="' + esc(im.thumb || im.src) + '" alt="" loading="lazy"></button>').join('') +
-        '</div><div class="gallery-bar"><span class="gallery-count" data-count>1 / ' + imgs.length + '</span>' +
+          '<img class="gallery-thumb-img" src="' + esc(im.thumb || im.src) + '" alt="" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')"></button>').join('') +
+        '</div><div class="gallery-bar"><span class="gallery-count" data-count aria-live="polite">1 / ' + imgs.length + '</span>' +
         '<a class="img-info" data-imginfo href="#/credits?dest=' + encodeURIComponent(d.id) + '&img=0">ⓘ 图片信息</a>' +
         '<button type="button" class="gallery-zoom" data-zoom>⤢ 放大</button></div></div>'
       : '<div class="detail-hero hero-placeholder">图片待补充（须有明确授权后才上线）</div>';
@@ -43,21 +67,36 @@
     if (d.bestSeasons && d.bestSeasons.length) factItems.push('<div><dt>适游季节</dt><dd>' + esc(d.bestSeasons.map(s => CTA.ui.seasonLabel(s)).join('、')) + '</dd></div>');
     if (d.suggestedDays) factItems.push('<div><dt>建议游玩</dt><dd>' + esc(d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天') + '</dd></div>');
     /* 2.2：移除“数据来源/最近核验”展示行（访客无用；数据保留在 JSON 中，图片版权见 #/credits） */
+    /* B7-A/B：首屏重组——画廊主视觉 → 眉题 + 名称 + 导语 → 主要操作（加入规划主按钮 + 收藏）→ 主题标签 → 规格条；
+       * 信息区按实际可用字段分节（每节 kicker + 标题，B6 模块标题语言）；seasonNotes 仅 3 条有，有则附在季节节、无则不渲染；
+       * 无 tips 字段，「旅行注意事项」模块不设、不编造。规格条、页内导航、推荐区与既有测试锚点（sec-* id、data-scroll-to）保持不变。 */
+    const seasonHtml = (d.bestSeasons && d.bestSeasons.length)
+      ? '<div class="chip-row">' + d.bestSeasons.map(s => '<span class="chip">' + esc(CTA.ui.seasonLabel(s)) + '</span>').join('') + '</div>' +
+        (d.seasonNotes ? '<p class="info-note">' + esc(d.seasonNotes) + '</p>' : '')
+      : '';
     el.innerHTML =
+      '<nav class="detail-crumb" aria-label="当前位置">' +
+      '<a href="#/">首页</a><span aria-hidden="true">/</span>' +
+      '<a href="#/discover">发现</a><span aria-hidden="true">/</span>' +
+      '<a href="#/discover?province=' + encodeURIComponent(d.province) + '">' + esc(d.province) + '</a><span aria-hidden="true">/</span>' +
+      '<span aria-current="page">' + esc(d.name) + '</span></nav>' +
       '<article class="detail">' + hero +
+      '<header class="detail-head">' +
       '<p class="detail-eyebrow" data-detail-no></p>' +
-      '<h2>' + esc(d.name) + '</h2>' +
-      '<p>' + esc(d.summary) + '</p>' +
+      '<h1>' + esc(d.name) + '</h1>' +
+      '<p class="detail-lede">' + esc(d.summary) + '</p>' +
+      '<div class="detail-actions"><a class="btn" href="#/planner?dest=' + encodeURIComponent(d.id) + '">加入规划</a>' +
+      '<button class="fav-btn" data-fav="' + esc(d.id) + '" aria-pressed="' + fav + '">' + (fav ? '⭐ 已收藏' : '☆ 收藏') + '</button>' +
+      '<button type="button" class="btn-ghost detail-share-btn" data-share-dest>分享链接</button></div>' +
+      '<div class="chip-row">' + (d.themes || []).map(t => '<a class="chip link-chip" href="#/discover?theme=' + encodeURIComponent(t) + '">' + esc((CTA.themeLabels || {})[t] || t) + '</a>').join('') + '</div>' +
+      '</header>' +
       '<dl class="fact-strip">' + factItems.join('') + '</dl>' +
-      '<div class="chip-row">' + (d.themes || []).map(t => '<span class="chip">' + esc((CTA.themeLabels || {})[t] || t) + '</span>').join('') + '</div>' +
-      '<div class="detail-actions"><button class="fav-btn" data-fav="' + esc(d.id) + '" aria-pressed="' + fav + '">' + (fav ? '⭐ 已收藏' : '☆ 收藏') + '</button>' +
-      '<a class="btn" href="#/planner?dest=' + encodeURIComponent(d.id) + '">加入规划</a></div>' +
-      '<nav class="detail-nav" aria-label="页面内导航"><button type="button" data-scroll-to="sec-highlights">主要特色</button><button type="button" data-scroll-to="sec-activities">推荐活动</button><button type="button" data-scroll-to="sec-plan">建议游玩</button><button type="button" data-scroll-to="sec-transport">交通说明</button><button type="button" data-scroll-to="rec-section" data-nav-related hidden>关联推荐</button></nav>' +
-      '<h3 id="sec-highlights">主要特色</h3><ul>' + (d.highlights || []).map(h => '<li>' + esc(h) + '</li>').join('') + '</ul>' +
-      '<h3 id="sec-activities">推荐活动</h3><ul>' + (d.activities || []).map(a => '<li>' + esc(a) + '</li>').join('') + '</ul>' +
-      '<h3 id="sec-plan">建议游玩</h3><p>' + esc(d.suggestedDays ? (d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天') : '') +
-      (d.seasonNotes ? '；' + esc(d.seasonNotes) : '') + '</p>' +
-      '<h3 id="sec-transport">交通说明</h3><p>' + esc(d.transportNotes || '') + '</p>' +
+      '<nav class="detail-nav" aria-label="页面内导航"><button type="button" data-scroll-to="sec-highlights">主要特色</button><button type="button" data-scroll-to="sec-activities">推荐活动</button><button type="button" data-scroll-to="sec-season">最佳季节</button><button type="button" data-scroll-to="sec-plan">建议游玩</button><button type="button" data-scroll-to="sec-transport">交通说明</button><button type="button" data-scroll-to="rec-section" data-nav-related hidden>关联推荐</button></nav>' +
+      '<section class="info-sec" id="sec-highlights"><div class="info-head"><p class="info-kicker">HIGHLIGHTS</p><h3>主要特色</h3></div><ul class="info-list">' + (d.highlights || []).map(h => '<li>' + esc(h) + '</li>').join('') + '</ul></section>' +
+      '<section class="info-sec" id="sec-activities"><div class="info-head"><p class="info-kicker">ACTIVITIES</p><h3>推荐活动</h3></div><ul class="info-list">' + (d.activities || []).map(a => '<li>' + esc(a) + '</li>').join('') + '</ul></section>' +
+      '<section class="info-sec" id="sec-season"><div class="info-head"><p class="info-kicker">BEST SEASON</p><h3>最佳旅行季节</h3></div>' + seasonHtml + '</section>' +
+      '<section class="info-sec" id="sec-plan"><div class="info-head"><p class="info-kicker">SUGGESTED DAYS</p><h3>建议游玩</h3></div><p>' + esc(d.suggestedDays ? (d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天') : '') + '</p></section>' +
+      '<section class="info-sec" id="sec-transport"><div class="info-head"><p class="info-kicker">TRANSPORT</p><h3>交通说明</h3></div><p>' + esc(d.transportNotes || '') + '</p></section>' +
       '<section id="rec-section" hidden><h3>关联推荐</h3>' +
       '<div class="rec-module" data-rec-nearby hidden><h4>附近值得一起游览</h4><p class="rec-intro">直线距离 300 公里以内，适合顺路一起游览</p><div class="card-grid"></div></div>' +
       '<div class="rec-module" data-rec-similar hidden><h4>相似旅行体验</h4><p class="rec-intro">与这里有相似的主题与旅行体验</p><div class="card-grid"></div></div>' +
@@ -65,14 +104,44 @@
       '</section>' +
       '</article>';
 
-    /* 页内导航：按钮 + scrollIntoView，不用 #sec-* 锚点（Hash 路由会把裸锚点当成未知路由）。
-       相关目的地按钮仅在有相关结果时显示，避免无效控件。 */
-    el.querySelector('.detail-nav').addEventListener('click', function (e) {
+    const shareBtn = el.querySelector('[data-share-dest]');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () {
+        const shareUrl = location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(
+            () => CTA.ui.toast('已复制目的地链接'),
+            () => CTA.ui.toast('复制失败，请手动复制地址栏链接')
+          );
+        } else {
+          CTA.ui.toast('当前浏览器不支持一键复制');
+        }
+      });
+    }
+    /* 页内导航：按钮 + scrollIntoView + 滚动高亮当前章节。 */
+    const detailNav = el.querySelector('.detail-nav');
+    const setActiveNav = id => {
+      detailNav.querySelectorAll('[data-scroll-to]').forEach(b =>
+        b.classList.toggle('active', b.getAttribute('data-scroll-to') === id));
+    };
+    detailNav.addEventListener('click', function (e) {
       const btn = e.target.closest('[data-scroll-to]');
       if (!btn) return;
-      const target = el.querySelector('#' + btn.getAttribute('data-scroll-to'));
+      const sid = btn.getAttribute('data-scroll-to');
+      setActiveNav(sid);
+      const target = el.querySelector('#' + sid);
       if (target) target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     });
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(ent => { if (ent.isIntersecting) setActiveNav(ent.target.id); });
+      }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+      el.querySelectorAll('.info-sec[id], #rec-section').forEach(sec => obs.observe(sec));
+      window.addEventListener('hashchange', function cleanupObs() {
+        obs.disconnect();
+        window.removeEventListener('hashchange', cleanupObs);
+      });
+    }
     /* B5 关联推荐：三层（附近 / 相似体验 / 延伸探索），由 recommendations.js 计算；模块为空时隐藏，不凑数。
        当前目的地不推荐自己，三层之间不重复（引擎内去重）。 */
     (async () => {
@@ -85,7 +154,8 @@
           const parts = ['No.' + String(pos + 1).padStart(2, '0')];
           const typeLabel = (CTA.typeLabels || {})[d.type];
           if (typeLabel) parts.push(typeLabel);
-          parts.push(d.province, d.city);
+          parts.push(d.province);
+          if (d.city && d.city !== d.province) parts.push(d.city);
           eyebrow.textContent = parts.join(' · ');
         }
         if (!CTA.recommendations || typeof CTA.recommendations.getRecommendations !== 'function') return;
@@ -97,10 +167,22 @@
           { key: 'extended', sel: '[data-rec-extended]' },
         ];
         let shown = 0;
+        /* C2-B-2：空层不再静默隐藏，显示轻量说明（不凑数、不改算法权重与匹配逻辑）。
+         * 空结果≠系统错误：文案只陈述规则与事实（300 公里内无其他已收录目的地；同一地区/同一主题未达分数）。 */
+        const EMPTY_NOTE = {
+          nearby: '附近 300 公里内暂无其他已收录的目的地，因此没有附近推荐。',
+          similar: '暂无与这里体验相似的目的地（共同主题与同类型均未达到推荐分数）。',
+          extended: '暂无符合延伸探索规则的结果：没有同一地区或同一主题的目的地达到推荐分数。',
+        };
         mods.forEach(m => {
           const items = rec[m.key] || [];
-          if (!items.length) return;
           const box = el.querySelector(m.sel);
+          if (!items.length) {
+            box.querySelector('.card-grid').innerHTML = '<p class="rec-empty">' + EMPTY_NOTE[m.key] + '</p>';
+            box.hidden = false;
+            shown++;
+            return;
+          }
           box.querySelector('.card-grid').innerHTML = items.map(x =>
             CTA.ui.destCard(x.dest, { no: noOf(x.dest.id), note: x.reason })).join('');
           box.hidden = false;
@@ -123,14 +205,25 @@
       let cur = 0;
       function goTo(i) {
         const t = Math.max(0, Math.min(imgs.length - 1, i));
+        promote(t); promote(t + 1);
         track.scrollTo({ left: t * track.clientWidth, behavior: 'smooth' });
       }
       const promoted = new Set([0]);
+      /* B7-C：换入全图——仅当 img 带有 data-full-src（即初始为缩略图占位）时才换；换入后删 data 属性，
+         * 避免 galleryImgErr 的 clone 重试走旧地址；同时把 loading 改 eager（与既有预加载策略一致）。 */
       function promote(i) {
         if (i < 0 || i >= imgs.length || promoted.has(i)) return;
         promoted.add(i);
         const img = track.children[i] && track.children[i].querySelector('img');
-        if (img) img.loading = 'eager';
+        if (!img) return;
+        if (img.hasAttribute('data-full-src')) {
+          img.src = img.getAttribute('data-full-src');
+          const ss = img.getAttribute('data-full-srcset');
+          if (ss) img.setAttribute('srcset', ss);
+          img.removeAttribute('data-full-src');
+          img.removeAttribute('data-full-srcset');
+        }
+        img.loading = 'eager';
       }
       function setCur(i) {
         if (i === cur) { promote(cur + 1); return; }
@@ -138,7 +231,7 @@
         countEl.textContent = (cur + 1) + ' / ' + imgs.length;
         if (infoLink) infoLink.href = '#/credits?dest=' + encodeURIComponent(d.id) + '&img=' + cur;
         thumbBtns.forEach((b, j) => b.classList.toggle('active', j === cur));
-        promote(cur + 1);
+        promote(cur); promote(cur + 1);
       }
       let ticking = false;
       track.addEventListener('scroll', () => {
@@ -168,8 +261,26 @@
         '<p class="lb-caption"><a class="lb-info" data-lbinfo href="#">ⓘ 图片信息</a></p><p class="lb-count"></p>';
       document.body.appendChild(lb);
       const lbImg = lb.querySelector('.lb-img');
+      /* C3-5：灯箱大图失败回退——此前 lb-img 无 onerror，破图只显示浏览器碎图图标。
+         失败时隐藏破图、显示文字 + 重试（重试复用当前索引，不替原节点，避免后续 showLb 写到已分离节点）。 */
+      const lbFallback = document.createElement('div');
+      lbFallback.className = 'lb-fallback'; lbFallback.hidden = true;
+      const lbFallbackText = document.createElement('p');
+      lbFallbackText.textContent = '图片加载失败';
+      const lbRetry = document.createElement('button');
+      lbRetry.type = 'button'; lbRetry.className = 'lb-retry'; lbRetry.textContent = '重试';
+      lbRetry.addEventListener('click', () => {
+        lbFallback.hidden = true; lbImg.style.visibility = '';
+        lbImg.src = imgs[cur].src;
+      });
+      lbFallback.appendChild(lbFallbackText); lbFallback.appendChild(lbRetry);
+      lb.appendChild(lbFallback);
+      lbImg.addEventListener('error', () => { lbImg.style.visibility = 'hidden'; lbFallback.hidden = false; });
+      lbImg.addEventListener('load', () => { lbImg.style.visibility = ''; lbFallback.hidden = true; });
       function showLb(i) {
         cur = Math.max(0, Math.min(imgs.length - 1, i));
+        promote(cur);
+        lbFallback.hidden = true; lbImg.style.visibility = '';
         lbImg.src = imgs[cur].src;
         lbImg.alt = imgs[cur].alt || d.name;
         const lbInfo = lb.querySelector('[data-lbinfo]');
@@ -184,7 +295,9 @@
       /* 灯箱焦点管理：打开时保存触发控件并移入焦点；Tab/Shift+Tab 陷阱在灯箱内；
          Escape/遮罩点击关闭；关闭后焦点返回触发控件（不存在则回退到放大按钮）。 */
       let lbOpen = false, lbTrigger = null;
-      const lbFocusables = () => [lb.querySelector('.lb-close'), lb.querySelector('.lb-prev'), lb.querySelector('.lb-next')].filter(Boolean);
+      /* C3-2.5：焦点陷阱纳入「图片信息」链接（按 DOM 顺序排最后：关闭→上一张→下一张→图片信息）；
+         此前陷阱只含三个按钮，链接在 Tab 顺序中被跳过（C3-0 实测）。 */
+      const lbFocusables = () => [lb.querySelector('.lb-close'), lb.querySelector('.lb-prev'), lb.querySelector('.lb-next'), lb.querySelector('[data-lbinfo]')].filter(Boolean);
       function openLb(trigger) {
         if (lbOpen) return;
         lbOpen = true;
@@ -219,6 +332,21 @@
       lb.querySelector('.lb-prev').addEventListener('click', () => showLb(cur - 1));
       lb.querySelector('.lb-next').addEventListener('click', () => showLb(cur + 1));
       lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+      /* B7-C：灯箱移动端触控滑动——横向滑动 >50px 切上一张/下一张；从按钮或链接上起手不触发（避免与点击冲突）；
+         * 纵向滑动不拦截（不影响页面滚动）；合成 TouchEvent 探针见 tests/e2e/b7-accept.mjs。 */
+      let lbTouchX = null, lbTouchY = null;
+      lb.addEventListener('touchstart', e => {
+        if (e.target.closest('button, a')) return;
+        const t = e.changedTouches[0];
+        lbTouchX = t.clientX; lbTouchY = t.clientY;
+      }, { passive: true });
+      lb.addEventListener('touchend', e => {
+        if (lbTouchX == null) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - lbTouchX, dy = t.clientY - lbTouchY;
+        lbTouchX = null; lbTouchY = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) showLb(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
       const zoomBtn = gallery.querySelector('[data-zoom]');
       zoomBtn.addEventListener('click', e => { showLb(cur); openLb(e.currentTarget); });
       track.addEventListener('click', e => { if (e.target.closest('img')) { showLb(cur); openLb(zoomBtn); } });

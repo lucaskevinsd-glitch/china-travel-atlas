@@ -1,6 +1,6 @@
 /* China Travel Atlas — 设计系统（2.0）。变量集中定义；禁止用缩小字体解决布局问题，窄屏靠换行/单列/横滑。 */
 :root{
-  --bg:#FAF6EE; --surface:#FFFFFF; --surface-2:#FBFAF6; --ink:#1E2A26; --muted:#5C6B64;
+  --bg:#FAF6EE; --surface:#FFFFFF; --surface-2:#FBFAF6; --ink:#1E2A26; --muted:#5C6B64; --ink-soft:#46544D; /* B6-C：--ink-soft 此前多处引用但未定义（首页导航/副标题/侧卡/页脚静默回退为正文色），现补定义；#46544D 在米色底 7.39:1、白底 7.97:1 */
   --brand:#1F5C4D; --brand-2:#166B8A; --brand-ink:#FFFFFF; --accent:#B25E1F; --accent-deep:#9A4E18;
   --line:#DDD8CB; --warn-bg:#FDF3E3; --warn-ink:#7A4A12; --err-bg:#FDECEC; --err-ink:#8C2B2B;
   --radius:6px; --radius-lg:20px; --radius-sm:8px; --gap:16px;
@@ -15,6 +15,13 @@ html{font-size:var(--fs-base)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.6}
 a{color:var(--brand)}
 :focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+/* C3-2：仅读屏可见（视觉隐藏但保留在无障碍树中，供轮播位置说明与外链提示使用） */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* C3-2.3：跳过导航链接——默认移出视口不干扰布局，键盘聚焦时固定显示在左上角 */
+.skip-link{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;z-index:9999;padding:10px 16px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:var(--fs-base);font-weight:700;text-decoration:none;border:2px solid var(--brand);border-radius:8px;box-shadow:var(--shadow-md);cursor:pointer}
+/* C3-2.8：外链新窗口标记（视觉小符号；读屏提示用 .sr-only 文本） */
+.ext-mark{margin-left:2px;font-size:12px}
 .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:20px;padding:10px 18px;background:var(--surface);border-bottom:2px solid var(--ink)}
 .brand{font-weight:700;font-size:var(--fs-lg);color:var(--ink);text-decoration:none;white-space:nowrap}
 .masthead-meta{font-family:var(--font-latin);font-size:12px;letter-spacing:.18em;color:var(--muted);white-space:nowrap}
@@ -22,9 +29,14 @@ a{color:var(--brand)}
 .top-nav a{color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:8px}
 .top-nav a.active{color:var(--brand);font-weight:700;background:#E9F2ED}
 .offline-tip{background:var(--warn-bg);color:var(--warn-ink);text-align:center;padding:6px 10px;font-size:var(--fs-sm)}
+/* C3-3：SW 新版本更新提示（平时 hidden；有新版本等待激活或已生效时显示，见 app.js） */
+.update-banner{background:var(--brand);color:var(--brand-ink);text-align:center;padding:8px 10px;font-size:var(--fs-sm)}
+.update-btn{margin-left:10px;padding:4px 14px;border:1px solid var(--brand-ink);border-radius:999px;background:var(--brand-ink);color:var(--brand);font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer}
+.update-btn-ghost{background:transparent;color:var(--brand-ink);font-weight:400}
 .app-main{max-width:var(--maxw);margin:0 auto;padding:20px 18px calc(var(--tabbar-h) + 28px)}
 .muted{color:var(--muted)} .warn{color:var(--warn-ink)}
-h2{font-size:var(--fs-xl);margin:6px 0 10px} h3{margin:22px 0 8px}
+/* C3-2.1：页级 h1 与 h2 同字号同边距，h2→h1 不改变视觉层级；首页 .home-h1 h1 与版权页 .credits-page h1 在后文以更高特异度覆盖 */
+h1{font-size:var(--fs-xl);margin:6px 0 10px} h2{font-size:var(--fs-xl);margin:6px 0 10px} h3{margin:22px 0 8px}
 /* 首页主视觉：通栏 + 双向渐变（顶部暗角与底部暗角），搜索卡负边距压在主视觉底边 */
 .hero{position:relative;border-radius:0;overflow:hidden;background:#20312B;min-height:560px;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);margin-bottom:8px}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -43,12 +55,9 @@ h2{font-size:var(--fs-xl);margin:6px 0 10px} h3{margin:22px 0 8px}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .section-head h3{margin:22px 0 8px}
 .section-more{font-size:var(--fs-sm);text-decoration:none;white-space:nowrap}
-/* 主题横滑 */
-.theme-scroll{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-.theme-card{scroll-snap-align:start;flex:0 0 auto;padding:12px 18px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--brand);text-decoration:none;font-weight:600;box-shadow:var(--shadow-sm)}
 /* 目的地卡片 */
 .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--gap)}
-.dest-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform var(--t-med),box-shadow var(--t-med)}
+.dest-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform var(--t-med),box-shadow var(--t-med)}
 @media (hover:hover){
   .dest-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
   .card-link:hover .card-img{transform:scale(1.03)}
@@ -62,6 +71,8 @@ h2{font-size:var(--fs-xl);margin:6px 0 10px} h3{margin:22px 0 8px}
 .card-img,.slide-img{background:linear-gradient(100deg,#E7E2D4 30%,#F1EDE0 50%,#E7E2D4 70%);background-size:200% 100%;animation:img-shimmer 1.6s linear infinite}
 @keyframes img-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
 .card-img-placeholder{display:flex;align-items:center;justify-content:center;font-size:44px}
+/* C3-5：图片加载失败的文字占位（imgErr 生成）用小字号，否则“图片加载失败”6 字在 120/160px 缩略图框内溢出；无图时的 🏞️ 占位仍用上面 44px */
+.card-img-placeholder.img-err,.hero-placeholder.img-err{font-size:14px;line-height:1.5;text-align:center;padding:4px;overflow:hidden}
 .card-body{padding:12px 14px}
 .card-body h3{margin:0 0 4px}
 .card-loc{color:var(--muted);margin:0 0 6px;font-size:var(--fs-sm)}
@@ -89,9 +100,41 @@ h2{font-size:var(--fs-xl);margin:6px 0 10px} h3{margin:22px 0 8px}
 .dest-card{position:relative}
 .dest-card>.fav-btn{position:absolute;top:10px;right:10px;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font-size:20px;box-shadow:var(--shadow-sm)}
 .dest-card>.fav-btn[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
-.btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--brand);color:var(--brand-ink);text-decoration:none}
+/* C2-A：收藏多选复选框（卡片左上角）与规划器指定目的地选择器 */
+.dest-card>.fav-pick{position:absolute;top:10px;left:10px;z-index:2;display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:var(--fs-sm);font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm)}
+.dest-card>.fav-pick input{width:20px;height:20px;accent-color:var(--brand);cursor:pointer;margin:0}
+.dest-card.picked{outline:3px solid var(--brand);outline-offset:-3px}
+.dest-card.pickable .card-badges{top:64px}
+.fav-plan-bar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:0 0 16px;box-shadow:var(--shadow-sm)}
+.fav-plan-bar p{margin:0 0 8px}
+.fav-picked-list{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
+.fav-picked-list:empty{display:none}
+.fav-picked-list li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fav-picked-actions{margin-left:auto;display:flex;gap:6px}
+.fav-picked-actions button,.fav-plan-actions button{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--brand);cursor:pointer;font-size:var(--fs-sm);font-weight:600}
+.fav-picked-actions button:disabled{opacity:.4;cursor:default}
+.fav-plan-actions{display:flex;gap:8px;flex-wrap:wrap}
+.fav-plan-actions [data-act="plan-selected"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.fav-plan-actions [data-act="plan-selected"]:disabled{opacity:.5;cursor:default}
+.pin-picker{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:14px 0;box-shadow:var(--shadow-sm)}
+.pin-picker h3{margin:0 0 6px}
+.pin-picker p{margin:0 0 10px}
+.pin-picker label{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-sm)}
+.pin-picker input[type="search"]{min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:var(--fs-base);background:#fff;width:100%}
+.pin-search-results{margin:10px 0}
+.pin-search-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pin-search-list li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pin-search-list button,.pin-row-actions button,.pin-picker [data-act="clear-pins"]{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--brand);cursor:pointer;font-size:var(--fs-sm);font-weight:600}
+.pin-search-list button:disabled,.pin-row-actions button:disabled{opacity:.4;cursor:default}
+.pin-list{list-style:none;margin:10px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pin-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.pin-no{font-weight:700;color:var(--brand);min-width:18px;text-align:center}
+.pin-name{font-weight:700}
+.pin-conflict{color:var(--err-ink);font-size:var(--fs-sm);font-weight:600}
+.pin-row-actions{margin-left:auto;display:flex;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:10px;background:var(--brand);color:var(--brand-ink);text-decoration:none;font-size:var(--fs-base);font-weight:600;cursor:pointer}
 /* 发现页筛选 */
-.filter-form{display:flex;gap:12px;flex-wrap:wrap;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-sm)}
+.filter-form{display:flex;gap:12px;flex-wrap:wrap;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:var(--shadow-sm)}
 .filter-form label{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-sm);flex:1 1 150px}
 .filter-form input,.filter-form select{min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:var(--fs-base);background:#fff;width:100%}
 .filter-form button{min-height:44px;padding:8px 20px;border:0;border-radius:10px;background:var(--brand);color:var(--brand-ink);cursor:pointer;font-size:var(--fs-base)}
@@ -142,6 +185,8 @@ h2{font-size:var(--fs-xl);margin:6px 0 10px} h3{margin:22px 0 8px}
 .gallery-thumbs button{flex:0 0 auto;padding:0;border:3px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none}
 .gallery-thumbs button.active{border-color:var(--accent)}
 .gallery-thumbs img{display:block;width:120px;aspect-ratio:8/5;object-fit:cover}
+/* C3-5：缩略图加载失败占位保持原尺寸（imgErr 替换成的 div 不再命中上面的 img 尺寸规则） */
+.gallery-thumbs .card-img-placeholder{width:120px;aspect-ratio:8/5}
 @media (max-width:720px){.gallery-thumbs img{width:84px}}
 .gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .gallery-track::-webkit-scrollbar{display:none}
@@ -162,6 +207,13 @@ h2{font-size:var(--fs-xl);margin:6px 0 10px} h3{margin:22px 0 8px}
 .lb-next{right:16px;top:50%;transform:translateY(-50%)}
 .lb-caption{position:absolute;left:16px;bottom:34px;color:#E8E4D8;font-size:var(--fs-sm);margin:0}
 .lb-count{position:absolute;right:16px;bottom:34px;color:#E8E4D8;font-size:var(--fs-sm);margin:0}
+/* C3-5：灯箱大图加载失败回退（居中文字 + 重试，与深色灯箱底色一致） */
+.lb-fallback{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#E8E4D8}
+.lb-fallback[hidden]{display:none}
+.lb-fallback p{margin:0}
+.lb-retry{min-height:44px;padding:6px 20px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:transparent;color:#fff;font-size:15px;cursor:pointer}
+/* C3-2.5：灯箱内信息链接在深色背景上用浅色——原 #9A4E18 为浅色背景设计，在灯箱深底上对比度不足（axe 4.11 实测 color-contrast 违规）；#F5C99B 与深底对比度 >4.5:1 */
+.lightbox .lb-info{color:#F5C99B}
 .site-footer{max-width:var(--maxw);margin:0 auto;padding:10px 18px calc(var(--tabbar-h) + 20px);color:var(--muted);font-size:var(--fs-sm)}
 .bottom-tabs{display:none}
 @media (prefers-reduced-motion: reduce){
@@ -180,6 +232,8 @@ h2{font-size:var(--fs-xl);margin:6px 0 10px} h3{margin:22px 0 8px}
   .hero-eyebrow span+span:before{content:none}
   .hero-search{flex-direction:column}
   .hero-search button{width:100%}
+  /* B6-B4：移动端筛选按钮通栏，与首页搜索按钮一致 */
+  .filter-form button{width:100%}
   .detail-nav{top:48px}
   .detail h3, .detail section{scroll-margin-top:180px}
   div.disc-band img{height:200px}
@@ -192,24 +246,40 @@ h2{font-size:var(--fs-xl);margin:6px 0 10px} h3{margin:22px 0 8px}
   .slide-img{max-height:560px}
 }
 /* 发现页头图条（B2 精选聚光灯）与低结果承接区 */
-.disc-band{margin:0 0 18px;overflow:hidden;position:relative;display:block;border-radius:12px;text-decoration:none;color:#fff}
+.disc-band{margin:0 0 18px;overflow:hidden;position:relative;display:block;border-radius:10px;text-decoration:none;color:#fff}
 .disc-band img{width:100%;height:260px;object-fit:cover;display:block;transition:transform .8s ease}
 .disc-band:hover img{transform:scale(1.03)}
-.disc-band::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.62),rgba(8,8,8,0) 55%);pointer-events:none}
+.disc-band::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.72),rgba(8,8,8,0) 62%);pointer-events:none}
 .disc-band-cap{position:absolute;left:22px;right:22px;bottom:18px;z-index:1;display:flex;flex-direction:column;gap:4px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .disc-band-kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
 .disc-band-title{font-size:clamp(24px,3.4vw,36px);font-weight:700;line-height:1.2}
 .disc-band-sub{font-size:14px;opacity:.92}
 @media (prefers-reduced-motion: reduce) { .disc-band img { transition: none; } }
 /* B3：发现页灵感中心 */
-.disc-mod{margin:0 0 44px}
+.disc-mod{margin:0 0 44px;scroll-margin-top:128px}
 .disc-mod-head{margin:0 0 16px}
-.disc-mod-kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-deep);font-weight:700;font-family:var(--font-latin)}
-.disc-mod-head h3{margin:6px 0 4px;font-size:clamp(22px,2.6vw,28px)}
-.disc-mod-intro{margin:0;color:var(--muted);font-size:15px}
+.disc-mod-kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-deep);font-weight:700;font-family:var(--font-latin)}
+.disc-mod-head h3{margin:0 0 8px;font-size:30px;letter-spacing:.01em}
+.disc-mod-intro{margin:0;color:var(--ink-soft);font-size:15px}
 .disc-mod-foot{margin-top:12px;text-align:right}
-.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 16px;font-size:14px;cursor:pointer;min-height:44px}
 .btn-ghost:hover{border-color:var(--accent)}
+/* B6-B1：发现页本页导航——灵感视图内粘性横滑条；按钮滚动，不改 hash，不触发路由。
+   top:54px 贴住吸顶顶栏（实测顶栏 60px：内边距 10+10、链接高 38、底边 2；移动端顶栏隐藏时为 0，见下方移动端规则）。 */
+.disc-jump{position:sticky;top:60px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:0 0 18px;background:var(--bg);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.disc-jump::-webkit-scrollbar{display:none}
+.disc-jump button{flex:0 0 auto;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand);font-size:var(--fs-sm);font-weight:600;cursor:pointer;white-space:nowrap}
+.disc-jump button:hover{border-color:var(--brand)}
+/* B6-B2：主题快捷筛选——与主题下拉同一状态源；横滑不换行，数量来自真实索引。 */
+.theme-quick{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.theme-quick::-webkit-scrollbar{display:none}
+.theme-quick-chip{flex:0 0 auto;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand);font-size:var(--fs-sm);font-weight:600;cursor:pointer;white-space:nowrap}
+.theme-quick-chip:hover{border-color:var(--brand)}
+.theme-quick-chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+/* B6-B3：结果排序——仅视图内排序，不进 URL；控件与结果数同一行。 */
+.disc-result-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.disc-sort{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--muted);font-weight:600}
+.disc-sort select{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:var(--fs-sm);background:#fff;color:var(--ink);cursor:pointer}
 /* M2/M3 横向滑动 */
 .disc-hscroll{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .disc-hscroll::-webkit-scrollbar{height:6px}
@@ -223,8 +293,8 @@ h2{font-size:var(--fs-xl);margin:6px 0 10px} h3{margin:22px 0 8px}
 /* M3 主题条 */
 .theme-chip-card{flex:0 0 200px;scroll-snap-align:start;position:relative;display:block;border-radius:10px;overflow:hidden;text-decoration:none;color:#fff}
 .theme-chip-card img{width:100%;height:120px;object-fit:cover;display:block}
-.theme-chip-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.6),rgba(8,8,8,0) 60%)}
-.theme-chip-card-body{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;display:flex;flex-direction:column}
+.theme-chip-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.62),rgba(8,8,8,0) 55%)}
+.theme-chip-card-body{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;display:flex;flex-direction:column;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .theme-chip-card-name{font-weight:700;font-size:16px}
 .theme-chip-card-count{font-size:12px;opacity:.9}
 /* M4 小众 2×2 */
@@ -246,13 +316,17 @@ h2{font-size:var(--fs-xl);margin:6px 0 10px} h3{margin:22px 0 8px}
 .disc-news-meta a{color:inherit}
 /* M6 趣味 2×2 */
 .disc-fun-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.fun-card{display:flex;gap:14px;text-decoration:none;color:inherit;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.fun-card{display:flex;gap:14px;text-decoration:none;color:inherit;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
 .fun-card img{width:96px;height:72px;object-fit:cover;border-radius:8px;flex:none}
 .fun-card-body{display:flex;flex-direction:column;gap:4px;min-width:0}
 .fun-card-q{font-weight:700;font-size:16px;line-height:1.35}
 .fun-card-desc{font-size:13px;color:var(--muted);line-height:1.5}
 @media (max-width:720px){
-  .disc-mod{margin-bottom:36px}
+  .disc-mod{margin-bottom:36px;scroll-margin-top:68px}
+  /* B6-C：发现页模块标题与首页 .sec-title 同字号（桌面 30px / 移动 24px） */
+  .disc-mod-head h3{font-size:24px}
+  /* B6-B1：移动端顶栏隐藏，本页导航贴顶 */
+  .disc-jump{top:0}
   .season-card{flex-basis:240px}
   .theme-chip-card{flex-basis:168px}
   .disc-gem-grid,.disc-fun-grid{grid-template-columns:1fr}
@@ -321,6 +395,13 @@ h2{font-size:var(--fs-xl);margin:6px 0 10px} h3{margin:22px 0 8px}
 /* 首页沉浸模式：隐藏全局顶栏，页内导航在首屏之后出现；主容器顶部不留白 */
 body.home-hero .topbar { display: none; }
 body.home-hero .app-main { padding-top: 0; }
+/* C3-4：首屏预留——启动加载态（home-boot）期间 #app 即占满首屏（与轮播同高：100svh 且不低于 540px、
+   同底色 #141210），数据挂载时不产生位移；home-boot 由 pages-home.js 挂载成功/失败时移除，只在加载态生效，
+   不影响挂载后的各区块背景。 */
+body.home-boot #app { min-height: 540px; min-height: max(540px, 100svh); background: #141210; }
+/* 加载文案默认 margin 会穿透 #app（padding-top:0）塌陷到 body，挂载时消失造成 16px 位移（CLS 0.011），一并清零；
+   用后代选择器：pages.home 入口会先把文案包进 #home-body，子选择器够不着 */
+body.home-boot #app .muted { margin: 0; color: rgba(255,255,255,.75); }
 
 /* —— 首屏纯风景轮播 —— */
 .car { position: relative; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; background: #141210;
@@ -329,10 +410,18 @@ body.home-hero .app-main { padding-top: 0; }
 .car-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
 .car-slide.on { opacity: 1; z-index: 1; pointer-events: auto; }
 .car-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* C3-1.1：<picture> 包裹层（有竖屏变体的幻灯片），尺寸与 img 一致 */
+.car-pic { display: block; width: 100%; height: 100%; }
 @media (prefers-reduced-motion: reduce) { .car-slide { transition: none; } }
 /* B1：目的地信息层。渐变遮罩保证文字对比度；文字在左下，圆点在其下方，控制组在右下 */
 .car-slide::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(to top, rgba(10,10,12,.62) 0%, rgba(10,10,12,.28) 26%, rgba(10,10,12,0) 48%); }
+/* C3-1.3：顶部渐变遮罩，保证 H1 白字在任意亮色轮播图上的对比度；通用方案，不针对单张图写死。
+   置于每张幻灯片内（与底部渐变 ::after 同层级：图片 < 两道遮罩 z 1 < 标题 z 2），随幻灯片淡入淡出；
+   pointer-events:none，不拦截幻灯片点击。注意：不可用 .car::before——.car-slide.on 自带 z-index 1，
+   在 .car 层会盖住同级遮罩（2026-11-16 实测确认）。 */
+.car-slide::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 280px; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(8,8,10,.78) 0%, rgba(8,8,10,.60) 28%, rgba(8,8,10,.30) 55%, rgba(8,8,10,0) 82%); }
 .car-caption { position: absolute; z-index: 2; left: 32px; right: 32px; bottom: 96px; max-width: 620px;
   display: flex; flex-direction: column; gap: 8px; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.55); }
 .car-kicker { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
@@ -346,12 +435,27 @@ body.home-hero .app-main { padding-top: 0; }
 a.car-slide:hover .car-cta i { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) { .car-cta i { transition: none; } }
 .car-ctl { position: absolute; right: 28px; bottom: 28px; display: flex; gap: 10px; z-index: 3; }
+/* B6-A：轮播位置计数（与控制按钮同高 52px，显示当前张/总数） */
+.car-count { display: flex; align-items: center; height: 52px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); background: rgba(20,18,15,.38); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .08em; }
 .car-ctl button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); background: rgba(20,18,15,.38); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
 .car-ctl button:hover { background: rgba(20,18,15,.62); }
 /* S4-V1 修复：指示器放左下，与右下控制组拉开距离，避免 390px 拥挤 */
 .car-dots { position: absolute; left: 28px; bottom: 44px; display: flex; gap: 8px; z-index: 3; }
-.car-dot { width: 26px; height: 4px; border: 0; border-radius: 2px; background: rgba(255,255,255,.45); cursor: pointer; padding: 0; }
-.car-dot.on { background: #fff; }
+/* C3-1.2：圆点视觉保持 26×4 短条（::after 绘制），按钮本身扩为 26×24 命中区（≥24×24）；
+   圆点中心距 34px，命中框之间仍有 8px 间隔，不重叠；按钮语义与 aria-label 不变。 */
+.car-dot { width: 26px; height: 24px; border: 0; border-radius: 2px; background: transparent; cursor: pointer; padding: 0; position: relative; }
+.car-dot::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: rgba(255,255,255,.45); }
+.car-dot.on::after { background: #fff; }
+
+/* C2-B-4：首页 H1 与产品定位（轮播顶部，不遮挡底部标题/圆点/控制按钮；不拦截幻灯片点击）。 */
+.home-h1 { position: absolute; top: 22px; left: 32px; right: 32px; z-index: 2; color: #fff; pointer-events: none; }
+.home-h1 h1 { margin: 0; font-size: 22px; line-height: 1.3; font-weight: 800; letter-spacing: .06em; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.home-h1 p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; opacity: .92; text-shadow: 0 1px 6px rgba(0,0,0,.45); max-width: 34em; }
+@media (max-width: 768px) {
+  .home-h1 { top: 16px; left: 16px; right: 16px; }
+  .home-h1 h1 { font-size: 19px; }
+  .home-h1 p { font-size: 14px; }
+}
 
 /* —— 页内粘性导航 —— */
 .home-nav { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 14px 32px; background: rgba(250,246,238,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
@@ -365,14 +469,13 @@ a.car-slide:hover .car-cta i { transform: translateX(4px); }
 .sec-title { font-size: 30px; font-weight: 800; margin: 0 0 8px; letter-spacing: .01em; }
 .sec-sub { color: var(--ink-soft); margin: 0 0 28px; }
 
-/* —— 旅行主题：不对称摄影网格 —— */
-.theme-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 300px 240px; gap: 16px; }
-.theme-grid .tc1 { grid-row: span 2; }
+/* B6-A：旅行主题改为 4 列单行（B6 前 3 列×2 行放 4 卡，右下留一格空白；现单行等宽，无空位） */
+.theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 320px; gap: 16px; }
 .theme-card { position: relative; overflow: hidden; border-radius: 10px; display: block; color: #fff; text-decoration: none; }
 .theme-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
 .theme-card:hover img { transform: scale(1.04); }
 .theme-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,.62), rgba(8,8,8,0) 55%); }
-.theme-t { position: absolute; left: 20px; bottom: 16px; right: 20px; z-index: 1; }
+.theme-t { position: absolute; left: 20px; bottom: 16px; right: 20px; z-index: 1; text-shadow: 0 1px 10px rgba(0,0,0,.5); }
 .theme-t b { display: block; font-size: 22px; }
 .theme-t span { font-size: 13px; opacity: .88; text-wrap: balance; }
 
@@ -380,8 +483,8 @@ a.car-slide:hover .car-cta i { transform: translateX(4px); }
 .feat { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
 .feat-main { position: relative; display: block; border-radius: 10px; overflow: hidden; min-height: 460px; color: #fff; text-decoration: none; }
 .feat-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.feat-main::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,.6), rgba(8,8,8,0) 50%); }
-.feat-main-t { position: absolute; left: 26px; right: 26px; bottom: 24px; z-index: 1; }
+.feat-main::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,.72), rgba(8,8,8,0) 62%); }
+.feat-main-t { position: absolute; left: 26px; right: 26px; bottom: 24px; z-index: 1; text-shadow: 0 1px 10px rgba(0,0,0,.5); }
 .feat-main-t .kicker { color: #F5C99B; }
 .feat-main-t b { display: block; font-size: 30px; margin: 6px 0; }
 .feat-main-t span:last-child { font-size: 14px; opacity: .9; }
@@ -398,6 +501,13 @@ a.car-slide:hover .car-cta i { transform: translateX(4px); }
 .index-list a:hover { background: #f4efe3; }
 .index-list a b { font-size: 17px; font-weight: 600; }
 .index-list a span { color: #9A4E18; font-size: 13px; white-space: nowrap; }
+/* B6-A：省份索引桌面双列（31 行单列滚动过长），移动端保持单列 */
+@media (min-width:721px){ .index-list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px} }
+/* B6-A：精选区白色通栏带，与前后米色底区分模块节奏 */
+.feat-band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sec-more-row { margin: 20px 0 0; }
+.sec-more-row a { color: var(--brand); font-weight: 700; text-decoration: none; }
+.sec-more-row a:hover { text-decoration: underline; }
 
 /* —— 详情页眉题编辑式层级（吸收 B 方案） —— */
 .detail-eyebrow { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #9A4E18; font-weight: 700; margin: 20px 0 6px; }
@@ -419,6 +529,8 @@ a.car-slide:hover .car-cta i { transform: translateX(4px); }
 .credit-list { list-style: none; padding: 0; margin: 16px 0 0; }
 .credit-img { display: grid; grid-template-columns: 160px 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
 .credit-img img { width: 160px; height: 100px; object-fit: cover; border-radius: 8px; display: block; }
+/* C3-5：版权页图片加载失败占位保持原尺寸（imgErr 替换成的 div 不再命中上面的 img 尺寸规则） */
+.credit-img .card-img-placeholder { width: 160px; height: 100px; }
 .credit-meta p { margin: 4px 0; font-size: 14px; }
 .credit-file { font-size: 12px; color: var(--ink-soft); word-break: break-all; }
 .credit-dest.flash, .credit-img.flash { animation: creditFlash 2.4s ease; }
@@ -438,13 +550,15 @@ a.car-slide:hover .car-cta i { transform: translateX(4px); }
   .home-nav nav { gap: 18px; }
   .car-ctl { right: 16px; bottom: calc(var(--tabbar-h) + 16px); }
   .car-ctl button { width: 46px; height: 46px; font-size: 18px; }
+  /* B6-A：移动端不显示计数芯片——控制组加宽后会与左下圆点横向重叠（实测 -32px）；圆点本身已标示位置 */
+  .car-count { display: none; }
   .car-dots { left: 16px; bottom: calc(var(--tabbar-h) + 30px); }
   /* B1：移动端信息层收紧，避开底部标签栏与控制组 */
   .car-caption { left: 18px; right: 18px; bottom: calc(var(--tabbar-h) + 78px); gap: 6px; max-width: none; }
   .car-kicker { font-size: 11px; }
   .car-cta { padding: 9px 18px; font-size: 14px; margin-top: 6px; }
-  .theme-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 230px 210px 210px; gap: 12px; }
-  .theme-grid .tc1 { grid-column: span 2; grid-row: auto; }
+  /* B6-A：移动端主题 2×2，无空位 */
+  .theme-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 210px 210px; gap: 12px; }
   .theme-t { left: 14px; right: 14px; bottom: 12px; }
   .theme-t b { font-size: 19px; }
   .theme-t span { font-size: 12px; }
@@ -455,6 +569,15 @@ a.car-slide:hover .car-cta i { transform: translateX(4px); }
   .sec-title { font-size: 24px; }
   .credit-img { grid-template-columns: 120px 1fr; gap: 12px; }
   .credit-img img { width: 120px; height: 80px; }
+  .credit-img .card-img-placeholder { width: 120px; height: 80px; }
+}
+
+/* B6 最终验收：320 窄屏下轮播控制组（3×46+2×10=158，自 x=146 起）与圆点（5×26+4×8=162，至 x=178）横向重叠 32px，
+   第 5 个圆点被暂停按钮遮住；≤360px 时同步收窄按钮与圆点，留出 20px 间距（390 不受影响） */
+@media (max-width: 360px) {
+  .car-ctl { gap: 8px; }
+  .car-ctl button { width: 40px; height: 40px; }
+  .car-dot { width: 20px; }
 }
 
 /* B5 关联推荐：详情页三层推荐区（附近 / 相似体验 / 延伸探索）。
@@ -462,4 +585,173 @@ a.car-slide:hover .car-cta i { transform: translateX(4px); }
 .rec-module{margin:0 0 28px}
 .rec-module h4{margin:0 0 4px;font-size:17px}
 .rec-intro{color:var(--muted);font-size:var(--fs-sm);margin:0 0 12px}
+/* C2-B-2：推荐空状态说明。轻量：仅弱化文字，无背景、无边框、不抢卡片视觉。 */
+.rec-empty{color:var(--muted);font-size:var(--fs-sm);line-height:1.6;margin:0;padding:2px 0 8px}
 .rec-note{color:var(--accent-deep);font-weight:700;font-size:var(--fs-sm);margin:0 0 8px}
+
+/* B7 详情页体验升级（2026-11-20 上午，任务 A/B/C）：首屏重组 + 信息结构化 + 画廊升级。
+   设计语言与 B6 一致：卡片圆角 10px、模块标题 30px/移动 24px、kicker 字距 .24em、按钮 min-height 44px、
+   渐变叠加与 B6 首页/发现页同参数；不新增颜色变量，不动既有规则。 */
+.detail-head{margin:20px 0 0}
+.detail-head h1{margin:0 0 10px}
+.detail-lede{font-size:var(--fs-lg);line-height:1.7;margin:0 0 18px}
+.detail-actions .btn{margin-right:4px}
+.gallery-track{border-radius:10px}
+.info-sec{margin:34px 0;scroll-margin-top:128px}
+.info-head{margin:0 0 12px}
+.info-kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-deep);font-weight:700;font-family:var(--font-latin);margin:0 0 4px}
+.info-sec h3{margin:0;font-size:30px;letter-spacing:.01em}
+.info-sec>p{margin:0}
+.info-list{margin:0;padding-left:22px}
+.info-list li{margin:6px 0;line-height:1.7}
+.info-note{margin:12px 0 0;color:var(--ink-soft);line-height:1.7}
+#rec-section h3{margin:26px 0 12px}
+@media (max-width:720px){
+  .detail-head{margin-top:16px}
+  .detail-lede{font-size:17px}
+  .detail-actions .btn{flex:1}
+  .info-sec{margin:28px 0;scroll-margin-top:180px}
+  .info-sec h3{font-size:24px}
+  .gallery-prev,.gallery-next{width:44px;height:44px}
+}
+
+/* B9 全站视觉统一与规划/收藏体验升级（2026-12-08）：
+   - 顶栏/底栏 SVG 图标与实时收藏角标
+   - 规划页单行表单、收藏一键导入、灵感路线模板、行程概览条与时间轴卡片
+   - 收藏页编辑式页头、统一空状态卡片与 10px/44px 操作栏
+   - 发现页本页导航区分主题筛选药丸（极简下划线标签栏）
+   - 版权页收录统计条 */
+.top-nav a{display:inline-flex;align-items:center;gap:6px;transition:background var(--t-fast),color var(--t-fast)}
+.top-nav a:hover{color:var(--brand);background:#F2F6F3}
+.nav-svg{flex:none;display:block}
+.nav-fav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--font-latin);font-size:11px;font-weight:700;line-height:1}
+.nav-fav-badge[hidden]{display:none}
+.bottom-tabs .tab-icon{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.bottom-tabs .nav-fav-badge{position:absolute;top:-5px;right:-11px;min-width:16px;height:16px;font-size:10px}
+
+.page-head{margin:0 0 18px}
+.page-head .kicker{margin:0 0 4px}
+.page-head h1{margin:0 0 6px;font-size:30px;letter-spacing:.01em}
+.page-lede{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.65;max-width:46em}
+
+/* 规划页单行平衡表单（桌面 5 列，平板自适应，移动单列） */
+.plan-form{display:grid;grid-template-columns:1.15fr .75fr 1.1fr .9fr auto;gap:12px;align-items:end}
+.plan-form label{flex:unset;min-width:0}
+.plan-form button[type="submit"]{grid-column:auto;justify-self:stretch;white-space:nowrap;font-weight:700;padding:10px 22px}
+@media (max-width:920px){
+  .plan-form{grid-template-columns:1fr 1fr}
+  .plan-form button[type="submit"]{grid-column:1 / -1;width:100%}
+}
+@media (max-width:560px){
+  .plan-form{grid-template-columns:1fr}
+}
+
+/* 规划页指定目的地面板（10px 圆角、顶部工具条、清晰留白） */
+.pin-picker{border-radius:10px;padding:18px;margin:16px 0 22px}
+.pin-picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pin-picker-head h3{margin:0 0 4px;font-size:18px}
+.pin-picker-sub{margin:0;font-size:var(--fs-sm)}
+.pin-picker-tools{display:flex;gap:8px;flex-wrap:wrap}
+.pin-picker-tools button{min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--brand);font-size:var(--fs-sm);font-weight:600;cursor:pointer;transition:border-color var(--t-fast),background var(--t-fast)}
+.pin-picker-tools button:hover:not(:disabled){border-color:var(--brand);background:#F2F6F3}
+.pin-picker-tools button:disabled{opacity:.42;cursor:default}
+.pin-picker-tools [data-act="import-favs"]{background:#E9F2ED;border-color:var(--brand)}
+.pin-search-results:empty{display:none;margin:0}
+.pin-count-line{margin:10px 0 0 !important;font-size:var(--fs-sm)}
+
+/* 规划页与收藏页统一空状态卡片与灵感路线模板 */
+.empty-state{border-radius:10px;padding:32px 24px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.empty-title{font-size:19px;margin:0 0 8px}
+.empty-hint{max-width:40em;margin:0 auto;line-height:1.65}
+.empty-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.empty-actions .btn-ghost{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:600}
+.plan-presets{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.plan-presets-label{margin:0 0 12px;font-size:var(--fs-sm);color:var(--ink-soft);font-weight:600}
+.plan-preset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left}
+.plan-preset-card{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);cursor:pointer;text-align:left;transition:border-color var(--t-fast),transform var(--t-fast),box-shadow var(--t-fast)}
+.plan-preset-card:hover{border-color:var(--brand);background:var(--surface);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.plan-preset-card strong{font-size:16px;color:var(--brand)}
+.plan-preset-card span{font-size:13px;color:var(--muted)}
+@media (max-width:720px){
+  .plan-preset-grid{grid-template-columns:1fr}
+  .page-head h1{font-size:24px}
+}
+
+/* 行程草案结果区：标题行 + 概览指标条 + 时间轴卡片 */
+.plan-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
+.plan-result-head h3{margin:0;font-size:22px}
+.plan-copy-btn{font-weight:600;color:var(--brand);border-color:var(--brand);background:var(--surface)}
+.plan-copy-btn:hover{background:#E9F2ED}
+.plan-summary-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 18px}
+.plan-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow-sm)}
+.plan-stat span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.plan-stat b{font-size:17px;color:var(--ink)}
+@media (max-width:720px){
+  .plan-summary-bar{grid-template-columns:1fr 1fr}
+}
+
+#plan-list{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:14px}
+.plan-day{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.plan-day-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.plan-dayno{display:inline-block;padding:2px 10px;border-radius:999px;background:#E9F2ED;color:var(--brand);font-family:var(--font-latin);font-size:12px;font-weight:700;letter-spacing:.08em}
+.plan-date{font-family:var(--font-latin);font-size:14px;color:var(--muted);font-weight:600}
+.plan-day-loc{margin-left:auto;font-size:13px;color:var(--ink-soft)}
+.plan-day-body{display:flex;gap:14px;align-items:flex-start}
+.plan-thumb{width:136px;aspect-ratio:8/5;object-fit:cover;border-radius:8px;flex:none;background:#E7E2D4}
+.plan-day-main{flex:1;min-width:0}
+.plan-name{font-size:19px;font-weight:700;text-decoration:none;color:var(--ink)}
+.plan-name:hover{color:var(--brand);text-decoration:underline}
+.plan-acts{margin:6px 0 10px;font-size:14px;color:var(--ink-soft);line-height:1.55}
+.plan-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.plan-actions button{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;transition:border-color var(--t-fast),color var(--t-fast)}
+.plan-actions button:hover:not(:disabled){border-color:var(--brand);color:var(--brand);background:var(--surface)}
+.plan-actions button:disabled{opacity:.4;cursor:default}
+@media (max-width:600px){
+  .plan-day-body{flex-direction:column}
+  .plan-thumb{width:100%;max-height:190px}
+  .plan-day-loc{margin-left:0}
+}
+
+/* 收藏页多选规划栏（10px 圆角、44px 主次操作按钮） */
+.fav-plan-bar{border-radius:10px;padding:16px 18px;margin:0 0 20px}
+.fav-plan-actions button{min-height:44px;padding:8px 16px;border-radius:10px}
+.fav-picked-list li{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+
+/* 发现页本页导航：与上方主题筛选药丸区分层级（极简下划线标签栏） */
+.disc-jump{border-bottom:1px solid var(--line);padding:4px 0 0;margin:8px 0 22px;gap:4px}
+.disc-jump button{border:0;border-bottom:2px solid transparent;border-radius:6px 6px 0 0;background:transparent;color:var(--ink-soft);padding:8px 14px;min-height:42px;transition:color var(--t-fast),border-color var(--t-fast),background var(--t-fast)}
+.disc-jump button:hover{color:var(--brand);border-bottom-color:var(--brand);background:rgba(31,92,77,.05)}
+
+/* 版权页统计条 */
+.credits-stats{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 22px}
+.credits-stats span{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:var(--fs-sm);color:var(--ink-soft)}
+.credits-stats strong{color:var(--brand);font-family:var(--font-latin);font-size:15px}
+
+/* B10 首页/发现/详情交互打磨 */
+.home-nav nav a{display:inline-flex;align-items:center;gap:5px}
+.prov-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.prov-search-box{flex:0 1 280px;width:100%}
+.prov-search-box input{width:100%;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:var(--fs-sm)}
+.prov-search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,92,77,.12)}
+.index-list a[hidden]{display:none}
+
+.disc-jump button.active{color:var(--brand);font-weight:700;border-bottom-color:var(--brand)}
+
+.detail-crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;font-size:var(--fs-sm);color:var(--muted)}
+.detail-crumb a{color:var(--ink-soft);text-decoration:none}
+.detail-crumb a:hover{color:var(--brand);text-decoration:underline}
+.detail-crumb [aria-current="page"]{color:var(--ink);font-weight:600}
+.detail-share-btn{font-weight:600;color:var(--brand);border-color:var(--line);background:var(--surface)}
+.detail-share-btn:hover{border-color:var(--brand);background:#F2F6F3}
+.detail-nav button.active{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+
+/* B11 全局回到顶部按钮与规划页头部工具组 */
+.back-to-top{position:fixed;right:20px;bottom:28px;z-index:40;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--brand);box-shadow:var(--shadow-md);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform var(--t-fast),border-color var(--t-fast),background var(--t-fast)}
+.back-to-top:hover{transform:translateY(-2px);border-color:var(--brand);background:#F2F6F3}
+.back-to-top[hidden]{display:none}
+@media (max-width:720px){
+  .back-to-top{right:14px;bottom:calc(var(--tabbar-h) + 14px)}
+}
+.plan-head-tools{display:flex;gap:8px;flex-wrap:wrap}
+.plan-clear-btn{color:var(--muted)}
+.plan-clear-btn:hover{border-color:var(--err-ink);color:var(--err-ink)}

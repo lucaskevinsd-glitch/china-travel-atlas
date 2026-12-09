@@ -53,7 +53,7 @@
   /* 图片加载失败降级：以占位块替换破图（真实浏览器冒烟发现，2026-10-22）。 */
   function imgErr(img, kind) {
     const div = document.createElement('div');
-    div.className = img.className + (kind === 'hero' ? ' hero-placeholder' : ' card-img-placeholder');
+    div.className = img.className + (kind === 'hero' ? ' hero-placeholder' : ' card-img-placeholder') + ' img-err';
     div.textContent = '图片加载失败';
     img.replaceWith(div);
   }
@@ -69,7 +69,7 @@
     /* 主推卡用 1600w 原图（不得用 thumb 放大）；普通卡用 thumb */
     const cardSrc = (featured && d.coverFull) ? d.coverFull : d.coverThumb;
     const img = cardSrc
-      ? '<img class="card-img" src="' + esc(cardSrc) + '" alt="' + esc(d.name) + '"' + (prio ? ' fetchpriority="high"' : ' loading="lazy"') + ' width="640" height="400" onerror="CTA.imgErr(this,\'card\')">'
+      ? '<img class="card-img" src="' + esc(cardSrc) + '" alt="' + esc(d.name) + '"' + (prio ? ' fetchpriority="high" decoding="async"' : ' decoding="async" loading="lazy"') + ' width="640" height="400" onerror="CTA.imgErr(this,\'card\')">'
       : '<div class="card-img card-img-placeholder" aria-hidden="true">🏞️</div>';
     /* 角标：编号（中性深绿）与主推标记纵向排列；主推仅首页首张可用（调用方控制） */
     const badges = (no || featured) ? '<div class="card-badges">' +
@@ -80,7 +80,13 @@
     const extraThemes = (d.themes || []).length - shownThemes.length;
     const themes = shownThemes.map(t => '<span class="chip">' + esc((CTA.themeLabels || {})[t] || t) + '</span>').join('') +
       (extraThemes > 0 ? '<span class="chip chip-more">+' + extraThemes + '</span>' : '');
-    return '<article class="dest-card' + (featured ? ' featured' : '') + '">' + badges +
+    /* C2-A：收藏页多选复选框（opts.pick 为真时渲染，置于卡片左上角；仅收藏页使用）。
+     * 有复选框时卡片加 pickable 类，编号徽标下移让位，避免遮挡复选框。 */
+    /* C3-2.6：复选框加可访问名称（对应具体目的地；label 内无可见文本，须用 aria-label，否则读屏只报“复选框”） */
+    const pickHtml = (opts && opts.pick)
+      ? '<label class="fav-pick"><input type="checkbox" data-pick="' + esc(d.id) + '" aria-label="选择「' + esc(d.name) + '」加入多选"></label>'
+      : '';
+    return '<article class="dest-card' + (featured ? ' featured' : '') + (pickHtml ? ' pickable' : '') + '">' + pickHtml + badges +
       '<a class="card-link" href="#/dest/' + encodeURIComponent(d.id) + '">' + img +
       '<div class="card-body"><h3>' + esc(d.name) + '</h3>' +
       '<p class="card-loc">' + esc(d.province) + ' · ' + esc(d.city) + '</p>' + noteHtml +
@@ -100,6 +106,7 @@
     } else {
       btn.textContent = now ? '⭐ 已收藏' : '☆ 收藏';
     }
+    if (typeof CTA.syncFavBadge === 'function') CTA.syncFavBadge();
     toast(now ? '已收藏' : '已取消收藏');
   });
   /* 画廊图片失败：占位块 + 重试按钮（不让详情页白屏，重试用原地址重新加载） */

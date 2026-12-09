@@ -5,23 +5,53 @@
     const esc = CTA.ui.esc;
     const today = new Date().toISOString().slice(0, 10);
     el.innerHTML =
-      '<h2><span class="sec-no">01</span>旅行规划</h2><p class="muted">按主题、季节与建议天数从已发布目的地中生成逐日草案；AI 规划为二期功能，当前未启用。</p>' +
+      '<div class="page-head"><p class="kicker">Planner · 旅行规划</p><h1>旅行规划</h1>' +
+      '<p class="page-lede">按出发日期、天数、主题与季节生成逐日行程草案，支持指定必去目的地与顺路距离检测。</p></div>' +
+      '<div id="pin-note"></div>' +
       '<form id="plan-form" class="filter-form plan-form">' +
-      '<label>出发地<input type="text" id="p-from" placeholder="如：上海"></label>' +
       '<label>出发日期<input type="date" id="p-date" value="' + today + '" required></label>' +
       '<label>天数<input type="number" id="p-days" min="1" max="30" value="3" required></label>' +
-      '<label>人数<input type="number" id="p-people" min="1" max="50" value="2"></label>' +
-      '<label>预算档位<select id="p-budget"><option value="economy">经济</option><option value="standard" selected>标准</option><option value="comfort">舒适</option></select></label>' +
       '<label>主题偏好<select id="p-theme"><option value="">不限</option></select></label>' +
       '<label>季节<select id="p-season"><option value="">不限</option><option value="spring">春季</option><option value="summer">夏季</option><option value="autumn">秋季</option><option value="winter">冬季</option></select></label>' +
       '<button type="submit">生成行程草案</button></form>' +
+      /* C2-A：规划器内目的地选择器（搜索/添加/移除/排序/计数/冲突），B9 新增从收藏一键导入与清晰状态层次。 */
+      '<section class="pin-picker" aria-label="指定目的地">' +
+      '<div class="pin-picker-head"><div><h3>指定目的地</h3>' +
+      '<p class="muted pin-picker-sub">可指定多个必去目的地，按所列顺序优先安排；其余天数按主题与季节自动补全。</p></div>' +
+      '<div class="pin-picker-tools">' +
+      '<button type="button" data-act="import-favs" id="pin-import-favs" hidden>从收藏导入</button>' +
+      '<button type="button" data-act="clear-pins" id="pin-clear-all" disabled>全部取消</button>' +
+      '</div></div>' +
+      '<label class="pin-search-label">搜索目的地<input type="search" id="pin-search" placeholder="输入名称、城市或省份，如 西湖、九寨沟" autocomplete="off"></label>' +
+      '<div id="pin-search-results" class="pin-search-results"></div>' +
+      '<div id="pin-list"></div>' +
+      '<p id="pin-count" class="muted pin-count-line"></p>' +
+      '</section>' +
       '<div id="plan-result"></div>';
     const result = el.querySelector('#plan-result');
     let index = [];
     let coordMap = {};
     /* B4：地理提示的会话内状态（不持久化、不改行程数据结构）。
        dismissedGeo：用户点“知道了”的提示键；reorderHiddenSig：用户暂不调整的重排建议对应的行程签名。 */
-    let dismissedGeo = new Set();
+    /* C2-B-3：「知道了」关闭状态持久化（版本化 localStorage 键，与 cta.store.v1 分离，不污染已有 store）。
+     * 持久化键 = 行程签名（目的地 ID 序列，不含日期）+ '|' + 提示键：同一路线再次生成时关闭仍有效；
+     * 路线改变（不同目的地/顺序）时旧关闭不误伤新提示；日期改变不影响签名。
+     * 无时间过期：用户清除浏览器本地数据后提示可重新出现。
+     * 提示规则或键格式发生实质变化时换版本键（v1→v2），旧记录自然失效。
+     * 存储不可用或数据损坏时降级为会话内内存 Set，页面正常使用。 */
+    const GEO_DISMISS_KEY = 'cta.geoDismissed.v1';
+    function loadDismissedGeo() {
+      try {
+        const raw = localStorage.getItem(GEO_DISMISS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr.filter(function (x) { return typeof x === 'string'; }) : []);
+      } catch (e) { return new Set(); }
+    }
+    function saveDismissedGeo() {
+      try { localStorage.setItem(GEO_DISMISS_KEY, JSON.stringify(Array.from(dismissedGeo))); } catch (e) { /* 存储不可用时仅内存保留 */ }
+    }
+    function geoDismissKey(plan, issueKey) { return planSignature(plan) + '|' + issueKey; }
+    let dismissedGeo = loadDismissedGeo();
     let reorderHiddenSig = null;
     let lastReorder = null;
     let lastSavedText = null;
@@ -36,8 +66,213 @@
       });
     } catch (e) { result.innerHTML = CTA.ui.errorBox('DATA_LOAD_FAILED'); return; }
 
+    /* C2-A：解析 ?dest=（逗号分隔多目的地，顺序保留；路由已把 hash 查询串解析进 params 普通对象，
+     * 重复键只留最后一个，故多目的地须用单个 dest 参数逗号分隔）。
+     * 每个 ID 须在正式索引中存在；重复去重；无效 ID 收集后由 renderPinNote 统一说明，不静默忽略。
+     * pin 来源为 URL，刷新即重新解析，不会丢失。 */
+    let pinnedIds = [];
+    let invalidDestIds = [];
+    if (params && typeof params.dest === 'string' && params.dest) {
+      const parsed = CTA.plannerService.parsePinnedParam(params.dest, index);
+      pinnedIds = parsed.pinnedIds;
+      invalidDestIds = parsed.invalidIds;
+    }
+    function pinnedDests() {
+      return pinnedIds.map(id => index.filter(d => d.id === id)[0]).filter(Boolean);
+    }
+    /* C2-A 修正：把当前指定状态写回 URL（history.replaceState，不触发 hashchange，不重渲染）。
+     * 刷新/直接访问时从 URL 恢复同一状态。
+     * 有有效指定时只写有效 ID（部分无效的 ID 不保留，符合情况 B 规则）；
+     * 无有效指定但有无效 ID 时保留无效 ID（全部无效的错误状态须经刷新恢复，符合情况 A 规则），
+     * 直到用户主动清除无效指定。 */
+    function syncPinUrl() {
+      try {
+        let hash = '#/planner';
+        if (pinnedIds.length) hash = '#/planner?dest=' + pinnedIds.map(encodeURIComponent).join(',');
+        else if (invalidDestIds.length) hash = '#/planner?dest=' + invalidDestIds.map(encodeURIComponent).join(',');
+        history.replaceState(null, '', hash);
+      } catch (e) { /* 不支持时忽略，URL 不同步但页面状态正常 */ }
+    }
+    function clearAllPins() {
+      pinnedIds = [];
+      invalidDestIds = [];
+      renderPinUI();
+    }
+    /* C2-A 修正：清除无效指定（用户主动操作）。清除后 URL 不再含无效 ID，恢复普通规划。 */
+    function clearInvalid() {
+      invalidDestIds = [];
+      renderPinUI();
+      if (currentPlan) renderPlan(currentPlan, lastSavedText, null);
+      else result.innerHTML = '<p class="muted">还没有行程草案，填写上方表单生成。</p>';
+    }
+    /* C1 修正 + C2-A：pinned 与主题/季节冲突说明。pinned 仍优先安排、不参与池筛选、不自动取消；
+     * 其余目的地继续遵守硬约束。横幅随主题/季节下拉实时更新；取消指定后恢复纯筛选。
+     * 单目的地文案与 C1 完全一致（C1 验收断言依赖）；多目的地时列出各名称与逐项冲突。 */
+    function renderPinNote() {
+      const dests = pinnedDests();
+      const noteEl = el.querySelector('#pin-note');
+      if (!dests.length) {
+        noteEl.innerHTML = invalidDestIds.length
+          ? CTA.ui.errorBox('INVALID_DEST') +
+            '<p class="muted">链接中的目的地 ID「' + invalidDestIds.map(esc).join('、') + '」不存在或尚未发布，无法按指定生成行程；清除无效指定后可恢复普通规划。</p>' +
+            '<p><button type="button" data-act="clear-invalid">清除无效指定</button></p>'
+          : '';
+        return;
+      }
+      const theme = el.querySelector('#p-theme').value;
+      const season = el.querySelector('#p-season').value;
+      const cancel = ' <button type="button" data-act="clear-pin">✕ ' + (dests.length > 1 ? '全部取消' : '取消指定') + '</button>';
+      if (dests.length === 1) {
+        const pinnedDest = dests[0];
+        const themeBad = theme && (pinnedDest.themes || []).indexOf(theme) === -1;
+        const seasonBad = season && (pinnedDest.bestSeasons || []).indexOf(season) === -1;
+        const link = '<a href="#/dest/' + encodeURIComponent(pinnedDest.id) + '">' + esc(pinnedDest.name) + '</a>';
+        if (!themeBad && !seasonBad) {
+          noteEl.innerHTML =
+            '<p class="plan-status" role="status">已指定目的地：' + link + '（再次生成时将作为行程首日）' + cancel + '</p>';
+        } else {
+          const bad = [];
+          if (themeBad) bad.push('「' + esc(themeLabel(theme)) + '」主题');
+          if (seasonBad) bad.push('「' + esc(CTA.ui.seasonLabel(season)) + '」');
+          noteEl.innerHTML =
+            '<p class="plan-status" role="status">已指定目的地：' + link + '。该目的地不符合当前' + bad.join('与') +
+            '，仍会优先安排在首日；其余目的地按' + bad.join('与') + '筛选。' + cancel + '</p>';
+        }
+      } else {
+        const names = dests.map(d => '<a href="#/dest/' + encodeURIComponent(d.id) + '">' + esc(d.name) + '</a>').join('、');
+        const conflicts = [];
+        dests.forEach(d => {
+          if (theme && (d.themes || []).indexOf(theme) === -1) conflicts.push(esc(d.name) + '不符合「' + esc(themeLabel(theme)) + '」主题');
+          if (season && (d.bestSeasons || []).indexOf(season) === -1) conflicts.push(esc(d.name) + '不符合「' + esc(CTA.ui.seasonLabel(season)) + '」');
+        });
+        const scope = [];
+        if (theme) scope.push('「' + esc(themeLabel(theme)) + '」主题');
+        if (season) scope.push('「' + esc(CTA.ui.seasonLabel(season)) + '」');
+        let text = '已指定 ' + dests.length + ' 个目的地：' + names + '。';
+        if (conflicts.length) {
+          text += conflicts.join('；') + '。指定目的地仍会按所列顺序优先安排在前；其余目的地按' + (scope.length ? scope.join('与') : '所选条件') + '筛选。';
+        } else {
+          text += '将按所列顺序优先安排。';
+        }
+        noteEl.innerHTML = '<p class="plan-status" role="status">' + text + cancel + '</p>';
+      }
+      if (invalidDestIds.length) {
+        noteEl.innerHTML += '<p class="muted">链接中有 ' + invalidDestIds.length + ' 个目的地 ID 不存在或尚未发布，已忽略：' + invalidDestIds.map(esc).join('、') + '。</p>';
+      }
+    }
+    /* C2-A：选择器面板的已指定列表（含逐项冲突、上移/下移/移除）与计数行。 */
+    function renderPinList() {
+      const listEl = el.querySelector('#pin-list');
+      const dests = pinnedDests();
+      if (!dests.length) {
+        listEl.innerHTML = '<p class="muted">尚未指定目的地，可从上方搜索添加，或从收藏页选择后跳转过来。</p>';
+      } else {
+        const theme = el.querySelector('#p-theme').value;
+        const season = el.querySelector('#p-season').value;
+        listEl.innerHTML = '<ol class="pin-list">' + dests.map((d, i) => {
+          const bad = [];
+          if (theme && (d.themes || []).indexOf(theme) === -1) bad.push('不符合「' + esc(themeLabel(theme)) + '」主题');
+          if (season && (d.bestSeasons || []).indexOf(season) === -1) bad.push('不符合「' + esc(CTA.ui.seasonLabel(season)) + '」');
+          return '<li class="pin-row"><span class="pin-no">' + (i + 1) + '</span>' +
+            '<a class="pin-name" href="#/dest/' + encodeURIComponent(d.id) + '">' + esc(d.name) + '</a>' +
+            '<span class="pin-loc muted">' + esc(d.province) + ' · ' + esc(d.city) + '</span>' +
+            (bad.length ? '<span class="pin-conflict">' + bad.join('，') + '</span>' : '') +
+            '<span class="pin-row-actions">' +
+            '<button type="button" data-act="pin-up" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="上移' + esc(d.name) + '">↑</button>' +
+            '<button type="button" data-act="pin-down" data-i="' + i + '"' + (i === dests.length - 1 ? ' disabled' : '') + ' aria-label="下移' + esc(d.name) + '">↓</button>' +
+            '<button type="button" data-act="pin-remove" data-i="' + i + '" aria-label="移除' + esc(d.name) + '">✕</button>' +
+            '</span></li>';
+        }).join('') + '</ol>';
+      }
+      updatePinCount();
+    }
+    function updatePinCount() {
+      const n = pinnedIds.length;
+      const days = parseInt(el.querySelector('#p-days').value, 10) || 0;
+      let text = '已指定 ' + n + ' 个目的地' + (n ? ' · 每个至少 1 天，最少需要 ' + n + ' 天' : '') + ' · 行程 ' + (days || '—') + ' 天。';
+      if (n && days && n > days) text += ' 指定数量超过行程天数，生成时将提示减少指定或增加天数。';
+      el.querySelector('#pin-count').textContent = text;
+      const clearBtn = el.querySelector('#pin-clear-all');
+      if (clearBtn) clearBtn.disabled = n === 0 && invalidDestIds.length === 0;
+      const importBtn = el.querySelector('#pin-import-favs');
+      if (importBtn && CTA.store && typeof CTA.store.getFavorites === 'function') {
+        const favs = CTA.store.getFavorites().filter(id => index.some(d => d.id === id) && pinnedIds.indexOf(id) === -1);
+        importBtn.hidden = favs.length === 0;
+        if (favs.length) importBtn.textContent = '从收藏导入 (' + favs.length + ')';
+      }
+    }
+    /* C2-A：选择器搜索（名称/城市/省份子串匹配，最多 8 条；已指定的显示“已指定”不可重复添加）。 */
+    function renderSearchResults(q) {
+      const box = el.querySelector('#pin-search-results');
+      const query = (q || '').trim();
+      if (!query) { box.innerHTML = ''; return; }
+      const all = index.filter(d => d.name.indexOf(query) !== -1 || d.city.indexOf(query) !== -1 || d.province.indexOf(query) !== -1);
+      const hits = all.slice(0, 8);
+      if (!hits.length) { box.innerHTML = '<p class="muted">没有找到包含「' + esc(query) + '」的目的地。</p>'; return; }
+      box.innerHTML = '<ul class="pin-search-list">' + hits.map(d => {
+        const already = pinnedIds.indexOf(d.id) !== -1;
+        return '<li><span><strong>' + esc(d.name) + '</strong> <span class="muted">' + esc(d.province) + (d.city && d.city !== d.province ? ' · ' + esc(d.city) : '') + '</span></span>' +
+          '<button type="button" data-act="pin-add" data-id="' + esc(d.id) + '"' + (already ? ' disabled' : '') + '>' + (already ? '已指定' : '＋ 添加') + '</button></li>';
+      }).join('') + '</ul>' + (all.length > 8 ? '<p class="muted">共 ' + all.length + ' 个结果，仅显示前 8 个，可输入更具体的名称。</p>' : '');
+    }
+    function renderPinUI() {
+      renderPinNote();
+      renderPinList();
+      syncPinUrl();
+    }
+    renderPinUI();
+    el.querySelector('#p-theme').addEventListener('change', renderPinUI);
+    el.querySelector('#p-season').addEventListener('change', renderPinUI);
+    el.querySelector('#p-days').addEventListener('input', updatePinCount);
+    el.querySelector('#pin-note').addEventListener('click', function (e) {
+      if (e.target.closest('[data-act="clear-pin"]')) clearAllPins();
+      else if (e.target.closest('[data-act="clear-invalid"]')) clearInvalid();
+    });
+    el.querySelector('.pin-picker').addEventListener('input', function (e) {
+      if (e.target.id === 'pin-search') renderSearchResults(e.target.value);
+    });
+    el.querySelector('.pin-picker').addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      const act = btn.getAttribute('data-act');
+      const i = parseInt(btn.getAttribute('data-i'), 10);
+      if (act === 'pin-add') {
+        const id = btn.getAttribute('data-id');
+        if (id && pinnedIds.indexOf(id) === -1) {
+          pinnedIds.push(id);
+          invalidDestIds = [];
+          renderPinUI();
+          renderSearchResults(el.querySelector('#pin-search').value);
+        }
+      } else if (act === 'pin-remove') {
+        pinnedIds.splice(i, 1);
+        invalidDestIds = [];
+        renderPinUI();
+      } else if (act === 'pin-up' && i > 0) {
+        const t = pinnedIds[i - 1]; pinnedIds[i - 1] = pinnedIds[i]; pinnedIds[i] = t;
+        invalidDestIds = [];
+        renderPinUI();
+      } else if (act === 'pin-down' && i < pinnedIds.length - 1) {
+        const t = pinnedIds[i + 1]; pinnedIds[i + 1] = pinnedIds[i]; pinnedIds[i] = t;
+        invalidDestIds = [];
+        renderPinUI();
+      } else if (act === 'import-favs') {
+        if (CTA.store && typeof CTA.store.getFavorites === 'function') {
+          const favs = CTA.store.getFavorites().filter(id => index.some(d => d.id === id) && pinnedIds.indexOf(id) === -1);
+          if (favs.length) {
+            pinnedIds = pinnedIds.concat(favs);
+            invalidDestIds = [];
+            renderPinUI();
+            renderSearchResults(el.querySelector('#pin-search').value);
+            CTA.ui.toast('已导入 ' + favs.length + ' 个收藏目的地');
+          }
+        }
+      } else if (act === 'clear-pins') {
+        clearAllPins();
+      }
+    });
+
     let currentPlan = null;
-    let currentFrom = '';
 
     function planSignature(plan) {
       return (plan.itinerary || []).map(d => d.destinationId).join(',');
@@ -63,14 +298,51 @@
     }
     function saveEdited(plan) {
       const now = new Date().toISOString();
-      const ok = CTA.store.setPlanDraft({ savedAt: now, from: currentFrom, plan: plan, edited: true, editedAt: now });
+      const ok = CTA.store.setPlanDraft({ savedAt: now, plan: plan, edited: true, editedAt: now });
       currentPlan = plan;
       renderPlan(plan, ok ? '已保存 ' + timeLabel(now) : null, ok ? null : 'PLAN_SAVE_FAILED');
+    }
+    /* B9：快捷灵感模板（基于正式已发布索引，仅展示真实存在的目的地，一键填充并生成）。 */
+    const PLAN_PRESETS = [
+      { title: '江南诗画 3 日', sub: '西湖 · 乌镇 · 拙政园', days: 3, ids: ['west-lake-hangzhou', 'wuzhen', 'suzhou-humble-garden'] },
+      { title: '川西秘境 5 日', sub: '九寨沟 · 稻城亚丁', days: 5, ids: ['jiuzhaigou', 'daocheng-yading'] },
+      { title: '古都人文 4 日', sub: '故宫 · 平遥古城 · 兵马俑', days: 4, ids: ['forbidden-city', 'pingyao-ancient-city', 'terracotta-army'] },
+    ];
+    function renderEmptyPlanState() {
+      const validPresets = PLAN_PRESETS.map((p, idx) => ({ p, idx })).filter(x => x.p.ids.every(id => index.some(d => d.id === id)));
+      const presetHtml = validPresets.length
+        ? '<div class="plan-presets"><p class="plan-presets-label">或试试一键灵感路线：</p><div class="plan-preset-grid">' +
+          validPresets.map(x =>
+            '<button type="button" class="plan-preset-card" data-preset="' + x.idx + '">' +
+            '<strong>' + esc(x.p.title) + '</strong><span>' + esc(x.p.sub) + '</span></button>'
+          ).join('') + '</div></div>'
+        : '';
+      return '<div class="empty-state plan-empty-state"><p class="empty-title">还没有行程草案</p>' +
+        '<p class="empty-hint">选择出发日期、天数与偏好后点击「生成行程草案」，即可获得按地理位置优化的逐日安排。</p>' +
+        presetHtml + '</div>';
+    }
+    function buildPlanShareText(plan, totalKm) {
+      const days = plan.itinerary || [];
+      const lines = ['【中国旅行图鉴 · 行程草案】', '出发日期：' + plan.startDate + ' · 共 ' + days.length + ' 天'];
+      if (totalKm > 0) lines.push('目的地间直线跨度约 ' + Math.round(totalKm) + ' 公里（非实际交通里程）');
+      lines.push('');
+      days.forEach((day, i) => {
+        const entry = index.filter(x => x.id === day.destinationId)[0];
+        const loc = entry ? '（' + entry.province + (entry.city && entry.city !== entry.province ? ' · ' + entry.city : '') + '）' : '';
+        lines.push('DAY ' + String(i + 1).padStart(2, '0') + ' | ' + day.date + ' | ' + day.destinationName + loc);
+        if (day.activities && day.activities.length) lines.push('  推荐活动：' + day.activities.join('、'));
+      });
+      return lines.join('\n');
     }
     function renderPlan(plan, savedText, errorCode) {
       if (savedText) lastSavedText = savedText;
       const days = plan.itinerary || [];
-      let html = '<h3>行程草案（' + days.length + ' 天，自 ' + esc(plan.startDate) + '）</h3>';
+      let html = '<div class="plan-result-head"><h3>行程草案（' + days.length + ' 天，自 ' + esc(plan.startDate) + '）</h3>' +
+        (days.length ? '<div class="plan-head-tools"><button type="button" class="btn-ghost plan-copy-btn" data-act="copy-plan">复制行程文本</button><button type="button" class="btn-ghost plan-clear-btn" data-act="clear-draft">清空草案</button></div>' : '') + '</div>';
+      /* C2-A：计划短于所选天数时说明原因（候选池与已指定目的地的建议天数之和不足，不超 max 凑数）。 */
+      if (plan.shortfall) html += '<p class="muted">已指定目的地与符合条件的目的地共可安排 ' + plan.shortfall.plannedDays + ' 天，少于所选 ' + plan.shortfall.requestedDays + ' 天（每个指定目的地不超过建议停留天数）。可减少天数，或放宽主题/季节筛选。</p>';
+      /* C2-B-1：单点连住替代说明——符合条件的多个目的地相距较远时，改为单点连续游玩以避免长距离转移。 */
+      if (plan.routeNote && plan.routeNote.kind === 'single-stay') html += '<p class="muted">符合条件的多个目的地之间相距较远（相邻转移约 ' + plan.routeNote.avoidedKm + ' 公里），本次行程安排在「' + esc(plan.routeNote.destName) + '」连续游玩，避免中途长距离转移。如需游览多个目的地，可减少天数或调整主题、季节筛选。</p>';
       if (errorCode) html += CTA.ui.errorBox(errorCode);
       else if (savedText) html += '<p class="plan-status" id="plan-status">✓ ' + esc(savedText) + '</p>';
       /* 草案来源说明：本地浏览器存储 + 上次保存时间 + 标题日期为准（消除旧草案困惑） */
@@ -78,17 +350,43 @@
       html += '<p class="plan-prov">本草案保存在当前浏览器中' + (provTime ? ' · ' + esc(provTime) : '') + ' · 草案标题日期为准。</p>';
       /* B4：地理合理性检测（只读提示，不改行程；直线距离，不编造交通时间）。 */
       let geoIssuesByDay = {};
+      let totalKm = 0;
       lastReorder = null;
       if (CTA.plannerGeo && days.length) {
         const analysis = CTA.plannerGeo.analyzeItinerary(plan.itinerary, coordMap);
+        totalKm = analysis.totalKm || 0;
         analysis.issues.forEach(function (issue) {
-          if (dismissedGeo.has(issue.key)) return;
+          if (dismissedGeo.has(geoDismissKey(plan, issue.key))) return;
           (geoIssuesByDay[issue.dayIndex] = geoIssuesByDay[issue.dayIndex] || []).push(issue);
         });
         const sig = planSignature(plan);
         if (reorderHiddenSig !== sig) {
           lastReorder = CTA.plannerGeo.suggestOrder(plan.itinerary, coordMap);
         }
+        /* C2-A：行程含指定目的地时不提供整体重排建议（指定顺序由用户固定，不由地理优化改变）；
+         * 仅在确实有可省距离时说明原因。 */
+        if (lastReorder && days.some(d => pinnedIds.indexOf(d.destinationId) !== -1)) {
+          lastReorder = null;
+          html += '<p class="muted">已指定目的地顺序固定，不提供整体重排建议；可手动上移/下移单日，或在上方调整指定顺序。</p>';
+        }
+      }
+      if (days.length) {
+        const uniqDests = {};
+        const uniqProvs = {};
+        days.forEach(day => {
+          uniqDests[day.destinationId] = true;
+          const entry = index.filter(x => x.id === day.destinationId)[0];
+          if (entry && entry.province) uniqProvs[entry.province] = true;
+        });
+        const destCount = Object.keys(uniqDests).length;
+        const provCount = Object.keys(uniqProvs).length;
+        const spanText = destCount <= 1 ? '单地深度游' : (totalKm > 0 ? '约 ' + Math.round(totalKm) + ' km（直线）' : '坐标不足');
+        html += '<div class="plan-summary-bar" aria-label="行程概览">' +
+          '<div class="plan-stat"><span>总天数</span><b>' + days.length + ' 天</b></div>' +
+          '<div class="plan-stat"><span>目的地</span><b>' + destCount + ' 处</b></div>' +
+          '<div class="plan-stat"><span>覆盖省份</span><b>' + provCount + ' 个</b></div>' +
+          '<div class="plan-stat"><span>地理跨度</span><b>' + esc(spanText) + '</b></div>' +
+          '</div>';
       }
       if (lastReorder) {
         const names = lastReorder.order.map(function (oi) { return esc(days[oi].destinationName); });
@@ -106,16 +404,20 @@
       } else {
         html += '<ol id="plan-list">' + days.map((day, i) => {
           const entry = index.filter(x => x.id === day.destinationId)[0];
-          const thumb = entry && entry.coverThumb ? '<img class="plan-thumb" src="' + esc(entry.coverThumb) + '" alt="' + esc(day.destinationName) + '" loading="lazy">' : '';
-          return '<li class="plan-day" data-day="' + i + '"><div class="plan-day-head"><span class="plan-dayno">DAY ' + String(i + 1).padStart(2, '0') + '</span><span class="plan-date">' + esc(day.date) + '</span></div>' +
+          const thumb = entry && entry.coverThumb ? '<img class="plan-thumb" src="' + esc(entry.coverThumb) + '" alt="' + esc(day.destinationName) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' : '';
+          const locText = entry ? esc(entry.province) + (entry.city && entry.city !== entry.province ? ' · ' + esc(entry.city) : '') : '';
+          return '<li class="plan-day" data-day="' + i + '"><div class="plan-day-head"><span class="plan-dayno">DAY ' + String(i + 1).padStart(2, '0') + '</span><span class="plan-date">' + esc(day.date) + '</span>' + (locText ? '<span class="plan-day-loc">' + locText + '</span>' : '') + '</div>' +
           '<div class="plan-day-body">' + thumb + '<div class="plan-day-main"><a class="plan-name" href="#/dest/' + encodeURIComponent(day.destinationId) + '">' + esc(day.destinationName) + '</a>' +
-          (day.activities && day.activities.length ? ' — ' + day.activities.map(esc).join('、') : '') +
+          (day.activities && day.activities.length ? '<p class="plan-acts">' + day.activities.map(esc).join(' · ') + '</p>' : '') +
           '<div class="plan-actions">' +
           '<button type="button" data-act="up" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="第' + (i + 1) + '天上移">↑上移</button>' +
           '<button type="button" data-act="down" data-i="' + i + '"' + (i === days.length - 1 ? ' disabled' : '') + ' aria-label="第' + (i + 1) + '天下移">↓下移</button>' +
+          '<button type="button" data-act="swap" data-i="' + i + '" aria-label="更换第' + (i + 1) + '天目的地">⇄ 换目的地</button>' +
           '<button type="button" data-act="insert" data-i="' + i + '" aria-label="在第' + (i + 1) + '天后插入一天">＋后插一天</button>' +
           '<button type="button" data-act="remove" data-i="' + i + '" aria-label="删除第' + (i + 1) + '天">✕删除</button>' +
           '</div>' +
+          '<div class="plan-insert" data-swap-form="' + i + '" hidden><label>更换为<select data-swap-select="' + i + '" aria-label="第' + (i + 1) + '天更换目的地">' + destOptions(day.destinationId) + '</select></label>' +
+          '<button type="button" data-act="confirm-swap" data-i="' + i + '">确认更换</button></div>' +
           '<div class="plan-insert" data-insert-form="' + i + '" hidden><label>插入目的地<select data-insert-select="' + i + '" aria-label="在第' + (i + 1) + '天后插入的目的地">' + destOptions('') + '</select></label>' +
           '<button type="button" data-act="confirm-insert" data-i="' + i + '">确认插入</button></div>' +
           '</div></div>' +
@@ -125,18 +427,70 @@
           '<div class="plan-insert"><label>末尾新增一天<select id="add-end-select" aria-label="末尾新增一天的目的地">' + destOptions('') + '</select></label>' +
           '<button type="button" data-act="add-end">新增一天</button></div>';
       }
-      html += '<p class="muted">草案已保存在本机，可在收藏页外随时回此页查看。出发地、人数与预算仅作记录与排序权重，不生成交通票价信息。距离为目的地之间的直线距离，不等于实际道路距离。</p>';
+      html += '<p class="muted">草案已保存在本机，可在收藏页外随时回此页查看。距离为目的地之间的直线距离，不等于实际道路距离。</p>';
       result.innerHTML = html;
     }
 
     result.addEventListener('click', function (e) {
+      const presetBtn = e.target.closest('button[data-preset]');
+      if (presetBtn) {
+        const p = PLAN_PRESETS[parseInt(presetBtn.getAttribute('data-preset'), 10)];
+        if (p) {
+          pinnedIds = p.ids.filter(id => index.some(d => d.id === id));
+          invalidDestIds = [];
+          el.querySelector('#p-days').value = String(p.days);
+          el.querySelector('#p-theme').value = '';
+          el.querySelector('#p-season').value = '';
+          renderPinUI();
+          generate();
+        }
+        return;
+      }
       const btn = e.target.closest('button[data-act]');
       if (!btn || !currentPlan) return;
       const act = btn.getAttribute('data-act');
       const i = parseInt(btn.getAttribute('data-i'), 10);
+      if (act === 'clear-draft') {
+        CTA.store.setPlanDraft(null);
+        currentPlan = null;
+        lastSavedText = null;
+        result.innerHTML = renderEmptyPlanState();
+        CTA.ui.toast('已清空当前行程草案');
+        return;
+      }
+      if (act === 'swap') {
+        const form = result.querySelector('[data-swap-form="' + i + '"]');
+        if (form) form.hidden = !form.hidden;
+        return;
+      }
+      if (act === 'confirm-swap') {
+        const sel = result.querySelector('[data-swap-select="' + i + '"]');
+        const dest = sel ? index.filter(d => d.id === sel.value)[0] : null;
+        if (!dest || !currentPlan.itinerary || !currentPlan.itinerary[i]) return;
+        const nextItin = currentPlan.itinerary.map((d, idx) => idx === i
+          ? Object.assign({}, d, { destinationId: dest.id, destinationName: dest.name, activities: [] })
+          : d);
+        saveEdited(Object.assign({}, currentPlan, { itinerary: nextItin }));
+        CTA.ui.toast('已将第 ' + (i + 1) + ' 天更换为「' + dest.name + '」');
+        return;
+      }
+      if (act === 'copy-plan') {
+        const analysis = CTA.plannerGeo ? CTA.plannerGeo.analyzeItinerary(currentPlan.itinerary || [], coordMap) : { totalKm: 0 };
+        const txt = buildPlanShareText(currentPlan, analysis.totalKm || 0);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(
+            () => CTA.ui.toast('已复制行程文本，可直接粘贴分享'),
+            () => CTA.ui.toast('复制失败，请手动选中文本复制')
+          );
+        } else {
+          CTA.ui.toast('当前浏览器不支持一键复制');
+        }
+        return;
+      }
       /* B4：地理提示操作（不改行程数据结构；重排须用户主动点击“应用此顺序”才生效）。 */
       if (act === 'dismiss-geo') {
-        dismissedGeo.add(btn.getAttribute('data-key') || '');
+        dismissedGeo.add(geoDismissKey(currentPlan, btn.getAttribute('data-key') || ''));
+        saveDismissedGeo();
         renderPlan(currentPlan, lastSavedText, null);
         return;
       }
@@ -183,31 +537,85 @@
     const draft = CTA.store.getPlanDraft();
     if (draft && draft.plan && draft.plan.ok && Array.isArray(draft.plan.itinerary)) {
       currentPlan = draft.plan;
-      currentFrom = draft.from || '';
       renderPlan(draft.plan, draft.savedAt ? '草案已保存（' + timeLabel(draft.savedAt) + '）' : null, null);
     } else {
-      result.innerHTML = '<p class="muted">还没有行程草案，填写上方表单生成。</p>';
+      result.innerHTML = renderEmptyPlanState();
     }
 
-    el.querySelector('#plan-form').addEventListener('submit', function (e) {
-      e.preventDefault();
+    /* C1-2：零匹配面板。原因写明具体主题/季节与数量；放宽须用户点按钮确认后才执行（只改对应下拉再重新生成）。 */
+    function themeLabel(id) {
+      const sel = el.querySelector('#p-theme');
+      const opt = sel ? sel.querySelector('option[value="' + id + '"]') : null;
+      return opt ? opt.textContent : id;
+    }
+    function renderNoMatch(plan) {
+      let reason = '';
+      let relaxLabel = '';
+      let relaxAct = '';
+      if (plan.error === 'NO_MATCH_THEME') {
+        reason = '主题「' + esc(themeLabel(plan.theme)) + '」下暂无已发布目的地。';
+        relaxLabel = '清除主题，查看全部目的地';
+        relaxAct = 'relax-theme';
+      } else if (plan.theme) {
+        reason = '主题「' + esc(themeLabel(plan.theme)) + '」（共 ' + plan.themeCount + ' 个目的地）中，没有适合「' + esc(CTA.ui.seasonLabel(plan.season)) + '」的目的地。';
+        relaxLabel = '仅按主题生成（忽略季节）';
+        relaxAct = 'relax-season';
+      } else {
+        reason = '季节「' + esc(CTA.ui.seasonLabel(plan.season)) + '」下暂无已发布目的地。';
+        relaxLabel = '清除季节，查看全部目的地';
+        relaxAct = 'relax-season';
+      }
+      result.innerHTML = CTA.ui.errorBox(plan.error) +
+        '<p>' + reason + '</p>' +
+        '<p><button type="button" data-relax="' + relaxAct + '">' + relaxLabel + '</button></p>';
+      const rb = result.querySelector('[data-relax]');
+      if (rb) rb.addEventListener('click', function () {
+        if (rb.getAttribute('data-relax') === 'relax-theme') el.querySelector('#p-theme').value = '';
+        else el.querySelector('#p-season').value = '';
+        generate();
+      });
+    }
+    /* C2-A：指定数量超过行程天数时阻止生成并明确提示（不擅自删减）；提供取消全部指定后重新生成的入口。 */
+    function renderTooManyPinned(plan) {
+      result.innerHTML = CTA.ui.errorBox('TOO_MANY_PINNED') +
+        '<p>已指定 ' + plan.pinnedCount + ' 个目的地，超过所选 ' + plan.days + ' 天行程。请减少指定数量，或增加行程天数。</p>' +
+        '<p><button type="button" data-relax="clear-pins">取消全部指定并重新生成</button></p>';
+      const rb = result.querySelector('[data-relax="clear-pins"]');
+      if (rb) rb.addEventListener('click', function () { clearAllPins(); generate(); });
+    }
+    /* C2-A 修正：全部指定 ID 均无效时阻止生成默认行程。无效 ID 永不传入 planner-service；
+     * 须用户主动清除无效指定后，才允许生成无 pinned 的普通行程。 */
+    function renderInvalidDestBlock() {
+      result.innerHTML = CTA.ui.errorBox('INVALID_DEST') +
+        '<p>链接中的目的地 ID「' + invalidDestIds.map(esc).join('、') + '」不存在或尚未发布，无法按指定生成行程。</p>' +
+        '<p><button type="button" data-act="clear-invalid">清除无效指定</button></p>';
+      const b = result.querySelector('[data-act="clear-invalid"]');
+      if (b) b.addEventListener('click', clearInvalid);
+    }
+    function generate() {
+      if (invalidDestIds.length && !pinnedIds.length) { renderInvalidDestBlock(); return; }
+      renderPinNote();
       const input = {
         startDate: el.querySelector('#p-date').value,
         days: parseInt(el.querySelector('#p-days').value, 10),
-        people: parseInt(el.querySelector('#p-people').value, 10) || null,
-        budgetTier: el.querySelector('#p-budget').value,
         theme: el.querySelector('#p-theme').value,
         season: el.querySelector('#p-season').value,
       };
+      if (pinnedIds.length) input.pinned = pinnedIds.slice();
       const plan = CTA.plannerService.planTrip(index, input, CTA.plannerGeo);
       if (!plan.ok) {
+        if (plan.error === 'NO_MATCH_THEME' || plan.error === 'NO_MATCH_COMBO') { renderNoMatch(plan); return; }
+        if (plan.error === 'TOO_MANY_PINNED') { renderTooManyPinned(plan); return; }
         result.innerHTML = CTA.ui.errorBox(plan.error === 'EMPTY_RESULT' ? 'EMPTY_RESULT' : 'INVALID_INPUT');
         return;
       }
-      currentFrom = el.querySelector('#p-from').value;
-      const ok = CTA.store.setPlanDraft({ savedAt: new Date().toISOString(), from: currentFrom, plan: plan });
+      const ok = CTA.store.setPlanDraft({ savedAt: new Date().toISOString(), plan: plan });
       currentPlan = plan;
       renderPlan(plan, ok ? '已保存 ' + timeLabel(new Date().toISOString()) : null, ok ? null : 'PLAN_SAVE_FAILED');
+    }
+    el.querySelector('#plan-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      generate();
     });
   };
 })();

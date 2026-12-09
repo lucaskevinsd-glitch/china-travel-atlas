@@ -37,9 +37,11 @@ test('无候选时返回 EMPTY_RESULT，不编造行程', () => {
   assert.equal(r.error, 'EMPTY_RESULT');
 });
 
-test('人数与预算不改变日期结构', () => {
+test('C1-3：已移除字段（人数/预算）不再进入计划对象，且不影响行程', () => {
   const p1 = planner.planTrip(CANDS, { startDate: '2026-11-01', days: 4, people: 1, budgetTier: 'economy' });
   const p2 = planner.planTrip(CANDS, { startDate: '2026-11-01', days: 4, people: 6, budgetTier: 'comfort' });
   assert.deepEqual(p1.itinerary.map(d => d.date), p2.itinerary.map(d => d.date));
   assert.equal(p1.totalDays, 4);
+  assert.equal('people' in p1, false);
+  assert.equal('budgetTier' in p1, false);
 });

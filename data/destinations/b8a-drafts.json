@@ -1,0 +1,664 @@
+[
+  {
+    "status": "published",
+    "verifiedAt": "2026-11-25",
+    "id": "danxia-mountain",
+    "name": "丹霞山",
+    "province": "广东省",
+    "city": "韶关市",
+    "district": "仁化县",
+    "adcode": "440224",
+    "location": {
+      "lat": 25.0468,
+      "lng": 113.7527,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "photography",
+      "hiking"
+    ],
+    "summary": "丹霞地貌命名地，红色砂砾岩构成的峰林、赤壁与峡谷沿锦江展开，2004年列入首批世界地质公园，2010年作为“中国丹霞”组成部分列入世界遗产。",
+    "highlights": [
+      "赤壁丹崖与峰林地貌",
+      "锦江沿岸丹山碧水景观",
+      "长老峰一带登高俯瞰丹霞群峰"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "徒步",
+      "摄影",
+      "观景台游览"
+    ],
+    "transportNotes": "可乘高铁至韶关站后转乘旅游专线或客运班车前往仁化县丹霞山一带；班次以车站当日公告为准。",
+    "seasonNotes": "春秋两季气候温和、能见度较好；夏季多雨，出行前留意天气预报。",
+    "images": [
+      {
+        "src": "assets/img/full/danxia-mountain-1.webp",
+        "thumb": "assets/img/thumb/danxia-mountain-1.webp",
+        "alt": "锦江沿岸的丹霞赤壁与绿树",
+        "credit": "gdczjkk / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%9F%B6%E5%85%B3%E4%B8%B9%E9%9C%9E%E5%B1%B1%E6%99%AF%E5%8C%BA_-_panoramio.jpg"
+      },
+      {
+        "src": "assets/img/full/danxia-mountain-2.webp",
+        "thumb": "assets/img/thumb/danxia-mountain-2.webp",
+        "alt": "丹霞山赤壁远眺，前景为景区道路",
+        "credit": "gdczjkk / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%9F%B6%E5%85%B3%E4%B8%B9%E9%9C%9E%E5%B1%B1_-_panoramio_(1).jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：丹霞山",
+      "url": "https://zh.wikipedia.org/wiki/%E4%B8%B9%E9%9C%9E%E5%B1%B1",
+      "retrievedAt": "2026-11-25"
+    },
+    "verificationNote": "坐标经OSM Nominatim 2026-11-25检索（丹霞街道一带，仁化县）；名称、行政区、世界地质公园（2004年首批）与“中国丹霞”世界遗产（2010年）称谓经中文维基百科与广东省情网核对；景区范围涉及仁化、曲江两县，取点在仁化县一侧；图片为阴天实拍、色彩偏灰，正式发布前可替换更鲜明的封面图。"
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-11-25",
+    "id": "sun-yat-sen-mausoleum",
+    "name": "中山陵",
+    "province": "江苏省",
+    "city": "南京市",
+    "district": "玄武区",
+    "adcode": "320102",
+    "location": {
+      "lat": 32.0602,
+      "lng": 118.8485,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "photography",
+      "family"
+    ],
+    "summary": "孙中山陵寝，位于南京紫金山南麓，牌坊、陵门、碑亭、祭堂沿中轴线依次升高，蓝白相间的建筑群与苍松相映，1929年落成，2007年成为首批国家5A级旅游景区。",
+    "highlights": [
+      "中轴线陵寝建筑群与石阶",
+      "祭堂与墓室",
+      "紫金山南麓的松林与山景"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "建筑观赏",
+      "陵园漫步",
+      "摄影"
+    ],
+    "transportNotes": "位于南京市玄武区紫金山南麓，可乘地铁至苜蓿园站后步行或换乘景区交通前往；以当日交通公告为准。",
+    "seasonNotes": "春秋两季气候宜人，适合登高漫步；夏季紫金山林木茂密，需注意防暑。",
+    "images": [
+      {
+        "src": "assets/img/full/sun-yat-sen-mausoleum-1.webp",
+        "thumb": "assets/img/thumb/sun-yat-sen-mausoleum-1.webp",
+        "alt": "中山陵祭堂与石阶，远眺南京城区",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sun_Yat-sen_Mausoleum_-_54400562695.jpg"
+      },
+      {
+        "src": "assets/img/full/sun-yat-sen-mausoleum-2.webp",
+        "thumb": "assets/img/thumb/sun-yat-sen-mausoleum-2.webp",
+        "alt": "中山陵园风景区入口处的界石",
+        "credit": "Chainwit. / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:China-Nanjing_(2024)_Mausoleum_of_Sun_Yat_Sen_%E4%B8%AD%E5%B1%B1%E9%99%B5_-_img_01.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：中山陵",
+      "url": "https://zh.wikipedia.org/zh-hans/%E4%B8%AD%E5%B1%B1%E9%99%B5",
+      "retrievedAt": "2026-11-25"
+    },
+    "verificationNote": "坐标经OSM Nominatim 2026-11-25检索（陵园路，玄武区）；1926年兴建、1929年春主要建筑落成并奉安、1961年列为首批全国重点文物保护单位、2007年首批5A等事实经中文维基百科与南京市中山陵园管理局页面核对；图2为景区入口界石而非陵寝建筑本身，alt已据实标注。"
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-11-25",
+    "id": "yuntai-mountain",
+    "name": "云台山",
+    "province": "河南省",
+    "city": "焦作市",
+    "district": "修武县",
+    "adcode": "410821",
+    "location": {
+      "lat": 35.4177,
+      "lng": 113.3736,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "mountains",
+      "hiking",
+      "photography"
+    ],
+    "summary": "太行山南麓的峡谷山水景区，红石峡的红色峭壁与潭瀑峡的泉瀑相映，2004年列入首批世界地质公园，是河南兼具地质与山水景观的代表性景区。",
+    "highlights": [
+      "红石峡红色峭壁峡谷",
+      "潭瀑峡泉瀑与水潭",
+      "泉瀑峡尽头的云台天瀑（季节性景观）"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "徒步",
+      "峡谷观光",
+      "摄影"
+    ],
+    "transportNotes": "可乘高铁至修武西站后换乘旅游专线车前往景区；焦作火车站亦有公交前往百家岩一带；班次以当日公告为准。",
+    "seasonNotes": "春秋气候温和；云台天瀑为季节性景观，夏季丰水期水量大、冬季水量甚小，出行前留意景区公告。",
+    "images": [
+      {
+        "src": "assets/img/full/yuntai-mountain-1.webp",
+        "thumb": "assets/img/thumb/yuntai-mountain-1.webp",
+        "alt": "云台山红石峡红色峭壁",
+        "credit": "江上清风1961 / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8F%B0%E5%B1%B1%E7%BA%A2%E7%9F%B3%E5%B3%A1%E7%BB%9D%E5%A3%81_-_panoramio.jpg"
+      },
+      {
+        "src": "assets/img/full/yuntai-mountain-2.webp",
+        "thumb": "assets/img/thumb/yuntai-mountain-2.webp",
+        "alt": "云台山红石峡峡谷景观",
+        "credit": "江上清风1961 / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8F%B0%E5%B1%B1%E7%BA%A2%E7%9F%B3%E5%B3%A1_-_panoramio_(1).jpg"
+      }
+    ],
+    "source": {
+      "name": "维基导游：云台山",
+      "url": "https://zh.wikivoyage.org/zh-cn/%E4%BA%91%E5%8F%B0%E5%B1%B1",
+      "retrievedAt": "2026-11-25"
+    },
+    "verificationNote": "坐标经OSM Nominatim 2026-11-25检索（云台山镇，修武县；与维基百科约北纬35.42度、东经113.37度一致）；世界地质公园（2004年首批）、5A、红石峡/潭瀑峡/云台天瀑（落差314米）经维基导游与河南省政府页面核对；“亚洲落差最大瀑布”一说仅见于单方来源，未写入。"
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-11-25",
+    "id": "yellow-crane-tower",
+    "name": "黄鹤楼",
+    "province": "湖北省",
+    "city": "武汉市",
+    "district": "武昌区",
+    "adcode": "420106",
+    "location": {
+      "lat": 30.5471,
+      "lng": 114.297,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "photography",
+      "family"
+    ],
+    "summary": "武汉武昌蛇山之上的名楼，与岳阳楼、滕王阁并称江南三大名楼，始建于三国时期，现存楼体为1985年异址重建，五层楼高51.4米，可俯瞰长江与武汉三镇。",
+    "highlights": [
+      "五层主楼与飞檐攒尖顶",
+      "登楼俯瞰长江与武汉三镇",
+      "白云阁、胜象宝塔等园内建筑"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 0.5,
+      "max": 1
+    },
+    "activities": [
+      "登楼观景",
+      "建筑观赏",
+      "摄影"
+    ],
+    "transportNotes": "位于武汉市武昌区蛇山，可乘地铁、公交至片区周边后步行前往；以当日交通公告为准。",
+    "seasonNotes": "春秋两季登楼视野较好；夏季登楼需注意防暑。",
+    "images": [
+      {
+        "src": "assets/img/full/yellow-crane-tower-1.webp",
+        "thumb": "assets/img/thumb/yellow-crane-tower-1.webp",
+        "alt": "黄鹤楼主楼",
+        "credit": "螺钉 / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%B1%89%E9%BB%84%E9%B9%A4%E6%A5%BC.jpg"
+      },
+      {
+        "src": "assets/img/full/yellow-crane-tower-2.webp",
+        "thumb": "assets/img/thumb/yellow-crane-tower-2.webp",
+        "alt": "从黄鹤楼俯瞰长江与武汉城区",
+        "credit": "螺钉 / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%B1%89%E9%BB%84%E9%B9%A4%E6%A5%BC%E4%BF%AF%E7%9E%B0.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：黄鹤楼",
+      "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E9%B9%A4%E6%A5%BC",
+      "retrievedAt": "2026-11-25"
+    },
+    "verificationNote": "坐标经OSM Nominatim 2026-11-25检索（蛇山，武昌区）；始建223年、1884年毁、1985年距旧址约1公里异址重建、五层51.4米、江南三大名楼、2007年5A经中文维基百科核对；图2为从楼上俯瞰的视角、楼体本身不在画面中，alt已据实标注。"
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-11-25",
+    "id": "yuelu-mountain",
+    "name": "岳麓山",
+    "province": "湖南省",
+    "city": "长沙市",
+    "district": "岳麓区",
+    "adcode": "430104",
+    "location": {
+      "lat": 28.187,
+      "lng": 112.9283,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "nature",
+      "photography",
+      "hiking"
+    ],
+    "summary": "长沙城西的文化名山，南岳七十二峰之末，山麓有千年岳麓书院，山间有爱晚亭与麓山寺，2012年评为国家5A级旅游景区，可登高俯瞰湘江与长沙城。",
+    "highlights": [
+      "岳麓书院（中国古代四大书院之一）",
+      "爱晚亭与清风峡枫林",
+      "登顶俯瞰湘江与长沙城"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 0.5,
+      "max": 1
+    },
+    "activities": [
+      "登山",
+      "书院参观",
+      "摄影"
+    ],
+    "transportNotes": "位于长沙市岳麓区，可乘地铁2号线至湖南大学站后步行前往东门一带；以当日交通公告为准。",
+    "seasonNotes": "秋季枫叶为爱晚亭一带代表性景观；夏季登山需注意防暑。",
+    "images": [
+      {
+        "src": "assets/img/full/yuelu-mountain-1.webp",
+        "thumb": "assets/img/thumb/yuelu-mountain-1.webp",
+        "alt": "从岳麓山俯看长沙城",
+        "credit": "lzcytao / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%B2%B3%E9%BA%93%E5%B1%B1%E4%BF%AF%E7%9C%8B%E9%95%BF%E6%B2%99%E5%9F%8E_-_panoramio.jpg"
+      },
+      {
+        "src": "assets/img/full/yuelu-mountain-2.webp",
+        "thumb": "assets/img/thumb/yuelu-mountain-2.webp",
+        "alt": "岳麓山爱晚亭",
+        "credit": "Zhou Guanhuai / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%B9%96%E5%8D%97%E7%9C%81%E9%95%BF%E6%B2%99%E5%B8%82%E7%88%B1%E6%99%9A%E4%BA%AD.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：岳麓山",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B2%B3%E9%BA%93%E5%B1%B1",
+      "retrievedAt": "2026-11-25"
+    },
+    "verificationNote": "条目边界（下午阶段定夺）：本条目仅覆盖岳麓山（岳麓书院、爱晚亭一带），未并入橘子洲头——橘子洲头为湘江中独立沙洲景点（Nominatim 28.1702, 112.9548），距岳麓山取点约3公里，坐标与范围均不同，不宜合为一条；橘子洲头可后续单独立条。坐标经OSM Nominatim 2026-11-25检索；5A（2012年）、海拔300.8米、书院创建于976年、爱晚亭建于1792年经多来源核对。"
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-11-25",
+    "id": "wuyi-mountain",
+    "name": "武夷山",
+    "province": "福建省",
+    "city": "南平市",
+    "district": "武夷山市",
+    "adcode": "350782",
+    "location": {
+      "lat": 27.6602,
+      "lng": 117.9462,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "mountains",
+      "photography",
+      "hiking"
+    ],
+    "summary": "闽赣交界的山水景区，九曲溪环绕丹霞峰林，天游峰为代表性观景点，1999年列入世界文化与自然双遗产，兼具自然风光与朱子理学等人文遗存。",
+    "highlights": [
+      "九曲溪与丹霞峰林",
+      "天游峰登高望九曲",
+      "朱子理学与崖墓等人文遗存"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "徒步",
+      "摄影",
+      "九曲溪竹筏"
+    ],
+    "transportNotes": "可乘高铁至南平市站或武夷山北站后换乘公交前往武夷山风景区；以当日交通公告为准。",
+    "seasonNotes": "春秋气候温和，适合登山与溪畔漫步；夏季多雨，出行前留意天气预报。",
+    "images": [
+      {
+        "src": "assets/img/full/wuyi-mountain-1.webp",
+        "thumb": "assets/img/thumb/wuyi-mountain-1.webp",
+        "alt": "武夷山九曲溪与两岸丹霞峰林",
+        "credit": "梦之谜踪 / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E5%A4%B7%E5%B1%B1%E4%B9%9D%E6%9B%B2%E6%BA%AA.jpg"
+      },
+      {
+        "src": "assets/img/full/wuyi-mountain-2.webp",
+        "thumb": "assets/img/thumb/wuyi-mountain-2.webp",
+        "alt": "天游峰一带眺望九曲溪",
+        "credit": "luchangjiang~鲁昌江 / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F%E5%BB%BA%E7%9C%81%E6%AD%A6%E5%A4%B7%E5%B1%B1%E5%A4%A9%E6%B8%B8%E5%B3%B0%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%99%AF%E8%89%B2-%E4%B9%9D%E6%9B%B2%E6%BA%AA_-_panoramio.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：武夷山（世界遗产）",
+      "url": "https://zh.wikipedia.org/wiki/%E6%AD%A6%E5%A4%B7%E5%B1%B1_(%E4%B8%96%E7%95%8C%E9%81%97%E4%BA%A7)",
+      "retrievedAt": "2026-11-25"
+    },
+    "verificationNote": "坐标经OSM Nominatim 2026-11-25检索（武夷山国家级风景名胜区）；1999年列入世界文化与自然双遗产、标准(iii)(vi)(vii)(x)经中文维基百科与南平市政府规划文件核对；2017年遗产边界扩展至江西铅山，本条目取点与内容以福建武夷山市一侧为主。"
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-11-25",
+    "id": "hukou-waterfall",
+    "name": "壶口瀑布",
+    "province": "陕西省",
+    "city": "延安市",
+    "district": "宜川县",
+    "adcode": "610630",
+    "location": {
+      "lat": 36.1487,
+      "lng": 110.4439,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "photography"
+    ],
+    "summary": "黄河中游的壶口瀑布，黄河水面自300米收束至二三十米后跌落，是中国第二大瀑布、世界最大的黄色瀑布，瀑布横跨陕晋两省，2022年两省景区联合评为国家5A级旅游景区。",
+    "highlights": [
+      "黄河收束跌落的壶口主瀑",
+      "十里龙槽与孟门山等黄河奇景",
+      "汛期与凌汛时节的不同水势"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 0.5,
+      "max": 1
+    },
+    "activities": [
+      "观瀑",
+      "摄影",
+      "沿河步道漫步"
+    ],
+    "transportNotes": "位于延安市宜川县与临汾市吉县交界的黄河上，陕西侧景区在宜川县壶口镇一带，可自驾或乘长途班车前往；班次以当日公告为准。",
+    "seasonNotes": "汛期水量大、声势最盛，冬季可见冰瀑与凌汛景观，具体水情以景区当日公告为准；河岸湿滑，观瀑注意安全。",
+    "images": [
+      {
+        "src": "assets/img/full/hukou-waterfall-1.webp",
+        "thumb": "assets/img/thumb/hukou-waterfall-1.webp",
+        "alt": "壶口瀑布主瀑，黄河水跌落",
+        "credit": "Leruswing / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hukou_Waterfall.jpg"
+      },
+      {
+        "src": "assets/img/full/hukou-waterfall-2.webp",
+        "thumb": "assets/img/thumb/hukou-waterfall-2.webp",
+        "alt": "枯水期壶口一带的黄河河床与两岸山体",
+        "credit": "H2v5o68z / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hukou_Waterfalls,_Shaanxi_31.jpg"
+      }
+    ],
+    "source": {
+      "name": "陕西省人民政府：Hukou Waterfalls",
+      "url": "https://en.shaanxi.gov.cn/tourism/te/201707/t20170703_1594709.html",
+      "retrievedAt": "2026-11-25"
+    },
+    "verificationNote": "坐标取瀑布本体（36.1487, 110.4439，陕晋界河上），行政区按陕西侧观瀑区归属记为延安市宜川县；山西侧（吉县）为同一瀑布的另一岸景区，两岸景区不互通的运营细节仅见于检索来源、未写入正文；“世界最大黄色瀑布”“中国第二大瀑布”、5A（2022年两省联合）经英文维基百科与陕西省政府页面核对；“外国人禁访”一说仅见于英文维基百科单一条目，未采信、未写入。"
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-11-25",
+    "id": "dalian-binhai-road",
+    "name": "大连滨海路·星海广场",
+    "province": "辽宁省",
+    "city": "大连市",
+    "district": "沙河口区",
+    "adcode": "210204",
+    "location": {
+      "lat": 38.8814,
+      "lng": 121.583,
+      "coordSystem": "WGS-84"
+    },
+    "type": "coastal",
+    "themes": [
+      "coastal",
+      "photography",
+      "family"
+    ],
+    "summary": "大连南部滨海的城市广场与海滨道路组合，星海广场面朝星海湾，滨海路沿黄海崖壁延伸，是大连最具代表性的海滨漫步与观海区域。",
+    "highlights": [
+      "星海广场与百年城雕一带",
+      "滨海路崖壁海景与观景台",
+      "星海湾海滨步道与日落观海"
+    ],
+    "bestSeasons": [
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 0.5,
+      "max": 1
+    },
+    "activities": [
+      "海滨漫步",
+      "观海",
+      "摄影"
+    ],
+    "transportNotes": "位于大连市沙河口区南部海滨，可乘公交、地铁至星海广场站后步行前往；以当日交通公告为准。",
+    "seasonNotes": "夏季为海滨游览旺季；春秋海风较大，注意保暖。",
+    "images": [
+      {
+        "src": "assets/img/full/dalian-binhai-road-1.webp",
+        "thumb": "assets/img/thumb/dalian-binhai-road-1.webp",
+        "alt": "大连星海广场",
+        "credit": "HSJ233 / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xinghai_Square_.jpg"
+      },
+      {
+        "src": "assets/img/full/dalian-binhai-road-2.webp",
+        "thumb": "assets/img/thumb/dalian-binhai-road-2.webp",
+        "alt": "滨海路观景台眺望黄海与海岸山体",
+        "credit": "2q1w2007 / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%BB%A8%E6%B5%B7%E8%B7%AF%E8%A7%82%E6%99%AF%E5%8F%B0%E4%B9%8B%E4%B8%80.jpeg"
+      }
+    ],
+    "source": {
+      "name": "CN Trip Essentials：大连旅行指南",
+      "url": "https://cntripessentials.com/destinations/liaoning/dalian/",
+      "retrievedAt": "2026-11-25"
+    },
+    "verificationNote": "条目边界：滨海路横跨中山、西岗、沙河口三区，坐标取星海广场（沙河口区）作为条目取点；星海广场位置经OSM Nominatim 2026-11-25检索核对；“亚洲最大城市广场”“1997年为庆祝香港回归而建”“滨海路全长40公里”等说法仅见于旅行指南类来源，未采信、未写入正文。"
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-11-25",
+    "id": "mount-lushan",
+    "name": "庐山",
+    "province": "江西省",
+    "city": "九江市",
+    "district": "庐山市",
+    "adcode": "360483",
+    "location": {
+      "lat": 29.5716,
+      "lng": 115.9766,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "nature",
+      "historic",
+      "photography"
+    ],
+    "summary": "九江市南部的名山，牯岭为山上避暑与游览中心，三叠泉、五老峰、含鄱口等景点分布山间，1996年以世界文化景观列入世界遗产，2004年成为世界地质公园。",
+    "highlights": [
+      "牯岭街与万国别墅建筑群",
+      "三叠泉瀑布",
+      "五老峰与含鄱口观景"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "登山",
+      "避暑漫步",
+      "摄影"
+    ],
+    "transportNotes": "位于九江市庐山市，可乘火车至庐山站或九江站后换乘景区交通上山至牯岭一带；以当日交通公告为准。",
+    "seasonNotes": "夏季比山下九江市区低约6至7摄氏度，为避暑胜地；山间云雾多，能见度随天气变化，出行前留意预报。",
+    "images": [
+      {
+        "src": "assets/img/full/mount-lushan-2.webp",
+        "thumb": "assets/img/thumb/mount-lushan-2.webp",
+        "alt": "庐山三叠泉瀑布",
+        "credit": "Jinyuxing / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019%E5%B9%B48%E6%9C%88%E7%9A%84%E5%BA%90%E5%B1%B1%E4%B8%89%E5%8F%A0%E6%B3%89.jpg"
+      },
+      {
+        "src": "assets/img/full/mount-lushan-1.webp",
+        "thumb": "assets/img/thumb/mount-lushan-1.webp",
+        "alt": "庐山牯岭镇街区与山景",
+        "credit": "Gisling / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%BA%90%E5%B1%B1%E7%89%AF%E5%B2%AD.JPG"
+      }
+    ],
+    "source": {
+      "name": "Our China Story：庐山列入世界遗产",
+      "url": "https://www.ourchinastory.com/en/amp/13584",
+      "retrievedAt": "2026-11-25"
+    },
+    "verificationNote": "坐标取牯岭镇（山上游览中心，海拔约1167米），非主峰汉阳峰（1474米）；行政区为九江市庐山市（2016年由星子县改设，区划代码360483已按GB/T 2260表核对——注意不是360983）；世界文化景观（1996年）、世界地质公园（2004年）、5A（2007年）称谓经多来源核对。"
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-11-25",
+    "id": "namtso-lake",
+    "name": "纳木错",
+    "province": "西藏自治区",
+    "city": "拉萨市",
+    "district": "当雄县",
+    "adcode": "540122",
+    "location": {
+      "lat": 30.7,
+      "lng": 90.55,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "photography"
+    ],
+    "summary": "西藏三大圣湖之一，湖面海拔4718米，为世界上海拔最高的大型湖泊，湖水湛蓝、雪山环绕，东南岸的扎西半岛为主要游览点，7、8月为赏湖最佳时节。",
+    "highlights": [
+      "湛蓝湖面与念青唐古拉山雪峰",
+      "扎西半岛圣岩与经幡",
+      "湖畔草原与候鸟栖息"
+    ],
+    "bestSeasons": [
+      "summer"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "湖畔漫步",
+      "摄影",
+      "观鸟"
+    ],
+    "transportNotes": "位于拉萨市当雄县与那曲市班戈县交界，距拉萨市区约100公里，可自驾或乘旅行社车辆经当雄县前往；高原行车以当日路况为准。",
+    "seasonNotes": "湖面海拔4718米，天气变化快，夏季为最佳赏湖时节；冬季湖面结冰、山口积雪，通行条件以当日公告为准。",
+    "images": [
+      {
+        "src": "assets/img/full/namtso-lake-1.webp",
+        "thumb": "assets/img/thumb/namtso-lake-1.webp",
+        "alt": "纳木错湖面与远处雪山",
+        "credit": "yuen yan / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Namtso_Lake_P8058609.jpg"
+      },
+      {
+        "src": "assets/img/full/namtso-lake-2.webp",
+        "thumb": "assets/img/thumb/namtso-lake-2.webp",
+        "alt": "扎西半岛圣岩、经幡与纳木错湖面",
+        "credit": "Peter Vigier / Wikimedia Commons（本站已缩放并转 WebP）",
+        "license": "CC BY 2.5",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Namtso-and-holy-rock.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：纳木错",
+      "url": "https://zh.wikipedia.org/wiki/%E7%BA%B3%E6%9C%A8%E9%94%99",
+      "retrievedAt": "2026-11-25"
+    },
+    "verificationNote": "坐标取湖体中心附近（30.70, 90.55，与英文维基百科一致），湖区横跨当雄县（拉萨）与班戈县（那曲），主要游览点扎西半岛在当雄县一侧；扎西半岛精确坐标未单独核实，后续可复核；海拔4718米、面积约1920平方公里、西藏三大圣湖之一经中文维基百科核对；本条目不含任何医疗建议。"
+  }
+]

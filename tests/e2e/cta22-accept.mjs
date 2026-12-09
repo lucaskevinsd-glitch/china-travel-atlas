@@ -177,7 +177,7 @@ await p.close();
 /* —— S1 详情页：ⓘ入口/无长署名/无天气 —— */
 p = await newPage({ width: 1440, height: 900 });
 await p.goto(BASE + '/#/dest/huangshan', { waitUntil: 'networkidle' });
-await p.waitForSelector('article.detail h2');
+await p.waitForSelector('article.detail h1');
 ok('画廊有ⓘ图片信息入口', await p.evaluate(() => {
   const a = document.querySelector('[data-imginfo]');
   return a && a.href.includes('#/credits?dest=huangshan');

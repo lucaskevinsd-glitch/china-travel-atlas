@@ -41,15 +41,17 @@
       else history.replaceState(f, '', target);
     }
     el.innerHTML =
-      '<h2><span class="sec-no">01</span>发现目的地</h2>' +
+      '<div class="page-head"><p class="kicker">Discover · 发现与灵感</p><h1>发现目的地</h1></div>' +
       '<form id="discover-form" class="filter-form">' +
       '<label>关键词<input type="search" id="f-keyword" placeholder="目的地 / 省 / 市" value="' + esc(init.keyword) + '"></label>' +
       '<label>省份<select id="f-province"><option value="">全部</option></select></label>' +
       '<label>主题<select id="f-theme"><option value="">全部</option></select></label>' +
       '<label>适宜季节<select id="f-season"><option value="">全部</option><option value="spring">春季</option><option value="summer">夏季</option><option value="autumn">秋季</option><option value="winter">冬季</option></select></label>' +
       '<button type="submit">筛选</button></form>' +
+      '<div id="disc-theme-quick" class="theme-quick" role="group" aria-label="按主题快速筛选"></div>' +
       '<div id="discover-results"><p class="muted">加载中…</p></div>';
     const results = el.querySelector('#discover-results');
+    const quickEl = el.querySelector('#disc-theme-quick');
     let index = [];
     let newsItems = [];
     let themesDoc = null;
@@ -116,6 +118,42 @@
         items.map(it => '<button type="button" class="filter-chip" data-clear-key="' + it.key + '" aria-label="清除筛选：' + esc(it.label) + '">' + esc(it.label) + ' ✕</button>').join('') +
         /* 无结果时空态已有“清除全部筛选”按钮，此处不再重复，避免同一屏出现两个相同操作。 */
         (hasResults ? '<button type="button" class="filter-chip filter-chip-clear" data-clear-filters>清除全部</button>' : '') + '</div>';
+    }
+    /* B6-B2：主题快捷筛选——与主题下拉同一状态源（currentFilters().theme），一键切换；
+       数量来自真实索引实时统计，0 个目的地的主题不展示（与 themeStrip 规则一致）。
+       容器在表单之外、结果区之外，渲染结果区时不重建；状态由 syncThemeChips 跟随 render() 同步。 */
+    function renderThemeChips() {
+      if (!themesDoc || !index.length || !quickEl) return;
+      const chips = [{ id: '', label: '全部主题', count: index.length }];
+      themesDoc.themes.forEach(t => {
+        const n = index.filter(d => (d.themes || []).indexOf(t.id) !== -1).length;
+        if (n) chips.push({ id: t.id, label: t.label, count: n });
+      });
+      quickEl.innerHTML = chips.map(c =>
+        '<button type="button" class="theme-quick-chip" data-theme="' + esc(c.id) + '" aria-pressed="' + (currentFilters().theme === c.id) + '">' +
+        esc(c.label) + ' · ' + c.count + '</button>').join('');
+    }
+    function syncThemeChips() {
+      if (!quickEl) return;
+      const cur = currentFilters().theme;
+      quickEl.querySelectorAll('.theme-quick-chip').forEach(b =>
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === cur)));
+    }
+    /* B6-B3：结果排序——仅视图内排序，不进 URL、不改数据顺序、不改“筛选首选”band（band 仍取索引首条）。
+       sortMode 为本页会话内状态，筛选变化后保留。 */
+    let sortMode = 'index';
+    let lastResults = null;
+    function sortList(arr) {
+      const out = (arr || []).slice();
+      if (sortMode === 'name') out.sort((a, b) => String(a.name).localeCompare(String(b.name), 'zh'));
+      else if (sortMode === 'province') out.sort((a, b) => String(a.province).localeCompare(String(b.province), 'zh') || String(a.name).localeCompare(String(b.name), 'zh'));
+      return out;
+    }
+    function sortSelectHtml() {
+      return '<label class="disc-sort">排序 <select id="disc-sort">' +
+        '<option value="index"' + (sortMode === 'index' ? ' selected' : '') + '>默认顺序</option>' +
+        '<option value="name"' + (sortMode === 'name' ? ' selected' : '') + '>按名称</option>' +
+        '<option value="province"' + (sortMode === 'province' ? ' selected' : '') + '>按省份</option></select></label>';
     }
     /* ============ B3：旅行灵感中心 ============
        无筛选 → 灵感视图（M1 今日精选 / M2 当季旅行 / M3 主题探索 / M4 小众目的地 /
@@ -185,17 +223,18 @@
     function bandHtml(d, kicker, eager) {
       if (!d) return '';
       return '<a class="disc-band" href="#/dest/' + encodeURIComponent(d.id) + '">' +
-        '<img src="' + esc(d.coverFull || d.coverThumb || '') + '" alt="' + esc(d.name) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' onerror="CTA.imgErr(this,\'card\')">' +
+        '<img src="' + esc(d.coverFull || d.coverThumb || '') + '" alt="' + esc(d.name) + '"' + (eager ? ' fetchpriority="high" decoding="async"' : ' decoding="async" loading="lazy"') + ' onerror="CTA.imgErr(this,\'card\')">' +
         '<span class="disc-band-cap"><span class="disc-band-kicker">' + esc(kicker) + '</span>' +
         '<span class="disc-band-title">' + esc(d.name) + '</span>' +
-        '<span class="disc-band-sub">' + esc(d.province) + (d.city ? ' · ' + esc(d.city) : '') + ' · ' + esc((d.summary || '').length > 44 ? (d.summary || '').slice(0, 44) + '…' : (d.summary || '')) + '</span></span></a>';
+        '<span class="disc-band-sub">' + esc(d.province) + (d.city && d.city !== d.province ? ' · ' + esc(d.city) : '') + ' · ' + esc((d.summary || '').length > 44 ? (d.summary || '').slice(0, 44) + '…' : (d.summary || '')) + '</span></span></a>';
     }
     function seasonCards(seasonId) {
       const picks = (SEASONAL[seasonId] || []).map(p => ({ d: index.find(x => x.id === p.id), reason: p.reason })).filter(p => p.d);
       if (!picks.length) return '';
-      return '<div class="disc-hscroll">' + picks.map(p =>
+      /* C3-2.8：横滑容器可键盘聚焦（tabindex=0，聚焦后方向键原生滚动），role=region + 名称说明可横滑 */
+      return '<div class="disc-hscroll" tabindex="0" role="region" aria-label="当季旅行，可左右滚动查看更多">' + picks.map(p =>
         '<a class="season-card" href="#/dest/' + encodeURIComponent(p.d.id) + '">' +
-        '<img src="' + esc(p.d.coverThumb || '') + '" alt="' + esc(p.d.name) + '" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+        '<img src="' + esc(p.d.coverThumb || '') + '" alt="' + esc(p.d.name) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
         '<span class="season-card-body"><span class="season-card-name">' + esc(p.d.name) + '</span>' +
         '<span class="season-card-place">' + esc(p.d.province) + (p.d.city ? ' · ' + esc(p.d.city) : '') + '</span>' +
         '<span class="season-card-reason">' + esc(p.reason) + '</span></span></a>').join('') + '</div>';
@@ -213,9 +252,9 @@
         cards.push({ t, rep, count: members.length });
       });
       if (!cards.length) return '';
-      return '<div class="disc-hscroll disc-hscroll-themes">' + cards.map(c =>
+      return '<div class="disc-hscroll disc-hscroll-themes" tabindex="0" role="region" aria-label="主题探索，可左右滚动查看更多">' + cards.map(c =>
         '<a class="theme-chip-card" href="#/discover?theme=' + encodeURIComponent(c.t.id) + '">' +
-        '<img src="' + esc(c.rep.coverThumb || '') + '" alt="' + esc(c.t.label) + '" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+        '<img src="' + esc(c.rep.coverThumb || '') + '" alt="' + esc(c.t.label) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
         '<span class="theme-chip-card-body"><span class="theme-chip-card-name">' + esc(c.t.label) + '</span>' +
         '<span class="theme-chip-card-count">' + c.count + ' 个目的地</span></span></a>').join('') + '</div>';
     }
@@ -224,7 +263,7 @@
       if (!picks.length) return '';
       return '<div class="disc-gem-grid">' + picks.map(p =>
         '<a class="gem-card" href="#/dest/' + encodeURIComponent(p.d.id) + '">' +
-        '<img src="' + esc(p.d.coverThumb || '') + '" alt="' + esc(p.d.name) + '" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+        '<img src="' + esc(p.d.coverThumb || '') + '" alt="' + esc(p.d.name) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
         '<span class="gem-card-body"><span class="gem-card-name">' + esc(p.d.name) + '</span>' +
         '<span class="gem-card-place">' + esc(p.d.province) + (p.d.city ? ' · ' + esc(p.d.city) : '') + '</span>' +
         '<span class="gem-card-reason">' + esc(p.reason) + '</span></span></a>').join('') + '</div>';
@@ -243,7 +282,7 @@
       return '<ul class="disc-news">' + valid.map(n => {
         const rel = n.destId && byId[n.destId] ? byId[n.destId] : null;
         return '<li class="disc-news-item"><span class="disc-news-date">' + esc(fmtDate(n.publishedAt)) + '</span>' +
-          '<a class="disc-news-title" href="' + esc(n.sourceUrl) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a>' +
+          '<a class="disc-news-title" href="' + esc(n.sourceUrl) + '" target="_blank" rel="noopener">' + esc(n.title) + '<span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only">（在新窗口打开）</span></a>' +
           (n.summary ? '<span class="disc-news-summary">' + esc(n.summary) + '</span>' : '') +
           '<span class="disc-news-meta">来源：' + esc(n.source) +
           (rel ? ' · 相关目的地：<a href="#/dest/' + encodeURIComponent(rel.id) + '">' + esc(rel.name) + '</a>' : '') + '</span></li>';
@@ -258,7 +297,7 @@
       if (!cards.length) return '';
       return '<div class="disc-fun-grid">' + cards.map(c =>
         '<a class="fun-card" href="#/discover?theme=' + encodeURIComponent(c.f.theme) + '">' +
-        '<img src="' + esc(c.img.coverThumb || '') + '" alt="" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+        '<img src="' + esc(c.img.coverThumb || '') + '" alt="" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
         '<span class="fun-card-body"><span class="fun-card-q">' + esc(c.f.title) + '</span>' +
         '<span class="fun-card-desc">' + esc(c.f.desc) + '</span></span></a>').join('') + '</div>';
     }
@@ -267,13 +306,14 @@
       const hasFilter = !!(filters.keyword || filters.province || filters.theme || filters.season);
       /* 编号：按完整索引位置计算，筛选后同一目的地编号不变 */
       const noOf = d => index.findIndex(x => x.id === d.id) + 1;
-      if (hasFilter) { renderResults(filters, noOf); return; }
-      renderInspiration(noOf);
+      if (hasFilter) { renderResults(filters, noOf); } else { renderInspiration(noOf); }
+      syncThemeChips();
     }
     /* 有筛选 → 结果视图（B2 行为不变）：筛选首选 band + 筛选状态 + 结果网格 + 低结果承接区 */
     function renderResults(filters, noOf) {
       let list = CTA.dataService.searchDestinations(index, filters.keyword);
       list = CTA.dataService.filterDestinations(list, filters);
+      lastResults = list;
       const band = bandHtml(list[0], '筛选首选', false);
       let more = '';
       if (list.length <= 1) {
@@ -282,7 +322,7 @@
           rest.map(d => '<li><a href="#/dest/' + encodeURIComponent(d.id) + '">No.' + String(noOf(d)).padStart(2, '0') + ' ' + esc(d.name) + ' · ' + esc(d.province) + '</a></li>').join('') + '</ul></aside>';
       }
       results.innerHTML = band + activeFiltersHtml(filters, list.length > 0) + (list.length
-        ? '<p class="muted">共 ' + list.length + ' 个目的地</p><div class="card-grid">' + list.map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('') + '</div>' + more
+        ? '<p class="muted disc-result-meta"><span>共 ' + list.length + ' 个目的地</span>' + sortSelectHtml() + '</p><div class="card-grid">' + sortList(list).map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('') + '</div>' + more
         : CTA.ui.emptyState('没有符合条件的目的地', '试试清除某个筛选条件，或等待更多目的地发布。') +
           '<p><button type="button" class="btn" data-clear-filters>清除全部筛选</button></p>' + more);
     }
@@ -294,26 +334,56 @@
       const seasonLabel = CTA.ui.seasonLabel(seasonId);
       const news = newsList();
       const parts = [];
-      parts.push('<section class="disc-mod" aria-label="今日精选">' + bandHtml(feat, '今日精选', true) +
+      parts.push('<section class="disc-mod" id="disc-sec-featured" aria-label="今日精选">' + bandHtml(feat, '今日精选', true) +
         '<div class="disc-mod-foot"><button type="button" class="btn btn-ghost" data-next-featured>换一个精选</button></div></section>');
       const seasonal = seasonCards(seasonId);
-      if (seasonal) parts.push('<section class="disc-mod" aria-label="当季旅行">' +
+      if (seasonal) parts.push('<section class="disc-mod" id="disc-sec-season" aria-label="当季旅行">' +
         modHead('SEASON · 当季旅行', seasonLabel + '，适合去这些地方', '按当前季节与目的地实际特点挑选，理由来自目的地本身。') + seasonal + '</section>');
       const themes = themeStrip();
-      if (themes) parts.push('<section class="disc-mod" aria-label="主题探索">' +
+      if (themes) parts.push('<section class="disc-mod" id="disc-sec-themes" aria-label="主题探索">' +
         modHead('THEMES · 主题探索', '按主题找灵感', '每个主题一张代表图，点击进入对应筛选结果。') + themes + '</section>');
       const gems = gemCards();
-      if (gems) parts.push('<section class="disc-mod" aria-label="小众目的地">' +
+      if (gems) parts.push('<section class="disc-mod" id="disc-sec-gems" aria-label="小众目的地">' +
         modHead('HIDDEN GEMS · 小众目的地', '不在热门榜单上，但值得专程前往', '知名度相对较低的正式目的地，理由全部来自各自的实际特点。') + gems + '</section>');
-      if (news) parts.push('<section class="disc-mod" aria-label="旅行新鲜事">' +
+      if (news) parts.push('<section class="disc-mod" id="disc-sec-news" aria-label="旅行新鲜事">' +
         modHead('NEWS · 旅行新鲜事', '最近值得关注的旅行动态', '每条均有可追溯来源与原文链接，过期内容自动隐藏。') + news + '</section>');
       const fun = funGrid();
-      if (fun) parts.push('<section class="disc-mod" aria-label="趣味探索">' +
+      if (fun) parts.push('<section class="disc-mod" id="disc-sec-fun" aria-label="趣味探索">' +
         modHead('EXPLORE · 趣味探索', '不知道去哪？从一个问题开始', '四个问题，通向四个主题筛选。') + fun + '</section>');
-      parts.push('<section class="disc-mod" aria-label="全部目的地">' +
+      /* B6-B3：无筛选灵感视图的“全部目的地”同样提供排序（与结果视图同一控件与状态源）；排序只重排本区网格。 */
+      lastResults = index.slice();
+      parts.push('<section class="disc-mod" id="disc-sec-all" aria-label="全部目的地">' +
         modHead('ALL · 全部目的地', '全部目的地', '共 ' + index.length + ' 个目的地，覆盖 31 个省级地区。') +
-        '<div class="card-grid">' + index.map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('') + '</div></section>');
+        '<p class="muted disc-result-meta"><span>共 ' + index.length + ' 个目的地</span>' + sortSelectHtml() + '</p>' +
+        '<div class="card-grid">' + sortList(index).map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('') + '</div></section>');
+      /* B6-B1：本页导航——只列实际存在的模块；按钮滚动，不改 hash，不触发路由。 */
+      const navItems = [['disc-sec-featured', '今日精选']];
+      if (seasonal) navItems.push(['disc-sec-season', '当季旅行']);
+      if (themes) navItems.push(['disc-sec-themes', '主题探索']);
+      if (gems) navItems.push(['disc-sec-gems', '小众目的地']);
+      if (news) navItems.push(['disc-sec-news', '旅行新鲜事']);
+      if (fun) navItems.push(['disc-sec-fun', '趣味探索']);
+      navItems.push(['disc-sec-all', '全部目的地']);
+      parts.unshift('<nav class="disc-jump" aria-label="本页导航">' + navItems.map((n, idx) =>
+        '<button type="button" data-jump="' + n[0] + '"' + (idx === 0 ? ' class="active"' : '') + '>' + esc(n[1]) + '</button>').join('') + '</nav>');
       results.innerHTML = parts.join('');
+      if (CTA._discJumpObs) { CTA._discJumpObs.disconnect(); CTA._discJumpObs = null; }
+      const jumpNav = results.querySelector('.disc-jump');
+      if (jumpNav && 'IntersectionObserver' in window) {
+        const setJumpActive = id => {
+          jumpNav.querySelectorAll('[data-jump]').forEach(b =>
+            b.classList.toggle('active', b.getAttribute('data-jump') === id));
+        };
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(ent => { if (ent.isIntersecting) setJumpActive(ent.target.id); });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+        results.querySelectorAll('.disc-mod[id]').forEach(sec => obs.observe(sec));
+        CTA._discJumpObs = obs;
+        window.addEventListener('hashchange', function cleanupJumpObs() {
+          if (CTA._discJumpObs) { CTA._discJumpObs.disconnect(); CTA._discJumpObs = null; }
+          window.removeEventListener('hashchange', cleanupJumpObs);
+        });
+      }
     }
     el.querySelector('#discover-form').addEventListener('submit', function (e) { e.preventDefault(); render(); persist(); syncUrl(currentFilters(), 'push'); });
     /* 下拉改动即时渲染并入历史（与关键词即时筛选一致；URL 始终与结果集对应）。 */
@@ -328,6 +398,13 @@
       kwTimer = setTimeout(function () { kwTimer = null; render(); syncUrl(currentFilters(), 'replace'); }, 200);
     });
     results.addEventListener('click', function (e) {
+      /* B6-B1：本页导航——按钮滚动到对应模块，不改 hash，不触发路由。 */
+      const jump = e.target.closest('[data-jump]');
+      if (jump) {
+        const target = document.getElementById(jump.getAttribute('data-jump'));
+        if (target) target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        return;
+      }
       const next = e.target.closest('[data-next-featured]');
       if (next) { featOffset = (featOffset + 1) % FEATURED_IDS.length; render(); return; }
       const single = e.target.closest('[data-clear-key]');
@@ -347,6 +424,25 @@
       el.querySelector('#f-season').value = '';
       render(); persist(); syncUrl(currentFilters(), 'push');
     });
+    /* B6-B3：排序切换——只重排结果网格，不重建整个结果区（排序控件本身不失焦）。 */
+    results.addEventListener('change', function (e) {
+      if (!e.target || e.target.id !== 'disc-sort') return;
+      sortMode = e.target.value;
+      /* 灵感视图有多个 .card-grid（当季/小众/全部），只重排“全部目的地”区；结果视图只有一个 .card-grid。 */
+      const allSec = document.getElementById('disc-sec-all');
+      const grid = allSec ? allSec.querySelector('.card-grid') : results.querySelector('.card-grid');
+      if (!grid || !lastResults) return;
+      const noOf = d => index.findIndex(x => x.id === d.id) + 1;
+      grid.innerHTML = sortList(lastResults).map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('');
+    });
+    /* B6-B2：主题快捷 chips——与下拉改动走同一条渲染/持久化/URL 同步路径。 */
+    quickEl.addEventListener('click', function (e) {
+      const b = e.target.closest('[data-theme]');
+      if (!b) return;
+      el.querySelector('#f-theme').value = b.getAttribute('data-theme');
+      render(); persist(); syncUrl(currentFilters(), 'push');
+    });
+    renderThemeChips();
     render();
     persist();
     /* 无参数进入时把 localStorage 恢复的状态规范化进 URL，使复制当前链接即可分享筛选结果。 */

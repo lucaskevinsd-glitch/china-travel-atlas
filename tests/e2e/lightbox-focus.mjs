@@ -16,7 +16,7 @@ const activeCls = () => p.evaluate(() => document.activeElement.className);
 const lbOpen = () => p.evaluate(() => !document.querySelector('.lightbox').hidden);
 
 await p.goto(BASE + '/#/dest/huangshan', { waitUntil: 'networkidle' });
-await p.waitForSelector('article.detail h2');
+await p.waitForSelector('article.detail h1');
 
 // 1. 放大按钮打开 → 焦点进入灯箱关闭按钮
 await p.click('[data-zoom]');
@@ -28,19 +28,21 @@ ok('灯箱为模态语义', await p.evaluate(() => {
   return lb.getAttribute('role') === 'dialog' && lb.getAttribute('aria-modal') === 'true';
 }));
 
-// 2. 正向 Tab 陷阱：close → prev → next → 回绕 close
+// 2. 正向 Tab 陷阱：close → prev → next → 信息链接 → 回绕 close（C3-2.5：信息链接纳入陷阱）
 await p.keyboard.press('Tab');
 ok('Tab 到上一张', (await activeCls()).includes('lb-prev'), await activeCls());
 await p.keyboard.press('Tab');
 ok('Tab 到下一张', (await activeCls()).includes('lb-next'), await activeCls());
 await p.keyboard.press('Tab');
+ok('Tab 到图片信息链接', (await activeCls()).includes('lb-info'), await activeCls());
+await p.keyboard.press('Tab');
 ok('Tab 回绕到关闭', (await activeCls()).includes('lb-close'), await activeCls());
 
-// 3. 反向 Shift+Tab：close → next
+// 3. 反向 Shift+Tab：close → 信息链接（回绕到末尾）
 await p.keyboard.down('Shift');
 await p.keyboard.press('Tab');
 await p.keyboard.up('Shift');
-ok('Shift+Tab 回绕到下一张', (await activeCls()).includes('lb-next'), await activeCls());
+ok('Shift+Tab 回绕到图片信息链接', (await activeCls()).includes('lb-info'), await activeCls());
 
 // 4. 方向键仍可切换（无回归）
 const before = await p.evaluate(() => document.querySelector('.lb-count').textContent);
@@ -81,7 +83,7 @@ ok('触发控件已移除时关闭不抛错', errs.length === 0, errs.join(';'))
 
 // 9. 灯箱打开时浏览器返回 → 无错误、灯箱被清理
 await p.reload({ waitUntil: 'networkidle' });
-await p.waitForSelector('article.detail h2');
+await p.waitForSelector('article.detail h1');
 await p.waitForSelector('[data-zoom]');
 await p.click('[data-zoom]');
 await p.waitForFunction(() => !document.querySelector('.lightbox').hidden);

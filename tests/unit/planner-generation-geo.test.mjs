@@ -119,7 +119,11 @@ test('9.候选不足以形成连续路线：仅 2 个远点，仍正常生成', 
   const plan = planner.planTrip(cands, { startDate: '2026-11-02', days: 2 }, geo);
   assert.equal(plan.ok, true);
   assert.equal(plan.itinerary.length, 2);
-  assert.equal(new Set(names(plan)).size, 2);
+  /* C2-B-1 修订（原期望“两个都用”已废止）：两点相距 3440km（警告级），且亚龙湾 max=3 可单点住满 2 天，
+   * 故改为单点连住并返回 routeNote，不再先给跨区域跳转路线再警告；行程仍正常生成 2 天。 */
+  assert.deepEqual(names(plan), ['亚龙湾', '亚龙湾']);
+  assert.ok(plan.routeNote && plan.routeNote.kind === 'single-stay', 'routeNote=' + JSON.stringify(plan.routeNote));
+  assert.equal(plan.routeNote.avoidedKm, 3440);
 });
 
 test('10.不同旅行主题：nature 与 historic 均尊重主题、且地理排序', () => {

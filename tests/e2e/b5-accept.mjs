@@ -14,7 +14,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
 
 async function loadDetail(page, id) {
   await page.goto(BASE + '#/dest/' + id, { waitUntil: 'networkidle', timeout: 30000 });
-  await page.waitForSelector('article.detail h2', { timeout: 15000 });
+  await page.waitForSelector('article.detail h1', { timeout: 15000 });
   await page.waitForTimeout(800);
 }
 
@@ -25,7 +25,7 @@ async function recState(page) {
     const mods = {};
     for (const [key, sel] of [['nearby', '[data-rec-nearby]'], ['similar', '[data-rec-similar]'], ['extended', '[data-rec-extended]']]) {
       const box = sec.querySelector(sel);
-      if (!box || box.hidden) { mods[key] = { shown: false, cards: [] }; continue; }
+      if (!box || box.hidden) { mods[key] = { shown: false, cards: [], empty: '' }; continue; }
       mods[key] = {
         shown: true,
         cards: [...box.querySelectorAll('.dest-card')].map(c => ({
@@ -33,6 +33,7 @@ async function recState(page) {
           name: c.querySelector('h3')?.textContent?.trim() || '',
           note: c.querySelector('.rec-note')?.textContent?.trim() || '',
         })),
+        empty: box.querySelector('.rec-empty')?.textContent?.trim() || '',
       };
     }
     return { shown: true, mods };
@@ -87,10 +88,10 @@ async function recState(page) {
     check(tag + ' 乌镇 M2 含宏村与西江', wzM2.some(h => h.includes('hongcun')) && wzM2.some(h => h.includes('xijiang-miao-village')), wzM2.join(','));
     check(tag + ' 乌镇 M2 不含洪崖洞', !wzM2.some(h => h.includes('hongya-cave')));
 
-    // 6. 亚龙湾：M1 隐藏（300km 内无邻居），M2 仅 2 张
+    // 6. 亚龙湾：M1 空层显示说明而不凑数（C2-B-2：空层不再静默隐藏），M2 仅 2 张
     await loadDetail(page, 'yalong-bay');
     st = await recState(page);
-    check(tag + ' 亚龙湾 M1 隐藏不凑数', !st.mods.nearby.shown);
+    check(tag + ' 亚龙湾 M1 显示空层说明而不凑数', st.mods.nearby.shown && st.mods.nearby.cards.length === 0 && (st.mods.nearby.empty || '').includes('300 公里内'), st.mods.nearby.empty);
     check(tag + ' 亚龙湾 M2 仅 2 张（鼓浪屿/青岛）', st.mods.similar.cards.length === 2, String(st.mods.similar.cards.length));
 
     // 7. 当前目的地不推荐自己（西湖页）
@@ -105,7 +106,7 @@ async function recState(page) {
     // 9. 点击推荐卡片进入正确详情
     await page.click('[data-rec-nearby] .dest-card .card-link >> nth=0');
     await page.waitForTimeout(700);
-    const h2 = await page.locator('article.detail h2').first().textContent().catch(() => '');
+    const h2 = await page.locator('article.detail h1').first().textContent().catch(() => '');
     check(tag + ' 点击 M1 首张进入乌镇详情', (h2 || '').includes('乌镇'), h2);
 
     // 10. 不同目的地推荐不同（西湖 vs 九寨沟）

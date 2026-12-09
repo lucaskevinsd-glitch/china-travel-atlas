@@ -148,8 +148,8 @@ async function genPlan(page, { date = '2026-11-02', days = 3, theme = '', season
     await page.waitForTimeout(800);
     results.push(`[${vp.name}] 回归主题卡: URL=${page.url().split('#')[1] || ''}`);
     await page.goto(BASE + '#/dest/huangshan', { waitUntil: 'networkidle', timeout: 30000 });
-    await page.waitForSelector('h2', { timeout: 15000 });
-    results.push(`[${vp.name}] 回归详情: ${await page.locator('h2').first().textContent().catch(() => '')}`);
+    await page.waitForSelector('h1', { timeout: 15000 });
+    results.push(`[${vp.name}] 回归详情: ${await page.locator('h1').first().textContent().catch(() => '')}`);
 
     await ctx.close();
   }

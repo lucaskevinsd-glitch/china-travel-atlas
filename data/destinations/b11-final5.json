@@ -1,0 +1,327 @@
+[
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "yu-garden-shanghai",
+    "name": "豫园",
+    "province": "上海市",
+    "city": "上海市",
+    "district": "黄浦区",
+    "adcode": "310101",
+    "location": {
+      "lat": 31.2272,
+      "lng": 121.4921,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "ancient-town",
+      "photography"
+    ],
+    "summary": "始建于明嘉靖年间的江南古典园林，坐落于上海老城厢核心，园内亭台楼阁、假山池沼与龙墙花窗布局精巧，与毗邻的九曲桥及传统街区共同展现海派老城风韵。",
+    "highlights": [
+      "明清江南私家园林假山与玉玲珑名石",
+      "飞檐龙墙、水榭长廊与曲折游廊",
+      "毗邻老城厢传统街巷与九曲桥景致"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "古典园林游览",
+      "老城街巷漫步",
+      "建筑摄影"
+    ],
+    "transportNotes": "乘上海地铁10号线或14号线至豫园站出站步行可达，距外滩步行约15分钟，适合同日串联游览。",
+    "seasonNotes": "春秋气候宜人，园内草木繁茂；节假日客流较大，建议工作日早间入园。",
+    "images": [
+      {
+        "src": "assets/img/full/yu-garden-shanghai-1.jpg",
+        "thumb": "assets/img/thumb/yu-garden-shanghai-1.jpg",
+        "alt": "上海豫园古典亭台、池水与江南园林景致",
+        "credit": "Chainwit. / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024-Apr_Shanghai_Yu_Yuan_Garden_%E8%B1%AB%E5%9B%AD_-_img_20.jpg"
+      },
+      {
+        "src": "assets/img/full/yu-garden-shanghai-2.jpg",
+        "thumb": "assets/img/thumb/yu-garden-shanghai-2.jpg",
+        "alt": "豫园飞檐翘角传统建筑与庭院池景",
+        "credit": "Stefan Fussan / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shanghai_-_Yu_Garden_-_0001.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：豫园",
+      "url": "https://zh.wikipedia.org/wiki/%E8%B1%AB%E5%9B%AD",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "tianjin-ancient-culture-street",
+    "name": "天津古文化街",
+    "province": "天津市",
+    "city": "天津市",
+    "district": "南开区",
+    "adcode": "120104",
+    "location": {
+      "lat": 39.1436,
+      "lng": 117.1936,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "ancient-town",
+      "family"
+    ],
+    "summary": "位于海河西岸老城厢东门外的津门传统商业与民俗文化街区，以天后宫为核心，汇聚杨柳青年画、泥人张彩塑与老字号风味，展现天津卫运河商埠历史记忆。",
+    "highlights": [
+      "津门故里牌楼与仿清传统商业街貌",
+      "天后宫民俗文化与津味非遗手作",
+      "毗邻海河沿岸步道，适合与五大道联动"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "传统街区漫步",
+      "非遗手作与民俗参观",
+      "海河沿岸休闲"
+    ],
+    "transportNotes": "乘天津地铁2号线至东南角站步行约10分钟可达；距天津站约2.5公里，公交及打车均便捷。",
+    "seasonNotes": "春秋气候干爽舒适，傍晚海河沿岸灯光亮起后街区氛围尤佳。",
+    "images": [
+      {
+        "src": "assets/img/full/tianjin-ancient-culture-street-1.jpg",
+        "thumb": "assets/img/thumb/tianjin-ancient-culture-street-1.jpg",
+        "alt": "天津古文化街牌楼与传统木构商铺街景",
+        "credit": "Yumeto / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20230220_Guwenhua_Jie.jpg"
+      },
+      {
+        "src": "assets/img/full/tianjin-ancient-culture-street-2.jpg",
+        "thumb": "assets/img/thumb/tianjin-ancient-culture-street-2.jpg",
+        "alt": "天津古文化街传统建筑群与节庆灯笼街景",
+        "credit": "danmairen / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancient_Culture_Street_-_panoramio.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：古文化街",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8F%A4%E6%96%87%E5%8C%96%E8%A1%97",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "wulong-three-natural-bridges",
+    "name": "武隆天生三桥",
+    "province": "重庆市",
+    "city": "重庆市",
+    "district": "武隆区",
+    "adcode": "500156",
+    "location": {
+      "lat": 29.4294,
+      "lng": 107.8047,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "hiking",
+      "photography"
+    ],
+    "summary": "世界自然遗产“中国南方喀斯特”重要组成部分，天龙桥、青龙桥、黑龙桥三座巨型天然石灰岩拱桥与天坑深谷相连，峭壁飞瀑环绕，气势恢宏。",
+    "highlights": [
+      "天龙桥、青龙桥、黑龙桥三座巨型喀斯特天生桥",
+      "天坑底部峡谷步道与清潭飞瀑",
+      "天龙桥下古驿站建筑与峭壁光影"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "天坑峡谷徒步",
+      "喀斯特地质观览",
+      "风光摄影"
+    ],
+    "transportNotes": "可从重庆北站乘火车至武隆站，或乘长途客车至仙女山游客接待中心换乘景区接驳车进入天生三桥。",
+    "seasonNotes": "春夏季谷底清凉避暑、飞瀑水量充沛；雨后云雾缭绕，注意步道防滑。",
+    "images": [
+      {
+        "src": "assets/img/full/wulong-three-natural-bridges-1.jpg",
+        "thumb": "assets/img/thumb/wulong-three-natural-bridges-1.jpg",
+        "alt": "重庆武隆天生三桥巨大天然石灰岩拱桥与天坑谷底",
+        "credit": "RoyalCathayan / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Three_Natural_Bridges.jpg"
+      },
+      {
+        "src": "assets/img/full/wulong-three-natural-bridges-2.jpg",
+        "thumb": "assets/img/thumb/wulong-three-natural-bridges-2.jpg",
+        "alt": "武隆天生三桥峭壁拱门与峡谷景致",
+        "credit": "中国新闻社 (China News Service) / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Three_Natural_Bridges_CNS_2024_(3).png"
+      }
+    ],
+    "source": {
+      "name": "维基百科：武隆喀斯特",
+      "url": "https://zh.wikipedia.org/wiki/%E6%AD%A6%E9%9A%86%E5%96%80%E6%96%AF%E7%89%B9",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "jilin-rime",
+    "name": "吉林雾凇岛",
+    "province": "吉林省",
+    "city": "吉林市",
+    "district": "龙潭区",
+    "adcode": "220203",
+    "location": {
+      "lat": 44.0419,
+      "lng": 126.445,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "snow",
+      "photography"
+    ],
+    "summary": "松花江吉林段冬季不冻江水蒸腾水汽，遇严寒在两岸古榆与垂柳枝头凝结成洁白晶莹的树挂雾凇，晨雾与日出交织出北国冬日奇观。",
+    "highlights": [
+      "松花江冬季不冻江面与沿岸玉树琼枝雾凇",
+      "清晨江雾升腾与金色日出剪影",
+      "东北乡野冬日雪景与雾凇摄影"
+    ],
+    "bestSeasons": [
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "冬日雾凇观赏",
+      "日出江景摄影",
+      "冰雪民俗体验"
+    ],
+    "transportNotes": "可乘高铁至吉林站，再转乘城乡班车或包车前往龙潭区乌拉街满族镇韩屯或曾通渡口一带。",
+    "seasonNotes": "每年12月下旬至次年2月为雾凇高发季，需低温且微风晴朗天气；最佳观赏时段通常在日出后至上午10点前，务必做好极寒防冻保暖。",
+    "images": [
+      {
+        "src": "assets/img/full/jilin-rime-1.jpg",
+        "thumb": "assets/img/thumb/jilin-rime-1.jpg",
+        "alt": "吉林松花江畔冬日洁白晶莹的雾凇树挂",
+        "credit": "Jacky Lee / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%90%89%E6%9E%97%E9%9B%BE%E5%87%87_Frosty_Pines_in_Jilin_-_panoramio.jpg"
+      },
+      {
+        "src": "assets/img/full/jilin-rime-2.jpg",
+        "thumb": "assets/img/thumb/jilin-rime-2.jpg",
+        "alt": "吉林冬日枝头凝结厚实银白雾凇的松林",
+        "credit": "Jacky Lee / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%9B%BE%E5%87%87_Frosty_Pines_-_panoramio.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：吉林雾凇",
+      "url": "https://zh.wikipedia.org/wiki/%E5%90%89%E6%9E%97%E9%9B%BE%E5%87%87",
+      "retrievedAt": "2026-12-09"
+    }
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-09",
+    "id": "xiangshawan",
+    "name": "响沙湾",
+    "province": "内蒙古自治区",
+    "city": "鄂尔多斯市",
+    "district": "达拉特旗",
+    "adcode": "150621",
+    "location": {
+      "lat": 40.2367,
+      "lng": 109.9564,
+      "coordSystem": "WGS-84"
+    },
+    "type": "desert",
+    "themes": [
+      "grassland-desert",
+      "family",
+      "photography"
+    ],
+    "summary": "库布齐沙漠东端的高大新月形沙丘带，因干燥沙粒滑落时发出低沉共鸣声而得名，连绵金色沙脊与驼队剪影展现壮阔北疆大漠风情。",
+    "highlights": [
+      "库布齐沙漠高大沙坡与鸣沙自然现象",
+      "绵延金色沙丘线条与大漠驼队",
+      "沙漠索道、滑沙与日落星空体验"
+    ],
+    "bestSeasons": [
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "沙漠徒步与摄影",
+      "滑沙与驼队体验",
+      "大漠日落观赏"
+    ],
+    "transportNotes": "距包头市区约50公里、鄂尔多斯市区约85公里，可乘火车或飞机至包头或鄂尔多斯后自驾、包车或乘旅游专线前往。",
+    "seasonNotes": "6月至10月气候适宜，秋季沙丘光影层次最佳；沙漠昼夜温差大且日照强烈，需备防晒与防风沙用品。",
+    "images": [
+      {
+        "src": "assets/img/full/xiangshawan-1.jpg",
+        "thumb": "assets/img/thumb/xiangshawan-1.jpg",
+        "alt": "内蒙古库布齐沙漠响沙湾一带的金色沙丘与驼队",
+        "credit": "Popolon / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kubuqi.chameaux.jpg"
+      },
+      {
+        "src": "assets/img/full/xiangshawan-2.jpg",
+        "thumb": "assets/img/thumb/xiangshawan-2.jpg",
+        "alt": "库布齐沙漠辽阔沙脊与沙漠越野景观",
+        "credit": "Popolon / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kubuqi_desert.tout_terrain.jpg"
+      }
+    ],
+    "source": {
+      "name": "维基百科：响沙湾",
+      "url": "https://zh.wikipedia.org/wiki/%E5%93%8D%E6%B2%99%E6%B9%BE",
+      "retrievedAt": "2026-12-09"
+    }
+  }
+]

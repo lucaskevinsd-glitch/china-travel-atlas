@@ -101,7 +101,7 @@ for (const [w, h] of [[390, 844], [480, 1067]]) {
   await page.goto(BASE + '/#/discover');
   await page.waitForSelector('#discover-results');
   await page.goto(BASE + '/#/dest/huangshan');
-  await page.waitForSelector('article.detail h2');
+  await page.waitForSelector('article.detail h1');
   await page.goBack();
   await page.waitForTimeout(800);
   ok(`${w} 返回后回到发现页`, page.url().includes('/discover') && (await page.locator('#discover-results').count()) === 1, page.url());

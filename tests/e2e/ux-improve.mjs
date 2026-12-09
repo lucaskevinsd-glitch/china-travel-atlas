@@ -63,7 +63,7 @@ await page.waitForTimeout(300);
 check('清除筛选后恢复全部 30 条', (await page.locator('#discover-results .dest-card').count()) === 30);
 // 详情：操作区在“主要特色”之前，且仅一套
 await page.goto(BASE + '/#/dest/zhangjiajie-national-forest-park');
-await page.waitForSelector('article.detail h2');
+await page.waitForSelector('article.detail h1');
 const detailOrder = await page.evaluate(() => {
   const els = [...document.querySelectorAll('article.detail .detail-actions, article.detail h3')].map(e => e.className.includes('detail-actions') ? 'ACTIONS' : e.textContent);
   return els;

@@ -90,6 +90,36 @@
   }
  },
  {
+  "id": "summer-palace",
+  "name": "颐和园",
+  "province": "北京市",
+  "city": "北京市",
+  "district": "海淀区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "清代皇家园林，以昆明湖与万寿山为基址，汲取江南园林造景手法，佛香阁、长廊与十七孔桥构成经典湖山画卷，1998年列入世界文化遗产。",
+  "coverThumb": "assets/img/thumb/summer-palace-1.jpg",
+  "coverFull": "assets/img/full/summer-palace-1.jpg",
+  "shard": "b10-expansion",
+  "location": {
+   "lat": 39.9997,
+   "lng": 116.2755,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "hongya-cave",
   "name": "洪崖洞",
   "province": "重庆市",
@@ -120,6 +150,37 @@
   }
  },
  {
+  "id": "wulong-three-natural-bridges",
+  "name": "武隆天生三桥",
+  "province": "重庆市",
+  "city": "重庆市",
+  "district": "武隆区",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "hiking",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "世界自然遗产“中国南方喀斯特”重要组成部分，天龙桥、青龙桥、黑龙桥三座巨型天然石灰岩拱桥与天坑深谷相连，峭壁飞瀑环绕，气势恢宏。",
+  "coverThumb": "assets/img/thumb/wulong-three-natural-bridges-1.jpg",
+  "coverFull": "assets/img/full/wulong-three-natural-bridges-1.jpg",
+  "shard": "b11-final5",
+  "location": {
+   "lat": 29.4294,
+   "lng": 107.8047,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "gulangyu",
   "name": "鼓浪屿",
   "province": "福建省",
@@ -146,6 +207,37 @@
   "location": {
    "lat": 24.4472464,
    "lng": 118.0618914,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "wuyi-mountain",
+  "name": "武夷山",
+  "province": "福建省",
+  "city": "南平市",
+  "district": "武夷山市",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "mountains",
+   "photography",
+   "hiking"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "闽赣交界的山水景区，九曲溪环绕丹霞峰林，天游峰为代表性观景点，1999年列入世界文化与自然双遗产，兼具自然风光与朱子理学等人文遗存。",
+  "coverThumb": "assets/img/thumb/wuyi-mountain-1.webp",
+  "coverFull": "assets/img/full/wuyi-mountain-1.webp",
+  "shard": "b8a-drafts",
+  "location": {
+   "lat": 27.6602,
+   "lng": 117.9462,
    "coordSystem": "WGS-84"
   }
  },
@@ -208,6 +300,36 @@
   }
  },
  {
+  "id": "danxia-mountain",
+  "name": "丹霞山",
+  "province": "广东省",
+  "city": "韶关市",
+  "district": "仁化县",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "photography",
+   "hiking"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "丹霞地貌命名地，红色砂砾岩构成的峰林、赤壁与峡谷沿锦江展开，2004年列入首批世界地质公园，2010年作为“中国丹霞”组成部分列入世界遗产。",
+  "coverThumb": "assets/img/thumb/danxia-mountain-1.webp",
+  "coverFull": "assets/img/full/danxia-mountain-1.webp",
+  "shard": "b8a-drafts",
+  "location": {
+   "lat": 25.0468,
+   "lng": 113.7527,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "canton-tower",
   "name": "广州塔",
   "province": "广东省",
@@ -233,6 +355,35 @@
   "location": {
    "lat": 23.1090145,
    "lng": 113.3191477,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "detian-waterfall",
+  "name": "德天跨国瀑布",
+  "province": "广西壮族自治区",
+  "city": "崇左市",
+  "district": "大新县",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "photography"
+  ],
+  "bestSeasons": [
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "位于中越边境归春河上的喀斯特阶梯瀑布，三级跌落气势磅礴，与越南一侧板约瀑布相连，四周峰丛翠竹环抱，是广西崇左最具代表性的山水奇观。",
+  "coverThumb": "assets/img/thumb/detian-waterfall-1.jpg",
+  "coverFull": "assets/img/full/detian-waterfall-1.jpg",
+  "shard": "b10-expansion",
+  "location": {
+   "lat": 22.8556,
+   "lng": 106.7225,
    "coordSystem": "WGS-84"
   }
  },
@@ -326,6 +477,37 @@
   }
  },
  {
+  "id": "tianya-haijiao",
+  "name": "天涯海角",
+  "province": "海南省",
+  "city": "三亚市",
+  "district": "天涯区",
+  "type": "coastal",
+  "themes": [
+   "coastal",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "winter",
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "位于三亚马岭山下南海之滨的热带海岸地标，椰林沙滩间耸立着刻有“天涯”“海角”字样的花岗岩巨石，海浪拍岸、落日壮阔，承载深厚的历史人文意象。",
+  "coverThumb": "assets/img/thumb/tianya-haijiao-1.jpg",
+  "coverFull": "assets/img/full/tianya-haijiao-1.jpg",
+  "shard": "b10-expansion",
+  "location": {
+   "lat": 18.2925,
+   "lng": 109.3519,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "yalong-bay",
   "name": "亚龙湾",
   "province": "海南省",
@@ -385,6 +567,37 @@
   }
  },
  {
+  "id": "shanhaiguan",
+  "name": "山海关",
+  "province": "河北省",
+  "city": "秦皇岛市",
+  "district": "山海关区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "ancient-town",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "明代万里长城东部重要关隘，北倚燕山、南临渤海，素有“天下第一关”之称，连同老龙头入海长城与古城街巷构成完整的山海防卫体系。",
+  "coverThumb": "assets/img/thumb/shanhaiguan-1.jpg",
+  "coverFull": "assets/img/full/shanhaiguan-1.jpg",
+  "shard": "b10-expansion",
+  "location": {
+   "lat": 40.0094,
+   "lng": 119.7544,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "longmen-grottoes",
   "name": "龙门石窟",
   "province": "河南省",
@@ -409,6 +622,37 @@
   "location": {
    "lat": 34.5571154,
    "lng": 112.4707112,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "yuntai-mountain",
+  "name": "云台山",
+  "province": "河南省",
+  "city": "焦作市",
+  "district": "修武县",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "mountains",
+   "hiking",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "太行山南麓的峡谷山水景区，红石峡的红色峭壁与潭瀑峡的泉瀑相映，2004年列入首批世界地质公园，是河南兼具地质与山水景观的代表性景区。",
+  "coverThumb": "assets/img/thumb/yuntai-mountain-1.webp",
+  "coverFull": "assets/img/full/yuntai-mountain-1.webp",
+  "shard": "b8a-drafts",
+  "location": {
+   "lat": 35.4177,
+   "lng": 113.3736,
    "coordSystem": "WGS-84"
   }
  },
@@ -443,6 +687,36 @@
   }
  },
  {
+  "id": "jingpo-lake",
+  "name": "镜泊湖",
+  "province": "黑龙江省",
+  "city": "牡丹江市",
+  "district": "宁安市",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "约一万年前火山喷发玄武岩熔岩堰塞牡丹江河道形成的中国最大高山堰塞湖，兼具百里长湖、吊水楼瀑布与地下火山口森林等世界地质公园奇观。",
+  "coverThumb": "assets/img/thumb/jingpo-lake-1.jpg",
+  "coverFull": "assets/img/full/jingpo-lake-1.jpg",
+  "shard": "b10-expansion",
+  "location": {
+   "lat": 43.8833,
+   "lng": 128.95,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "enshi-grand-canyon",
   "name": "恩施大峡谷",
   "province": "湖北省",
@@ -469,6 +743,67 @@
   "location": {
    "lat": 30.424202,
    "lng": 109.1746676,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "yellow-crane-tower",
+  "name": "黄鹤楼",
+  "province": "湖北省",
+  "city": "武汉市",
+  "district": "武昌区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "photography",
+   "family"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 0.5,
+   "max": 1
+  },
+  "summary": "武汉武昌蛇山之上的名楼，与岳阳楼、滕王阁并称江南三大名楼，始建于三国时期，现存楼体为1985年异址重建，五层楼高51.4米，可俯瞰长江与武汉三镇。",
+  "coverThumb": "assets/img/thumb/yellow-crane-tower-1.webp",
+  "coverFull": "assets/img/full/yellow-crane-tower-1.webp",
+  "shard": "b8a-drafts",
+  "location": {
+   "lat": 30.5471,
+   "lng": 114.297,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "yuelu-mountain",
+  "name": "岳麓山",
+  "province": "湖南省",
+  "city": "长沙市",
+  "district": "岳麓区",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "nature",
+   "photography",
+   "hiking"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 0.5,
+   "max": 1
+  },
+  "summary": "长沙城西的文化名山，南岳七十二峰之末，山麓有千年岳麓书院，山间有爱晚亭与麓山寺，2012年评为国家5A级旅游景区，可登高俯瞰湘江与长沙城。",
+  "coverThumb": "assets/img/thumb/yuelu-mountain-1.webp",
+  "coverFull": "assets/img/full/yuelu-mountain-1.webp",
+  "shard": "b8a-drafts",
+  "location": {
+   "lat": 28.187,
+   "lng": 112.9283,
    "coordSystem": "WGS-84"
   }
  },
@@ -500,6 +835,35 @@
   "location": {
    "lat": 29.3328,
    "lng": 110.4262,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "jilin-rime",
+  "name": "吉林雾凇岛",
+  "province": "吉林省",
+  "city": "吉林市",
+  "district": "龙潭区",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "snow",
+   "photography"
+  ],
+  "bestSeasons": [
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "松花江吉林段冬季不冻江水蒸腾水汽，遇严寒在两岸古榆与垂柳枝头凝结成洁白晶莹的树挂雾凇，晨雾与日出交织出北国冬日奇观。",
+  "coverThumb": "assets/img/thumb/jilin-rime-1.jpg",
+  "coverFull": "assets/img/full/jilin-rime-1.jpg",
+  "shard": "b11-final5",
+  "location": {
+   "lat": 44.0419,
+   "lng": 126.445,
    "coordSystem": "WGS-84"
   }
  },
@@ -563,6 +927,68 @@
   }
  },
  {
+  "id": "sun-yat-sen-mausoleum",
+  "name": "中山陵",
+  "province": "江苏省",
+  "city": "南京市",
+  "district": "玄武区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "photography",
+   "family"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "孙中山陵寝，位于南京紫金山南麓，牌坊、陵门、碑亭、祭堂沿中轴线依次升高，蓝白相间的建筑群与苍松相映，1929年落成，2007年成为首批国家5A级旅游景区。",
+  "coverThumb": "assets/img/thumb/sun-yat-sen-mausoleum-1.webp",
+  "coverFull": "assets/img/full/sun-yat-sen-mausoleum-1.webp",
+  "shard": "b8a-drafts",
+  "location": {
+   "lat": 32.0602,
+   "lng": 118.8485,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "mount-lushan",
+  "name": "庐山",
+  "province": "江西省",
+  "city": "九江市",
+  "district": "庐山市",
+  "type": "mountain",
+  "themes": [
+   "mountains",
+   "nature",
+   "historic",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "九江市南部的名山，牯岭为山上避暑与游览中心，三叠泉、五老峰、含鄱口等景点分布山间，1996年以世界文化景观列入世界遗产，2004年成为世界地质公园。",
+  "coverThumb": "assets/img/thumb/mount-lushan-2.webp",
+  "coverFull": "assets/img/full/mount-lushan-2.webp",
+  "shard": "b8a-drafts",
+  "location": {
+   "lat": 29.5716,
+   "lng": 115.9766,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "wuyuan-huangling",
   "name": "婺源篁岭",
   "province": "江西省",
@@ -589,6 +1015,36 @@
   "location": {
    "lat": 29.3201,
    "lng": 118.1171,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "dalian-binhai-road",
+  "name": "大连滨海路·星海广场",
+  "province": "辽宁省",
+  "city": "大连市",
+  "district": "沙河口区",
+  "type": "coastal",
+  "themes": [
+   "coastal",
+   "photography",
+   "family"
+  ],
+  "bestSeasons": [
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 0.5,
+   "max": 1
+  },
+  "summary": "大连南部滨海的城市广场与海滨道路组合，星海广场面朝星海湾，滨海路沿黄海崖壁延伸，是大连最具代表性的海滨漫步与观海区域。",
+  "coverThumb": "assets/img/thumb/dalian-binhai-road-1.webp",
+  "coverFull": "assets/img/full/dalian-binhai-road-1.webp",
+  "shard": "b8a-drafts",
+  "location": {
+   "lat": 38.8814,
+   "lng": 121.583,
    "coordSystem": "WGS-84"
   }
  },
@@ -652,6 +1108,36 @@
   }
  },
  {
+  "id": "xiangshawan",
+  "name": "响沙湾",
+  "province": "内蒙古自治区",
+  "city": "鄂尔多斯市",
+  "district": "达拉特旗",
+  "type": "desert",
+  "themes": [
+   "grassland-desert",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "库布齐沙漠东端的高大新月形沙丘带，因干燥沙粒滑落时发出低沉共鸣声而得名，连绵金色沙脊与驼队剪影展现壮阔北疆大漠风情。",
+  "coverThumb": "assets/img/thumb/xiangshawan-1.jpg",
+  "coverFull": "assets/img/full/xiangshawan-1.jpg",
+  "shard": "b11-final5",
+  "location": {
+   "lat": 40.2367,
+   "lng": 109.9564,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "shapotou",
   "name": "沙坡头",
   "province": "宁夏回族自治区",
@@ -678,6 +1164,65 @@
   "location": {
    "lat": 37.4659,
    "lng": 104.9954,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "western-xia-tombs",
+  "name": "西夏王陵",
+  "province": "宁夏回族自治区",
+  "city": "银川市",
+  "district": "西夏区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "grassland-desert",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "贺兰山东麓绵延戈壁上的西夏王朝皇家陵园遗址群，包含9座帝陵与众多陪葬墓，夯土陵台在苍茫山影下苍凉雄浑，配合西夏博物馆系统呈现党项历史文化。",
+  "coverThumb": "assets/img/thumb/western-xia-tombs-1.jpg",
+  "coverFull": "assets/img/full/western-xia-tombs-1.jpg",
+  "shard": "b10-expansion",
+  "location": {
+   "lat": 38.4267,
+   "lng": 106.0006,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "chaka-salt-lake",
+  "name": "茶卡盐湖",
+  "province": "青海省",
+  "city": "海西蒙古族藏族自治州",
+  "district": "乌兰县",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "photography"
+  ],
+  "bestSeasons": [
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "柴达木盆地东缘的天然结晶盐湖，海拔约3059米，晴朗微风时浅水盐面如明镜般倒映蓝天白云与远山雪峰，盐田小火车轨道深入湖心。",
+  "coverThumb": "assets/img/thumb/chaka-salt-lake-1.jpg",
+  "coverFull": "assets/img/full/chaka-salt-lake-1.jpg",
+  "shard": "b10-expansion",
+  "location": {
+   "lat": 36.7014,
+   "lng": 99.0853,
    "coordSystem": "WGS-84"
   }
  },
@@ -800,6 +1345,65 @@
   }
  },
  {
+  "id": "yungang-grottoes",
+  "name": "云冈石窟",
+  "province": "山西省",
+  "city": "大同市",
+  "district": "云冈区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "北魏时期开凿于武周山南麓的大型佛教石窟群，现存主要洞窟45座、大小造像数万尊，代表公元5世纪中国石窟雕刻艺术高峰，2001年列入世界文化遗产。",
+  "coverThumb": "assets/img/thumb/yungang-grottoes-1.jpg",
+  "coverFull": "assets/img/full/yungang-grottoes-1.jpg",
+  "shard": "b10-expansion",
+  "location": {
+   "lat": 40.1097,
+   "lng": 113.122,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "hukou-waterfall",
+  "name": "壶口瀑布",
+  "province": "陕西省",
+  "city": "延安市",
+  "district": "宜川县",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 0.5,
+   "max": 1
+  },
+  "summary": "黄河中游的壶口瀑布，黄河水面自300米收束至二三十米后跌落，是中国第二大瀑布、世界最大的黄色瀑布，瀑布横跨陕晋两省，2022年两省景区联合评为国家5A级旅游景区。",
+  "coverThumb": "assets/img/thumb/hukou-waterfall-1.webp",
+  "coverFull": "assets/img/full/hukou-waterfall-1.webp",
+  "shard": "b8a-drafts",
+  "location": {
+   "lat": 36.1487,
+   "lng": 110.4439,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "terracotta-army",
   "name": "秦始皇帝陵博物院",
   "province": "陕西省",
@@ -854,6 +1458,36 @@
   "location": {
    "lat": 31.2353356,
    "lng": 121.487632,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "yu-garden-shanghai",
+  "name": "豫园",
+  "province": "上海市",
+  "city": "上海市",
+  "district": "黄浦区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "ancient-town",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "始建于明嘉靖年间的江南古典园林，坐落于上海老城厢核心，园内亭台楼阁、假山池沼与龙墙花窗布局精巧，与毗邻的九曲桥及传统街区共同展现海派老城风韵。",
+  "coverThumb": "assets/img/thumb/yu-garden-shanghai-1.jpg",
+  "coverFull": "assets/img/full/yu-garden-shanghai-1.jpg",
+  "shard": "b11-final5",
+  "location": {
+   "lat": 31.2272,
+   "lng": 121.4921,
    "coordSystem": "WGS-84"
   }
  },
@@ -977,6 +1611,36 @@
   }
  },
  {
+  "id": "tianjin-ancient-culture-street",
+  "name": "天津古文化街",
+  "province": "天津市",
+  "city": "天津市",
+  "district": "南开区",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "ancient-town",
+   "family"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "位于海河西岸老城厢东门外的津门传统商业与民俗文化街区，以天后宫为核心，汇聚杨柳青年画、泥人张彩塑与老字号风味，展现天津卫运河商埠历史记忆。",
+  "coverThumb": "assets/img/thumb/tianjin-ancient-culture-street-1.jpg",
+  "coverFull": "assets/img/full/tianjin-ancient-culture-street-1.jpg",
+  "shard": "b11-final5",
+  "location": {
+   "lat": 39.1436,
+   "lng": 117.1936,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "wudadao-tianjin",
   "name": "五大道文化旅游区",
   "province": "天津市",
@@ -1031,6 +1695,34 @@
   "location": {
    "lat": 29.6575676,
    "lng": 91.1170188,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "namtso-lake",
+  "name": "纳木错",
+  "province": "西藏自治区",
+  "city": "拉萨市",
+  "district": "当雄县",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "photography"
+  ],
+  "bestSeasons": [
+   "summer"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "西藏三大圣湖之一，湖面海拔4718米，为世界上海拔最高的大型湖泊，湖水湛蓝、雪山环绕，东南岸的扎西半岛为主要游览点，7、8月为赏湖最佳时节。",
+  "coverThumb": "assets/img/thumb/namtso-lake-1.webp",
+  "coverFull": "assets/img/full/namtso-lake-1.webp",
+  "shard": "b8a-drafts",
+  "location": {
+   "lat": 30.7,
+   "lng": 90.55,
    "coordSystem": "WGS-84"
   }
  },

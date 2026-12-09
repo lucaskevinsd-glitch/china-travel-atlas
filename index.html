@@ -4,18 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>China Travel Atlas · 中国旅行图鉴</title>
-<meta name="description" content="发现中国大陆值得去的目的地：按风景、季节与主题筛选，查看天气与旅行建议，生成行程草案。">
+<meta name="description" content="发现中国大陆值得去的目的地：按风景、季节与主题筛选，获取旅行灵感，生成行程草案。">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1F5C4D">
-<link rel="stylesheet" href="assets/css/main.css?v=20261105f">
+<link rel="stylesheet" href="assets/css/main.css?v=20261209b">
 </head>
 <body>
+<script>/* C3-4：首绘前按初始路由预置首页沉浸态——顶栏隐藏、#app 预留 100svh 深色首屏（见 main.css home-boot），
+   消除首页异步挂载时的布局位移（桌面 CLS 1.024 主因）；挂载后由 pages-home.js 移除 home-boot，路由切换由 router.js 同步切换 home-hero。 */
+(function () { var h = location.hash; if (!h || h === '#/' || h.indexOf('#/?') === 0) document.body.classList.add('home-hero', 'home-boot'); })();</script>
+<!-- C3-2.3：跳过导航按钮（默认视觉隐藏，聚焦时显示；用 button 而不用 #app 锚点，避免 Hash 路由把 #app 当成未知路由；点击后焦点移到 #app，见 app.js） -->
+<button type="button" class="skip-link" id="skip-link">跳到主要内容</button>
 <header class="topbar">
   <a class="brand" href="#/">中国旅行图鉴</a>
   <span class="masthead-meta">CHINA TRAVEL ATLAS · VOL.01 · 2026</span>
   <nav id="top-nav" class="top-nav" aria-label="主导航"></nav>
 </header>
 <div id="offline-tip" class="offline-tip" hidden>当前离线，显示的是已缓存内容。</div>
+<!-- C3-3：SW 新版本更新提示（平时隐藏；新版本等待激活或已生效时由 app.js 显示；role=status 供读屏播报） -->
+<div id="update-banner" class="update-banner" role="status" hidden><span id="update-text"></span><button type="button" id="update-now" class="update-btn"></button><button type="button" id="update-later" class="update-btn update-btn-ghost">稍后</button></div>
 <main id="app" class="app-main" tabindex="-1">
   <p class="muted">加载中…</p>
 </main>
@@ -24,23 +31,23 @@
   <p>© 2026 中国旅行图鉴 · 摄影作品版权归原作者所有，详见<a href="#/credits">摄影版权</a>页</p>
 </footer>
 <nav id="bottom-tabs" class="bottom-tabs" aria-label="移动端导航"></nav>
-<script src="assets/js/config.js?v=20261105f"></script>
-<script src="assets/js/errors.js?v=20261105f"></script>
-<script src="assets/js/store.js?v=20261105f"></script>
-<script src="assets/js/ui.js?v=20261105f"></script>
-<script src="assets/js/data-service.js?v=20261105f"></script>
-<script src="assets/js/services/weather-service.js?v=20261105f"></script>
-<script src="assets/js/services/planner-service.js?v=20261105f"></script>
-<script src="assets/js/services/planner-edit.js?v=20261105f"></script>
-<script src="assets/js/services/planner-geo.js?v=20261105f"></script>
-<script src="assets/js/services/recommendations.js?v=20261105f"></script>
-<script src="assets/js/pages-home.js?v=20261105f"></script>
-<script src="assets/js/pages-discover.js?v=20261105f"></script>
-<script src="assets/js/pages-detail.js?v=20261105f"></script>
-<script src="assets/js/pages-planner.js?v=20261105f"></script>
-<script src="assets/js/pages-favorites.js?v=20261105f"></script>
-<script src="assets/js/pages-credits.js?v=20261105f"></script>
-<script src="assets/js/router.js?v=20261105f"></script>
-<script src="assets/js/app.js?v=20261105f"></script>
+<script src="assets/js/config.js?v=20261209b"></script>
+<script src="assets/js/errors.js?v=20261209b"></script>
+<script src="assets/js/store.js?v=20261209b"></script>
+<script src="assets/js/ui.js?v=20261209b"></script>
+<script src="assets/js/data-service.js?v=20261209b"></script>
+<script src="assets/js/services/weather-service.js?v=20261209b"></script>
+<script src="assets/js/services/planner-service.js?v=20261209b"></script>
+<script src="assets/js/services/planner-edit.js?v=20261209b"></script>
+<script src="assets/js/services/planner-geo.js?v=20261209b"></script>
+<script src="assets/js/services/recommendations.js?v=20261209b"></script>
+<script src="assets/js/pages-home.js?v=20261209b"></script>
+<script src="assets/js/pages-discover.js?v=20261209b"></script>
+<script src="assets/js/pages-detail.js?v=20261209b"></script>
+<script src="assets/js/pages-planner.js?v=20261209b"></script>
+<script src="assets/js/pages-favorites.js?v=20261209b"></script>
+<script src="assets/js/pages-credits.js?v=20261209b"></script>
+<script src="assets/js/router.js?v=20261209b"></script>
+<script src="assets/js/app.js?v=20261209b"></script>
 </body>
 </html>
