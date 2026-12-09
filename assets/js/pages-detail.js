@@ -67,6 +67,9 @@
     if (d.type) factItems.push('<div><dt>类型</dt><dd>' + esc((CTA.typeLabels || {})[d.type] || d.type) + '</dd></div>');
     if (d.bestSeasons && d.bestSeasons.length) factItems.push('<div><dt>适游季节</dt><dd>' + esc(d.bestSeasons.map(s => CTA.ui.seasonLabel(s)).join('、')) + '</dd></div>');
     if (d.suggestedDays) factItems.push('<div><dt>建议游玩</dt><dd>' + esc(d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天') + '</dd></div>');
+    if (d.location && typeof d.location.lat === 'number' && typeof d.location.lng === 'number') {
+      factItems.push('<div><dt>地理坐标</dt><dd>北纬 ' + d.location.lat.toFixed(2) + '° · 东经 ' + d.location.lng.toFixed(2) + '° · <a href="#/map?dest=' + encodeURIComponent(d.id) + '">在地图查看 →</a></dd></div>');
+    }
     /* 2.2：移除“数据来源/最近核验”展示行（访客无用；数据保留在 JSON 中，图片版权见 #/credits） */
     /* B7-A/B：首屏重组——画廊主视觉 → 眉题 + 名称 + 导语 → 主要操作（加入规划主按钮 + 收藏）→ 主题标签 → 规格条；
        * 信息区按实际可用字段分节（每节 kicker + 标题，B6 模块标题语言）；seasonNotes 仅 3 条有，有则附在季节节、无则不渲染；
@@ -203,6 +206,13 @@
           }
           box.querySelector('.card-grid').innerHTML = items.map(x =>
             CTA.ui.destCard(x.dest, { no: noOf(x.dest.id), note: x.reason })).join('');
+          if (m.key === 'nearby' && items.length) {
+            const chainIds = [d.id].concat(items.slice(0, 2).map(x => x.dest.id));
+            const intro = box.querySelector('.rec-intro');
+            if (intro && !box.querySelector('.rec-nearby-cta')) {
+              intro.insertAdjacentHTML('beforeend', ' <a class="rec-nearby-cta" href="#/planner?dest=' + chainIds.map(encodeURIComponent).join(',') + '">串联周边一起规划 →</a>');
+            }
+          }
           box.hidden = false;
           shown++;
         });

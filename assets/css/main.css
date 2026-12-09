@@ -1115,3 +1115,15 @@ body.home-hero .feat-card img{width:170px;min-height:156px}
 [data-theme="dark"] .cmp-bar{background:rgba(26,34,31,.94)}
 [data-theme="dark"] .dest-card>.fav-btn{background:rgba(26,34,31,.88);color:var(--ink)}
 [data-theme="dark"] .gallery-prev,[data-theme="dark"] .gallery-next{background:rgba(26,34,31,.86);color:var(--ink)}
+
+/* ================= B20 全站设计系统精修（frontend-design skill：统一衬线展示字体 + 中国陆地轮廓 + 移动端 5 标签呼吸感） ================= */
+:root{--font-display:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif}
+h1,.sec-title,.disc-mod-head h3,.info-sec h3,.credits-page h1,.map-preview-body h2,.disc-band-title,.lucky-body h3,.car-title,.feat-main-t b{font-family:var(--font-display);letter-spacing:.02em}
+.china-silhouette{fill:rgba(31,92,77,.065);stroke:rgba(31,92,77,.28);stroke-width:1.4;stroke-linejoin:round}
+[data-theme="dark"] .china-silhouette{fill:rgba(78,181,153,.10);stroke:rgba(78,181,153,.35)}
+.rec-nearby-cta{display:inline-flex;align-items:center;margin-left:10px;padding:3px 12px;border-radius:999px;background:#E9F2ED;color:var(--brand);font-size:13px;font-weight:700;text-decoration:none}
+.rec-nearby-cta:hover{background:var(--brand);color:var(--brand-ink)}
+[data-theme="dark"] .rec-nearby-cta{background:rgba(78,181,153,.18);color:#7CE0C4}
+@media (max-width:720px){
+  .bottom-tabs a{font-size:12px;gap:3px}
+}

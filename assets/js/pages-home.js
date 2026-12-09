@@ -309,9 +309,9 @@
             '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (on ? 5.2 : 3.4) + '" fill="' + (on ? '#B25E1F' : '#8FA39A') + '" stroke="#FFFFFF" stroke-width="' + (on ? 1.6 : 1) + '"/>' +
             '<title>' + esc(d.name) + '（' + esc(d.province) + '）</title></a>';
         }).join('');
-        return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="china-atlas-svg" role="img" aria-label="中国 65 处目的地真实经纬度分布图">' +
-          gridLines +
-          '<text x="564" y="26" text-anchor="end" font-size="11" font-weight="700" fill="#5C6B64">N ↑ · WGS-84</text>' +
+        return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="china-atlas-svg" role="img" aria-label="中国 ' + index.length + ' 处目的地真实经纬度分布图">' +
+          gridLines + (CTA.chinaSilhouetteSvg ? CTA.chinaSilhouetteSvg(projectChina) : '') +
+          '<text x="564" y="26" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted)">N ↑ · WGS-84</text>' +
           dots + regionCentroids + '</svg>';
       }
       function renderRegionCards(regionId, query) {

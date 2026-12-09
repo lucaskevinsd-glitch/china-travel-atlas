@@ -15,13 +15,31 @@
     { id: 'northeast', label: '东北', provs: ['辽宁省', '吉林省', '黑龙江省'] },
   ];
 
+  /* B20：真实 WGS-84 经纬度简化中国陆地与海南轮廓锚点（与 75 处坐标点同源投影，纯离线 SVG） */
+  const CHINA_POLY = [
+    [49.2,87.8],[47.8,90.8],[44.9,93.5],[42.8,96.4],[42.5,101.2],[41.8,105.0],[43.8,111.5],
+    [45.2,116.5],[48.0,117.5],[49.8,119.8],[53.2,122.4],[51.5,126.6],[48.4,130.8],[48.3,134.8],
+    [45.0,133.2],[42.6,130.6],[41.4,128.0],[39.8,124.2],[38.9,121.5],[40.6,120.8],[39.0,117.8],
+    [37.8,119.0],[37.4,122.6],[35.6,119.8],[34.0,120.4],[31.3,121.9],[29.8,122.1],[27.6,120.7],
+    [25.5,119.5],[23.3,116.8],[22.3,114.2],[21.2,110.4],[21.5,108.3],[22.8,106.5],[22.5,102.8],
+    [21.4,100.5],[24.0,97.8],[28.2,97.3],[27.8,92.0],[27.8,88.8],[28.2,85.0],[30.5,81.0],
+    [34.5,78.5],[37.0,75.0],[39.5,73.8],[42.2,80.2],[45.2,82.5],[47.2,85.5]
+  ];
+  const HAINAN_POLY = [[20.0,110.2],[19.6,111.0],[18.2,109.6],[18.5,108.7],[19.5,109.0]];
+  function polyPath(pts, proj) {
+    return 'M' + pts.map(p => { const c = proj(p[0], p[1]); return c.x + ',' + c.y; }).join(' L') + ' Z';
+  }
+  CTA.chinaSilhouetteSvg = function (proj) {
+    return '<path class="china-silhouette" d="' + polyPath(CHINA_POLY, proj) + ' ' + polyPath(HAINAN_POLY, proj) + '"/>';
+  };
+
   function project(lat, lng) {
     const x = 44 + ((lng - 73) / (135 - 73)) * 632;
     const y = 446 - ((lat - 18) / (54 - 18)) * 400;
     return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
   }
 
-  CTA.pages.map = async function (el) {
+  CTA.pages.map = async function (el, params) {
     const esc = CTA.ui.esc;
     el.innerHTML =
       '<div class="page-head"><p class="kicker">Atlas Map · 图鉴地图</p><h1>中国旅行图鉴地图</h1>' +
@@ -50,7 +68,10 @@
       return;
     }
 
-    let activeId = index.some(x => x.id === 'west-lake-hangzhou') ? 'west-lake-hangzhou' : (index[0] ? index[0].id : null);
+    const reqId = params && params.dest ? params.dest : '';
+    let activeId = (reqId && index.some(x => x.id === reqId))
+      ? reqId
+      : (index.some(x => x.id === 'west-lake-hangzhou') ? 'west-lake-hangzhou' : (index[0] ? index[0].id : null));
     const regSel = el.querySelector('#map-region');
     const themeSel = el.querySelector('#map-theme');
     const seasonSel = el.querySelector('#map-season');
@@ -133,7 +154,8 @@
           '<title>' + esc(d.name) + '（' + esc(d.province) + '）</title></g>';
       }).join('');
       svgHost.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="china-atlas-svg map-full-svg" role="img" aria-label="中国目的地坐标分布图">' +
-        grid + '<text x="690" y="28" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted)">N ↑ · WGS-84 · ' + list.length + ' 处</text>' +
+        grid + (CTA.chinaSilhouetteSvg ? CTA.chinaSilhouetteSvg(project) : '') +
+        '<text x="690" y="28" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted)">N ↑ · WGS-84 · ' + list.length + ' 处</text>' +
         dots + '</svg>';
       renderPreview(activeDest);
     }
