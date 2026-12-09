@@ -849,3 +849,129 @@ a.car-slide:hover .car-cta i { transform: translateX(4px); }
 @media (max-width:640px){
   .season-matrix{grid-template-columns:1fr 1fr}
 }
+
+/* ================= B14 首页高定旅行志改版（2026-12-09） =================
+   1. 修复 100vw 在 Windows 产生的横向滚动条 + 解除首页 1120px 盒子束缚，真正全宽通栏排布
+   2. 杂志级宋体/衬线展示标题 + 1240px 宽屏阅读画布
+   3. 快捷探索指令栏、当季精选画廊、编辑精选 Bento、经典路线卡片、七大区域可视化省份卡片 */
+body.home-hero{overflow-x:clip}
+body.home-hero .app-main{max-width:none;width:100%;padding:0 0 calc(var(--tabbar-h) + 20px)}
+body.home-hero .car{width:100%;margin-left:0}
+@media (min-width:721px){
+  body.home-hero .car{height:min(82svh,780px);min-height:560px}
+}
+body.home-hero .wrap{max-width:1240px;padding:64px 32px}
+body.home-hero .sec-title,
+body.home-hero .car-title,
+body.home-hero .feat-main-t b,
+body.home-hero .lucky-body h3{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif;letter-spacing:.02em}
+body.home-hero .sec-title{font-size:34px;font-weight:700;line-height:1.25}
+
+/* 全宽磨砂页内导航 */
+.home-nav{padding:0;width:100%}
+.home-nav-inner{max-width:1240px;width:100%;margin:0 auto;padding:12px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.home-nav-left{display:flex;align-items:baseline;gap:14px;min-width:0}
+.home-nav nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.home-nav nav a{padding:6px 12px;border-radius:8px;font-weight:600;transition:background var(--t-fast),color var(--t-fast)}
+.home-nav nav a:hover{color:var(--brand);background:#EEF4F0}
+.home-nav nav a.active{color:var(--brand);background:#E9F2ED}
+.home-nav .nav-search-trigger{margin-left:6px}
+
+/* 区块头与交替通栏底色 */
+.home-band{width:100%}
+.band-surface{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.band-head .sec-sub{margin:8px 0 0}
+.band-more{display:inline-flex;align-items:center;gap:4px;color:var(--brand);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;padding:6px 0}
+.band-more:hover{text-decoration:underline}
+
+/* 快捷探索指令栏 */
+.cmd-band{background:var(--surface);border-bottom:1px solid var(--line)}
+.cmd-wrap{padding-top:26px !important;padding-bottom:26px !important}
+.home-cmd-form{display:flex;gap:12px;margin-bottom:16px}
+.home-cmd-form input{flex:1;min-width:0;min-height:48px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink);font-size:16px;transition:border-color var(--t-fast),background var(--t-fast)}
+.home-cmd-form input:focus{outline:none;border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 3px rgba(31,92,77,.12)}
+.home-cmd-form button{min-height:48px;padding:10px 26px;border:0;border-radius:999px;background:var(--brand);color:var(--brand-ink);font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background var(--t-fast)}
+.home-cmd-form button:hover{background:#17473B}
+.home-cmd-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.home-cmd-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.home-cmd-label{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
+.cmd-pill{display:inline-flex;align-items:center;min-height:34px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-soft);font-size:13px;font-weight:600;text-decoration:none;transition:border-color var(--t-fast),color var(--t-fast),background var(--t-fast)}
+.cmd-pill:hover{border-color:var(--brand);color:var(--brand);background:#EEF4F0}
+.cmd-pill.is-now{border-color:var(--brand);background:#E9F2ED;color:var(--brand)}
+.cmd-pill-accent{border-color:var(--accent);background:var(--accent);color:#fff}
+.cmd-pill-accent:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+
+/* 旅行主题：更高画幅 + 右上真实数量角标 */
+body.home-hero .theme-grid{grid-template-rows:360px;gap:20px}
+body.home-hero .theme-card{border-radius:14px;box-shadow:var(--shadow-sm)}
+.theme-count{position:absolute;top:14px;right:14px;z-index:2;padding:4px 11px;border-radius:999px;background:rgba(16,24,20,.52);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em}
+
+/* 当季精选 3×2 / 6 卡杂志网格 */
+.home-season-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hseason-card{display:flex;flex-direction:column;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform var(--t-med),box-shadow var(--t-med)}
+.hseason-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.hseason-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#E7E2D4}
+.hseason-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.hseason-card:hover .hseason-media img{transform:scale(1.04)}
+.hseason-badge{position:absolute;left:12px;bottom:12px;padding:3px 10px;border-radius:999px;background:rgba(16,24,20,.62);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:600}
+.hseason-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
+.hseason-body b{font-size:18px;color:var(--ink)}
+.hseason-loc{font-size:13px;color:var(--accent-deep);font-weight:600}
+.hseason-body p{margin:6px 0 0;font-size:14px;color:var(--ink-soft);line-height:1.55}
+
+/* 编辑精选 Bento（1 大 + 3 侧卡） */
+body.home-hero .feat{grid-template-columns:1.35fr 1fr;gap:20px}
+body.home-hero .feat-main{min-height:510px;border-radius:14px;box-shadow:var(--shadow-md)}
+body.home-hero .feat-side{gap:16px;justify-content:space-between}
+body.home-hero .feat-card{grid-template-columns:170px 1fr;border-radius:12px;transition:transform var(--t-fast),box-shadow var(--t-fast)}
+body.home-hero .feat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+body.home-hero .feat-card img{width:170px;min-height:156px}
+.feat-card-loc{font-size:12px;color:var(--accent-deep);font-weight:700}
+
+/* 经典多日路线 3 列画报卡 */
+.home-route-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hroute-card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform var(--t-med),box-shadow var(--t-med)}
+.hroute-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.hroute-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#E7E2D4}
+.hroute-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.hroute-card:hover .hroute-media img{transform:scale(1.04)}
+.hroute-days{position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:999px;background:rgba(31,92,77,.88);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:700}
+.hroute-body{padding:18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.hroute-body b{font-size:20px;color:var(--ink)}
+.hroute-stops{font-size:14px;color:var(--ink-soft)}
+.hroute-go{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:var(--brand)}
+
+/* 七大地理区域可视化省份探索 */
+.region-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.region-tabs::-webkit-scrollbar{display:none}
+.region-tab{flex:0 0 auto;min-height:40px;padding:6px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink-soft);font-size:14px;font-weight:600;cursor:pointer;transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast)}
+.region-tab:hover{border-color:var(--brand);color:var(--brand)}
+.region-tab.active{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.prov-card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prov-card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform var(--t-fast),box-shadow var(--t-fast)}
+.prov-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.prov-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#E7E2D4}
+.prov-card-body{padding:12px 14px 14px}
+.prov-card-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.prov-card-top b{font-size:16px;color:var(--ink)}
+.prov-card-top span{font-size:12px;color:var(--accent-deep);font-weight:700;white-space:nowrap}
+.prov-card-names{margin:6px 0 0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media (max-width:1024px){
+  .home-season-grid,.home-route-grid{grid-template-columns:repeat(2,1fr)}
+  .prov-card-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:720px){
+  body.home-hero .wrap{padding:44px 18px}
+  body.home-hero .sec-title{font-size:26px}
+  .home-nav-inner{padding:12px 18px}
+  .home-nav nav{display:none}
+  .home-cmd-form{flex-direction:column}
+  .home-cmd-form button{width:100%}
+  body.home-hero .theme-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:12px}
+  .home-season-grid,.home-route-grid{grid-template-columns:1fr}
+  body.home-hero .feat{grid-template-columns:1fr}
+  body.home-hero .feat-main{min-height:340px}
+  .prov-card-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+}

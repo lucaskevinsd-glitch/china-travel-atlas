@@ -1,25 +1,41 @@
-/* 首页 B1（沉浸式摄影首页）：
-   第一屏全屏摄影轮播（目的地信息层 + CTA）→ 粘性页内导航 → 旅行主题（不对称摄影网格）
-   → 精选目的地（1 大 + 2 卡）→ 按省份探索（索引列表，真实数量）→ 页脚。
-   搜索功能保留在发现页（关键词框），首页不再重复。 */
+/* 首页 B14（高定旅行志首页）：
+   全幅沉浸轮播 → 全宽磨砂页内导航 → 快捷探索指令栏（搜索/季节/规划入口）
+   → 旅行主题（4 列高画幅摄影网格）→ 当季精选横滑画廊 → 编辑精选 Bento（零重复构图）
+   → 经典多日路线卡片（一键导入规划器）→ 今日旅行灵感签明信片 → 最近浏览 → 七大区域可视化省份探索。 */
 (function () {
   window.CTA = window.CTA || {};
   CTA.pages = CTA.pages || {};
-  /* 首屏轮播：data/heroes.json（B1 摄影选片），按 destId 从索引取名称/省份；heroes.json 缺失时回退旧 CAROUSEL_IDS */
   const CAROUSEL_IDS = ['huangshan', 'zhangye-danxia', 'hongya-cave', 'gulangyu', 'mogao-caves'];
-  /* 主题展示：显示名 + 对应的真实数据主题 id；repId 为人工指定的代表目的地（封面经目视核实与主题匹配），
-     未指定时自动取该主题首条且未被前面卡片用过的目的地，避免两卡同图。
-     B2 修正：ancient-town 的旧标签“城市漫游”错误（古镇≠城市），改为“古镇古城”；historic 代表由宏村（祠堂内景）
-     改为故宫（宫殿，历史人文最强代表），ancient-town 代表由宏村改为乌镇（水乡外景）。 */
   const THEME_SHOW = [
-    { theme: 'nature', title: '自然山水', sub: '山岳云海，走向旷野' },
+    { theme: 'nature', title: '自然山水', sub: '山岳云海，走向旷野', repId: 'huangshan' },
     { theme: 'historic', title: '历史人文', sub: '宫殿石窟，读懂时间', repId: 'forbidden-city' },
     { theme: 'ancient-town', title: '古镇古城', sub: '古城街巷，漫步时光', repId: 'wuzhen' },
-    { theme: 'coastal', title: '休闲度假', sub: '海岛海岸，放空度假' },
+    { theme: 'coastal', title: '休闲度假', sub: '海岛海岸，放空度假', repId: 'gulangyu' },
+  ];
+  /* 编辑精选：精选 4 处高辨识度户外名胜，与上方主题卡零重复 */
+  const CURATED_FEAT_IDS = ['li-river', 'potala-palace', 'kanas-lake', 'zhangye-danxia'];
+  /* 经典路线模板：均指向正式已发布 ID，一键带入规划器 */
+  const HOME_ROUTES = [
+    { title: '江南诗画 3 日', tag: '水乡园林', days: 3, coverId: 'west-lake-hangzhou', ids: ['west-lake-hangzhou', 'wuzhen', 'suzhou-humble-garden'], stops: '杭州西湖 → 乌镇 → 拙政园' },
+    { title: '川西秘境 5 日', tag: '高原彩林', days: 5, coverId: 'jiuzhaigou', ids: ['jiuzhaigou', 'daocheng-yading'], stops: '九寨沟 → 稻城亚丁' },
+    { title: '古都人文 4 日', tag: '千年文脉', days: 4, coverId: 'terracotta-army', ids: ['forbidden-city', 'pingyao-ancient-city', 'terracotta-army'], stops: '故宫 → 平遥古城 → 兵马俑' },
+  ];
+  /* 中国七大地理分区（覆盖全部 31 省，替代冗长电话簿列表） */
+  const REGIONS = [
+    { id: 'east', label: '华东', provs: ['浙江省', '江苏省', '上海市', '安徽省', '福建省', '江西省', '山东省'] },
+    { id: 'southwest', label: '西南', provs: ['四川省', '云南省', '贵州省', '重庆市', '西藏自治区'] },
+    { id: 'north', label: '华北', provs: ['北京市', '天津市', '河北省', '山西省', '内蒙古自治区'] },
+    { id: 'northwest', label: '西北', provs: ['陕西省', '甘肃省', '青海省', '宁夏回族自治区', '新疆维吾尔自治区'] },
+    { id: 'south', label: '华南', provs: ['广东省', '广西壮族自治区', '海南省'] },
+    { id: 'central', label: '华中', provs: ['河南省', '湖北省', '湖南省'] },
+    { id: 'northeast', label: '东北', provs: ['辽宁省', '吉林省', '黑龙江省'] },
   ];
 
-  /* B6-A：摘要截断补省略号（超长才截，不改变数据） */
   function trunc(s, n) { s = s || ''; return s.length > n ? s.slice(0, n) + '…' : s; }
+  function currentSeasonId() {
+    const m = new Date().getMonth() + 1;
+    return m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
+  }
 
   CTA.pages.home = async function (el) {
     document.body.classList.add('home-hero');
@@ -29,15 +45,18 @@
       const index = await CTA.dataService.loadIndex();
       const esc = CTA.ui.esc;
       const byId = {};
-      index.forEach(d => { byId[d.id] = d; });
+      const byProv = {};
+      index.forEach(d => {
+        byId[d.id] = d;
+        (byProv[d.province] = byProv[d.province] || []).push(d);
+      });
 
-      /* —— 第一屏：沉浸式摄影轮播（含目的地信息层 + CTA） —— */
+      /* —— 第一屏：全幅沉浸摄影轮播 —— */
       let heroes = [];
       try {
         const raw = await CTA.dataService.loadHeroes();
         heroes = (raw || []).map(h => Object.assign({}, h, { dest: byId[h.destId] })).filter(h => h.dest && h.src);
       } catch (e) { heroes = []; }
-      /* 回退：heroes.json 不可用时用旧封面图（无信息层） */
       let slides;
       if (heroes.length) {
         slides = heroes.slice(0, 5);
@@ -57,10 +76,6 @@
             '<span class="car-sub">' + esc(s.tagline) + '</span>' +
             '<span class="car-cta">探索目的地<i>→</i></span></span>'
           : '';
-        /* C3-4/C3-5：按需装载——第 1 张 eager、第 2 张保留真实 src（浏览器按 srcset 自选档位）；
-           第 3 张起初始只带 data-src（1px 透明占位），不参与首屏下载，切换时由 armSlide 装载。
-           不再用 new Image() 以 .src 预加载第 2 张：旧写法在移动端会先下 2400w、再下 1200w，
-           同一图双份下载（C3-0 P1-6，实测移动端多耗 453KB）。 */
         const imgTag = i < 2
           ? '<img class="car-img" src="' + esc(s.src) + '"' +
             (s.srcset ? ' srcset="' + esc(s.srcset) + '" sizes="100vw"' : '') +
@@ -74,12 +89,9 @@
             ' alt="' + esc(s.alt || d.name) + '"' +
             (s.position && s.position !== '50% 50%' ? ' style="object-position:' + esc(s.position) + '"' : '') +
             ' decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'hero\')">';
-        /* C3-1.1：有竖屏变体的幻灯片用 <picture> 在窄竖屏切换（media 与预加载保持一致），其余原样 */
         const media = s.portraitSrc
           ? '<picture class="car-pic"><source media="(orientation: portrait) and (max-width: 480px)" srcset="' + esc(s.portraitSrc) + '">' + imgTag + '</picture>'
           : imgTag;
-        /* C3-2.7：可访问名称改由内容推导（须包含全部可见文本，WCAG 2.5.3），不再用 aria-label 覆盖；
-           位置信息放 sr-only 文本（不属可见文本，可附加）；CTA 的 aria-hidden 已去掉，见上。 */
         return '<a class="car-slide' + (i === 0 ? ' on' : '') + '" href="#/dest/' + encodeURIComponent(d.id) + '"' +
           ' aria-roledescription="slide"' +
           (i === 0 ? '' : ' aria-hidden="true"') + ' tabindex="' + (i === 0 ? '0' : '-1') + '">' +
@@ -88,7 +100,6 @@
       }).join('');
       const carDots = slides.map((s, i) =>
         '<button type="button" class="car-dot' + (i === 0 ? ' on' : '') + '" data-dot="' + i + '" aria-label="第' + (i + 1) + '张：' + esc(s.dest.name) + '"></button>').join('');
-      /* 首张预加载：有竖屏变体时按 media 分流，避免窄竖屏同时预加载横屏版 */
       let preload = '';
       if (slides.length) {
         const s0 = slides[0];
@@ -100,9 +111,7 @@
         }
       }
       let html = '<section class="car" data-carousel aria-roledescription="carousel" aria-label="中国风景轮播">' +
-        /* C2-B-4：首页唯一 H1 与产品定位。置于轮播顶部（图片上方天空区域），不遮挡底部标题、圆点与控制按钮；
-         * pointer-events:none，不拦截轮播幻灯片的点击。文案只陈述当前实际能力，不夸大。 */
-        '<div class="home-h1"><h1>中国旅行图鉴</h1><p>发现中国值得探索的目的地，获取旅行灵感，比较目的地，规划自己的旅行路线。</p></div>' +
+        '<div class="home-h1"><h1>中国旅行图鉴</h1><p>收录中国大陆 ' + index.length + ' 处值得专程前往的目的地，覆盖 ' + Object.keys(byProv).length + ' 个省级地区。</p></div>' +
         preload +
         '<div class="car-track">' + carSlides + '</div>' +
         '<div class="car-ctl"><span class="car-count" aria-hidden="true">1 / ' + slides.length + '</span><button type="button" data-car-pause aria-label="暂停或播放轮播">❚❚</button>' +
@@ -111,26 +120,117 @@
         '<div class="car-dots" role="group" aria-label="轮播指示">' + carDots + '</div>' +
         '<div class="car-progress" aria-hidden="true"><span class="car-progress-fill"></span></div></section>';
 
-      /* —— 粘性页内导航（首屏之后出现） —— */
-      html += '<header class="home-nav"><a class="brand" href="#/">中国旅行图鉴</a>' +
-        '<nav aria-label="主导航"><a href="#/">首页</a><a href="#/discover">发现</a><a href="#/planner">规划</a><a href="#/favorites">收藏<span class="nav-fav-badge" hidden aria-hidden="true"></span></a></nav></header>';
+      /* —— 全宽磨砂页内导航 —— */
+      html += '<header class="home-nav"><div class="home-nav-inner">' +
+        '<div class="home-nav-left"><a class="brand" href="#/">中国旅行图鉴</a><span class="masthead-meta">CHINA TRAVEL ATLAS · ' + index.length + ' PLACES</span></div>' +
+        '<nav aria-label="主导航"><a href="#/" class="active">首页</a><a href="#/discover">发现</a><a href="#/planner">规划</a>' +
+        '<a href="#/favorites">收藏<span class="nav-fav-badge" hidden aria-hidden="true"></span></a>' +
+        '<button type="button" class="nav-search-trigger" data-open-qs aria-label="快速搜索目的地 (Ctrl+K)">快搜 <kbd>Ctrl K</kbd></button></nav></div></header>';
 
-      /* —— 第二屏：旅行主题（repId 指定代表；否则取该主题首条未被占用的目的地，杜绝两卡同图） —— */
+      /* —— 首页探索指令栏（搜索 + 当季直达 + 行程规划入口） —— */
+      const curSeason = currentSeasonId();
+      const SEASONS = [
+        { id: 'spring', label: '春季' },
+        { id: 'summer', label: '夏季' },
+        { id: 'autumn', label: '秋季' },
+        { id: 'winter', label: '冬季' },
+      ];
+      html += '<div class="home-sections">' +
+        '<section class="cmd-band" aria-label="快速探索入口"><div class="wrap cmd-wrap">' +
+        '<form class="home-cmd-form" id="home-search-form">' +
+        '<label class="sr-only" for="home-search-input">搜索目的地或省份</label>' +
+        '<input type="search" id="home-search-input" placeholder="搜索想去的地方、省份或城市，如 喀纳斯、云南、雾凇…" autocomplete="off">' +
+        '<button type="submit">探索目的地</button></form>' +
+        '<div class="home-cmd-row">' +
+        '<div class="home-cmd-group"><span class="home-cmd-label">按季节</span>' +
+        SEASONS.map(s => '<a class="cmd-pill' + (s.id === curSeason ? ' is-now' : '') + '" href="#/discover?season=' + s.id + '">' + s.label + (s.id === curSeason ? ' · 当季' : '') + '</a>').join('') +
+        '</div>' +
+        '<div class="home-cmd-group"><span class="home-cmd-label">快速出发</span>' +
+        '<a class="cmd-pill cmd-pill-accent" href="#/planner">定制逐日行程 →</a>' +
+        '</div></div></div></section>';
+
+      /* —— 第二屏：旅行主题（4 列高画幅 + 真实数量角标） —— */
       const usedRep = {};
       const themeCards = THEME_SHOW.map((t, k) => {
         let rep = (t.repId && byId[t.repId] && (byId[t.repId].themes || []).indexOf(t.theme) !== -1) ? byId[t.repId] : null;
         if (!rep) rep = index.find(d => (d.themes || []).indexOf(t.theme) !== -1 && !usedRep[d.id]);
         if (!rep) return '';
         usedRep[rep.id] = true;
+        const cnt = index.filter(d => (d.themes || []).indexOf(t.theme) !== -1).length;
         return '<a class="theme-card tc' + (k + 1) + '" href="#/discover?theme=' + encodeURIComponent(t.theme) + '">' +
-          '<img src="' + esc(rep.coverThumb || rep.coverFull) + '" alt="' + esc(rep.name) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+          '<img src="' + esc(rep.coverFull || rep.coverThumb) + '" alt="' + esc(rep.name) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+          '<span class="theme-count">' + cnt + ' 处</span>' +
           '<span class="theme-t"><b>' + esc(t.title) + '</b><span>' + esc(t.sub) + '</span></span></a>';
       }).join('');
-      /* C3-2.4：此处原为嵌套 <main>（#app 本身已是 main），改为普通 div，消除嵌套 landmark；无 CSS 依赖 main 标签，视觉不变 */
-      html += '<div class="home-sections"><div class="wrap"><p class="kicker">Themes · 旅行主题</p><h2 class="sec-title">先选一种心情，再选目的地</h2>' +
-        '<div class="theme-grid">' + themeCards + '</div></div>';
+      html += '<section class="home-band"><div class="wrap">' +
+        '<div class="band-head"><div><p class="kicker">Themes · 旅行主题</p><h2 class="sec-title">先选一种心情，再选目的地</h2></div>' +
+        '<a class="band-more" href="#/discover">查看全部 10 大主题 →</a></div>' +
+        '<div class="theme-grid">' + themeCards + '</div></div></section>';
 
-      /* —— B13：今日旅行灵感签互动小组件（从全部 65 处真实目的地中随机抽取明信片） —— */
+      /* —— 第三屏：当季精选横滑画廊（基于当前月份真实筛选） —— */
+      const seasonalList = index.filter(d => (d.bestSeasons || []).indexOf(curSeason) !== -1).slice(0, 6);
+      if (seasonalList.length) {
+        const sLabel = CTA.ui.seasonLabel(curSeason);
+        html += '<section class="home-band band-surface" aria-label="当季推荐"><div class="wrap">' +
+          '<div class="band-head"><div><p class="kicker">Seasonal · ' + esc(sLabel) + '精选</p><h2 class="sec-title">此时正好，适合出发的地方</h2>' +
+          '<p class="sec-sub">根据当前季节（' + esc(sLabel) + '）从真实目的地中甄选</p></div>' +
+          '<a class="band-more" href="#/discover?season=' + curSeason + '">全部' + esc(sLabel) + '目的地 →</a></div>' +
+          '<div class="home-season-grid">' + seasonalList.map(d => {
+            const place = esc(d.province) + (d.city && d.city !== d.province ? ' · ' + esc(d.city) : '');
+            const days = d.suggestedDays ? '建议 ' + d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天' : '';
+            return '<a class="hseason-card" href="#/dest/' + encodeURIComponent(d.id) + '">' +
+              '<div class="hseason-media"><img src="' + esc(d.coverThumb || d.coverFull) + '" alt="' + esc(d.name) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+              (days ? '<span class="hseason-badge">' + esc(days) + '</span>' : '') + '</div>' +
+              '<div class="hseason-body"><b>' + esc(d.name) + '</b><span class="hseason-loc">' + place + '</span>' +
+              '<p>' + esc(trunc(d.summary, 34)) + '</p></div></a>';
+          }).join('') + '</div></div></section>';
+      }
+
+      /* —— 第四屏：编辑精选 Bento（零重复构图，1 巨幅 + 3 精选） —— */
+      const feat = CURATED_FEAT_IDS.map(id => byId[id]).filter(Boolean);
+      if (feat.length < 4) {
+        index.forEach(d => {
+          if (feat.length < 4 && !usedRep[d.id] && !feat.some(x => x.id === d.id)) feat.push(d);
+        });
+      }
+      if (feat.length >= 3) {
+        const f0 = feat[0];
+        const side = feat.slice(1, 4).map((d, k) => {
+          const place = esc(d.province) + (d.city && d.city !== d.province ? ' · ' + esc(d.city) : '');
+          return '<a class="feat-card" href="#/dest/' + encodeURIComponent(d.id) + '">' +
+            '<img src="' + esc(d.coverThumb || d.coverFull) + '" alt="' + esc(d.name) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+            '<span class="feat-card-t"><span class="kicker">No.' + String(k + 2).padStart(2, '0') + '</span><b>' + esc(d.name) + '</b>' +
+            '<span class="feat-card-loc">' + place + '</span>' +
+            '<span>' + esc(trunc(d.summary, 32)) + '</span></span></a>';
+        }).join('');
+        html += '<section class="home-band feat-band"><div class="wrap">' +
+          '<div class="band-head"><div><p class="kicker">Featured · 编辑精选</p><h2 class="sec-title">值得专程前往的风景</h2></div>' +
+          '<a class="band-more" href="#/discover">查看全部 ' + index.length + ' 个目的地 →</a></div>' +
+          '<div class="feat"><a class="feat-main" href="#/dest/' + encodeURIComponent(f0.id) + '">' +
+          '<img src="' + esc(f0.coverFull || f0.coverThumb) + '" alt="' + esc(f0.name) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+          '<span class="feat-main-t"><span class="kicker">No.01 · 封面推荐</span><b>' + esc(f0.name) + '</b>' +
+          '<span>' + esc(f0.province) + (f0.city && f0.city !== f0.province ? ' · ' + esc(f0.city) : '') + ' · ' + esc(trunc(f0.summary, 46)) + '</span></span></a>' +
+          '<div class="feat-side">' + side + '</div></div></div></section>';
+      }
+
+      /* —— 第五屏：经典多日路线卡片（一键导入规划器） —— */
+      const validRoutes = HOME_ROUTES.filter(r => r.ids.every(id => byId[id]));
+      if (validRoutes.length) {
+        html += '<section class="home-band band-surface" aria-label="经典多日路线"><div class="wrap">' +
+          '<div class="band-head"><div><p class="kicker">Itineraries · 经典路线</p><h2 class="sec-title">选一条路线，一键生成逐日行程</h2>' +
+          '<p class="sec-sub">点击卡片直接带入旅行规划器，支持自由调整天数与顺序</p></div>' +
+          '<a class="band-more" href="#/planner">打开旅行规划器 →</a></div>' +
+          '<div class="home-route-grid">' + validRoutes.map(r => {
+            const cov = byId[r.coverId] || byId[r.ids[0]];
+            return '<a class="hroute-card" href="#/planner?dest=' + r.ids.map(encodeURIComponent).join(',') + '">' +
+              '<div class="hroute-media"><img src="' + esc(cov.coverThumb || cov.coverFull) + '" alt="' + esc(r.title) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+              '<span class="hroute-days">' + r.days + ' 日路线 · ' + esc(r.tag) + '</span></div>' +
+              '<div class="hroute-body"><b>' + esc(r.title) + '</b><span class="hroute-stops">' + esc(r.stops) + '</span>' +
+              '<span class="hroute-go">一键导入规划器 →</span></div></a>';
+          }).join('') + '</div></div></section>';
+      }
+
+      /* —— 第六屏：今日旅行灵感签互动明信片 —— */
       const luckyIdx = Math.floor(Math.random() * index.length);
       function renderLuckyCard(d) {
         if (!d) return '';
@@ -143,40 +243,22 @@
           '<div class="lucky-body">' +
           '<p class="lucky-meta">' + place + (days ? ' · 建议 ' + esc(days) : '') + (seasons ? ' · 适游' + esc(seasons) : '') + '</p>' +
           '<h3><a href="#/dest/' + encodeURIComponent(d.id) + '">' + esc(d.name) + '</a></h3>' +
-          '<p class="lucky-desc">' + esc(trunc(d.summary, 72)) + '</p>' +
+          '<p class="lucky-desc">' + esc(trunc(d.summary, 76)) + '</p>' +
           '<div class="lucky-actions">' +
           '<a class="btn" href="#/dest/' + encodeURIComponent(d.id) + '">查看详情</a>' +
           '<a class="btn-ghost" href="#/planner?dest=' + encodeURIComponent(d.id) + '">加入规划</a>' +
           '<button type="button" class="btn-ghost lucky-draw-btn" data-lucky-draw>换一张灵感签</button>' +
           '</div></div></div>';
       }
-      html += '<section class="lucky-band" id="home-lucky-widget" aria-label="旅行灵感抽签"><div class="wrap">' +
+      html += '<section class="home-band lucky-band" id="home-lucky-widget" aria-label="旅行灵感抽签"><div class="wrap">' +
         '<p class="kicker">Serendipity · 旅行灵感签</p><h2 class="sec-title">不知道下一站去哪？抽一张目的地明信片</h2>' +
         '<div id="lucky-stage">' + renderLuckyCard(index[luckyIdx]) + '</div></div></section>';
 
-      /* —— 第三屏：精选目的地（索引前 3 条，1 大 + 2 卡；No. 眉题保留编辑式层级） —— */
-      const feat = index.slice(0, 3);
-      if (feat.length) {
-        const f0 = feat[0];
-        const side = feat.slice(1).map((d, k) =>
-          '<a class="feat-card" href="#/dest/' + encodeURIComponent(d.id) + '">' +
-          '<img src="' + esc(d.coverThumb || d.coverFull) + '" alt="" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
-          '<span class="feat-card-t"><span class="kicker">No.' + String(k + 2).padStart(2, '0') + '</span><b>' + esc(d.name) + '</b>' +
-          '<span>' + esc(d.province) + ' · ' + esc(trunc(d.summary, 28)) + '</span></span></a>').join('');
-        html += '<section class="feat-band"><div class="wrap"><p class="kicker">Featured · 本期精选</p><h2 class="sec-title">值得专程前往</h2>' +
-          '<div class="feat"><a class="feat-main" href="#/dest/' + encodeURIComponent(f0.id) + '">' +
-          '<img src="' + esc(f0.coverFull || f0.coverThumb) + '" alt="" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
-          '<span class="feat-main-t"><span class="kicker">No.01</span><b>' + esc(f0.name) + '</b>' +
-          '<span>' + esc(f0.province) + ' · ' + esc(f0.city) + ' · ' + esc(trunc(f0.summary, 40)) + '</span></span></a>' +
-          '<div class="feat-side">' + side + '</div></div>' +
-          '<p class="sec-more-row"><a href="#/discover">查看全部 ' + index.length + ' 个目的地 →</a></p></div></section>';
-      }
-
-      /* —— B12：最近浏览（本地有记录时展示，方便回看研究过的目的地） —— */
+      /* —— 最近浏览（有本地浏览记录时显示） —— */
       const recentIds = (CTA.store && typeof CTA.store.getRecent === 'function') ? CTA.store.getRecent() : [];
       const recentList = recentIds.map(id => byId[id]).filter(Boolean);
       if (recentList.length) {
-        html += '<section class="recent-band" id="home-recent-band"><div class="wrap"><div class="recent-head"><div><p class="kicker">Recently Viewed · 最近浏览</p><h2 class="sec-title">继续上次的探索</h2></div>' +
+        html += '<section class="home-band recent-band" id="home-recent-band"><div class="wrap"><div class="recent-head"><div><p class="kicker">Recently Viewed · 最近浏览</p><h2 class="sec-title">继续上次的探索</h2></div>' +
           '<button type="button" class="btn-ghost recent-clear-btn" data-clear-recent>清除记录</button></div>' +
           '<div class="disc-hscroll">' + recentList.map(d =>
             '<a class="season-card recent-card" href="#/dest/' + encodeURIComponent(d.id) + '">' +
@@ -186,18 +268,58 @@
           ).join('') + '</div></div></section>';
       }
 
-      /* —— 第四屏：按省份探索（B 的索引列表；数量来自真实索引实时计算） —— */
-      const counts = {};
-      index.forEach(d => { counts[d.province] = (counts[d.province] || 0) + 1; });
-      const provRows = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, 'zh'))
-        .map(p => '<a href="#/discover?province=' + encodeURIComponent(p) + '"><b>' + esc(p) + '</b><span>' + counts[p] + ' 个目的地</span></a>').join('');
-      html += '<div class="wrap"><div class="prov-head"><div><p class="kicker">Provinces · 省份索引</p><h2 class="sec-title">按省份探索</h2>' +
-        '<p class="sec-sub">' + Object.keys(counts).length + ' 个省级地区 · 共 ' + index.length + ' 处目的地，数量来自真实数据</p></div>' +
-        '<label class="prov-search-box"><span class="sr-only">筛选省份</span><input type="search" id="home-prov-filter" placeholder="快速查找省份，如 四川、浙江" autocomplete="off"></label></div>' +
-        '<div class="index-list" id="home-prov-list">' + provRows + '</div></div></div>';
+      /* —— 第七屏：七大地理区域可视化省份探索（取代冗长 31 行纯文本电话簿） —— */
+      function renderRegionCards(regionId, query) {
+        const q = (query || '').trim();
+        let provList;
+        if (q || regionId === 'all') {
+          provList = Object.keys(byProv).sort((a, b) => byProv[b].length - byProv[a].length || a.localeCompare(b, 'zh'));
+          if (q) provList = provList.filter(p => p.indexOf(q) !== -1 || byProv[p].some(d => d.name.indexOf(q) !== -1));
+        } else {
+          const reg = REGIONS.find(r => r.id === regionId) || REGIONS[0];
+          provList = reg.provs.filter(p => byProv[p] && byProv[p].length);
+        }
+        if (!provList.length) return '<p class="muted">没有找到匹配的省份或目的地。</p>';
+        return provList.map(p => {
+          const items = byProv[p] || [];
+          const rep = items[0];
+          const names = items.slice(0, 3).map(d => d.name).join(' · ');
+          return '<a class="prov-card" href="#/discover?province=' + encodeURIComponent(p) + '">' +
+            '<img src="' + esc(rep.coverThumb || rep.coverFull) + '" alt="' + esc(p) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+            '<div class="prov-card-body"><div class="prov-card-top"><b>' + esc(p) + '</b><span>' + items.length + ' 处</span></div>' +
+            '<p class="prov-card-names">' + esc(names) + '</p></div></a>';
+        }).join('');
+      }
+      html += '<section class="home-band band-surface region-band" id="home-region-explorer" aria-label="按地域探索中国"><div class="wrap">' +
+        '<div class="prov-head"><div><p class="kicker">Atlas · 按地域探索中国</p><h2 class="sec-title">山河七区，覆盖全部 31 省</h2>' +
+        '<p class="sec-sub">共 ' + index.length + ' 处正式目的地，选择地理区域或搜索省份直达</p></div>' +
+        '<label class="prov-search-box"><span class="sr-only">筛选省份</span><input type="search" id="home-prov-filter" placeholder="查找省份或目的地，如 云南、苏州" autocomplete="off"></label></div>' +
+        '<div class="region-tabs" role="tablist" aria-label="中国七大地理区域">' +
+        REGIONS.map((r, idx) => '<button type="button" role="tab" class="region-tab' + (idx === 0 ? ' active' : '') + '" data-region="' + r.id + '" aria-selected="' + (idx === 0) + '">' + r.label + '</button>').join('') +
+        '<button type="button" role="tab" class="region-tab" data-region="all" aria-selected="false">全部 31 省</button></div>' +
+        '<div class="prov-card-grid" id="home-prov-grid">' + renderRegionCards('east', '') + '</div></div></section></div>';
 
       body.innerHTML = html;
       if (typeof CTA.syncFavBadge === 'function') CTA.syncFavBadge();
+
+      /* 首页搜索直达发现页 */
+      const searchForm = body.querySelector('#home-search-form');
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const kw = (body.querySelector('#home-search-input').value || '').trim();
+          location.hash = kw ? '#/discover?keyword=' + encodeURIComponent(kw) : '#/discover';
+        });
+      }
+      /* 首页导航快搜按钮联动全局 Ctrl+K 弹窗 */
+      const qsBtn = body.querySelector('[data-open-qs]');
+      if (qsBtn) {
+        qsBtn.addEventListener('click', function () {
+          const gBtn = document.getElementById('open-quick-search');
+          if (gBtn) gBtn.click();
+        });
+      }
+      /* 最近浏览清除 */
       const clearRecBtn = body.querySelector('[data-clear-recent]');
       if (clearRecBtn) {
         clearRecBtn.addEventListener('click', function () {
@@ -207,6 +329,7 @@
           CTA.ui.toast('已清除最近浏览记录');
         });
       }
+      /* 旅行灵感签抽签 */
       const luckyStage = body.querySelector('#lucky-stage');
       if (luckyStage && index.length > 1) {
         let curLucky = luckyIdx;
@@ -222,18 +345,29 @@
           }, 120);
         });
       }
+      /* 七大地理区域切换 + 实时省份筛选 */
+      const provGrid = body.querySelector('#home-prov-grid');
       const provInput = body.querySelector('#home-prov-filter');
-      const provList = body.querySelector('#home-prov-list');
-      if (provInput && provList) {
-        provInput.addEventListener('input', function () {
-          const q = provInput.value.trim();
-          provList.querySelectorAll('a').forEach(a => {
-            const name = (a.querySelector('b') ? a.querySelector('b').textContent : a.textContent) || '';
-            a.hidden = !!(q && name.indexOf(q) === -1);
+      const regionTabs = body.querySelectorAll('.region-tab');
+      let curRegion = 'east';
+      regionTabs.forEach(tab => {
+        tab.addEventListener('click', function () {
+          curRegion = tab.getAttribute('data-region');
+          regionTabs.forEach(t => {
+            const on = t === tab;
+            t.classList.toggle('active', on);
+            t.setAttribute('aria-selected', String(on));
           });
+          if (provInput) provInput.value = '';
+          if (provGrid) provGrid.innerHTML = renderRegionCards(curRegion, '');
+        });
+      });
+      if (provInput && provGrid) {
+        provInput.addEventListener('input', function () {
+          provGrid.innerHTML = renderRegionCards(curRegion, provInput.value);
         });
       }
-      /* C3-4：挂载完成，撤掉启动加载态的首屏预留（深色底 + min-height），后续由轮播本身撑满首屏 */
+
       document.body.classList.remove('home-boot');
       initCarousel(body.querySelector('[data-carousel]'));
     } catch (e) {
@@ -242,7 +376,6 @@
     }
   };
 
-  /* 轮播行为：切换/圆点/暂停/触摸滑动/键盘（按钮原生可达）/减动效/页面隐藏暂停/交互后宽限重启 */
   function initCarousel(root) {
     if (!root) return;
     const slides = Array.from(root.querySelectorAll('.car-slide'));
@@ -252,10 +385,8 @@
     const pause = root.querySelector('[data-car-pause]');
     if (!slides.length) return;
     let i = 0, timer = null, grace = null, userPaused = false;
-    const GRACE_MS = 12000; /* 手动交互后 12 秒再恢复自动切换，避免立即抢走用户正在看的图 */
+    const GRACE_MS = 12000;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    /* C3-4/C3-5：按需装载延迟图——把 data-src/srcset 还原为真实 src/srcset（浏览器自选档位，
-       含 <picture> 竖屏变体也由浏览器自行选择），已装载的直接返回；装载失败不阻塞切换。 */
     function armSlide(n) {
       const slide = slides[n];
       if (!slide) return;
@@ -266,7 +397,7 @@
         const ss = img.getAttribute('data-srcset');
         if (ss) { img.setAttribute('srcset', ss); img.setAttribute('sizes', img.getAttribute('data-sizes') || '100vw'); }
         img.removeAttribute('data-src'); img.removeAttribute('data-srcset'); img.removeAttribute('data-sizes');
-      } catch (e) { /* 装载失败不阻塞 */ }
+      } catch (e) {}
     }
     function go(n) {
       i = (n + slides.length) % slides.length;
@@ -278,19 +409,16 @@
         s.tabIndex = k === i ? 0 : -1;
       });
       dots.forEach((d2, k) => d2.classList.toggle('on', k === i));
-      /* B13：重启动画进度条 */
       const fill = root.querySelector('.car-progress-fill');
       if (fill && !reduce) {
         fill.classList.remove('running');
         void fill.offsetWidth;
         if (!userPaused) fill.classList.add('running');
       }
-      /* 切到某张即装载该张与下一张：自动播放 6 秒间隔内完成加载，圆点跳转也不闪白 */
       armSlide(i); armSlide(i + 1);
     }
     function updatePauseBtn() {
       if (!pause) return;
-      /* 按钮只反映显式暂停状态；hover/focus/隐藏导致的临时停止不改变按钮 */
       if (userPaused) { pause.textContent = '\u25B6'; pause.setAttribute('aria-label', '\u64AD\u653E\u8F6E\u64AD'); }
       else { pause.textContent = '\u275A\u275A'; pause.setAttribute('aria-label', '\u6682\u505C\u8F6E\u64AD'); }
     }
@@ -338,7 +466,6 @@
       else if (!userPaused) play();
     });
     go(0); updatePauseBtn(); play();
-    /* 页面卸载时清理定时器（路由切换为整页重渲染，hashchange 时停） */
     window.addEventListener('hashchange', function cleanup() {
       stop(); if (grace) { clearTimeout(grace); grace = null; }
       window.removeEventListener('hashchange', cleanup);
