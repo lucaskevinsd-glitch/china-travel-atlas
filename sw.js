@@ -9,7 +9,7 @@
  *   → activate 清理旧版本缓存 + clients.claim → 页面 controllerchange 后按确认状态决定是否刷新。
  * 改任何静态资源必须同步递增 AV（与 index.html、config.js 的 assetV 一致）。
  * 旧版缓存名 'cta-v1-<ver>'（无后缀）仍会被 activate 按 'cta-v1-' 前缀清理，升级迁移无残留。 */
-const AV = '20261209e';
+const AV = '20261209f';
 const APP_CACHE = 'cta-v1-' + AV + '-app';
 const DATA_CACHE = 'cta-v1-' + AV + '-data';
 const IMG_CACHE = 'cta-v1-img';

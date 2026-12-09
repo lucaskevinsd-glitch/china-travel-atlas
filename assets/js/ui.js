@@ -93,6 +93,7 @@
       '<p class="card-summary">' + esc(d.summary || '') + '</p>' + cardMeta(d) +
       '<div class="chip-row">' + themes + '</div></div></a>' +
       '<button class="fav-btn fav-icon" data-fav="' + esc(d.id) + '" aria-pressed="' + fav + '" aria-label="' + (fav ? '已收藏，点击取消收藏' : '收藏') + '">' + (fav ? '★' : '☆') + '</button>' +
+      '<button type="button" class="cmp-toggle" data-compare="' + esc(d.id) + '" aria-pressed="false" aria-label="加入目的地对比">⇄ 对比</button>' +
       '</article>';
   }
   document.addEventListener('click', function (e) {

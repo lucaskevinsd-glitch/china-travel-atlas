@@ -61,6 +61,7 @@
     });
     syncBackTop();
     setupQuickSearch();
+    setupCompareWidget();
     window.addEventListener('hashchange', CTA.router.render);
     try { await CTA.dataService.loadThemes(); } catch (e) { /* 主题标签加载失败时回退显示 id */ }
     CTA.router.render();
@@ -233,5 +234,108 @@
         closeModal();
       }
     });
+  }
+
+  /* B15：目的地横向对比小组件（最多选 3 处并排比较季节、天数、主题与简介，支持一键带入规划器）。 */
+  function setupCompareWidget() {
+    let picked = [];
+    let indexCache = null;
+    const bar = document.createElement('div');
+    bar.id = 'cta-compare-bar';
+    bar.className = 'cmp-bar';
+    bar.hidden = true;
+    bar.innerHTML =
+      '<div class="cmp-bar-inner"><span class="cmp-bar-label">对比栏 (<b id="cmp-cnt">0</b>/3)</span>' +
+      '<div class="cmp-bar-chips" id="cmp-chips"></div>' +
+      '<div class="cmp-bar-acts"><button type="button" class="btn-ghost cmp-clear" id="cmp-clear">清空</button>' +
+      '<button type="button" class="btn cmp-open" id="cmp-open">并排对比</button></div></div>';
+    document.body.appendChild(bar);
+
+    const modal = document.createElement('div');
+    modal.id = 'cta-compare-modal';
+    modal.className = 'qs-backdrop cmp-backdrop';
+    modal.hidden = true;
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', '目的地并排对比');
+    modal.innerHTML =
+      '<div class="cmp-dialog"><div class="cmp-dialog-head"><h3>目的地对比</h3>' +
+      '<button type="button" class="qs-close" id="cmp-close" aria-label="关闭对比">Esc</button></div>' +
+      '<div class="cmp-dialog-body" id="cmp-body"></div></div>';
+    document.body.appendChild(modal);
+
+    async function ensureIndex() {
+      if (!indexCache) {
+        try { indexCache = await CTA.dataService.loadIndex(); } catch (e) { indexCache = []; }
+      }
+      return indexCache;
+    }
+    function syncButtons() {
+      document.querySelectorAll('[data-compare]').forEach(b => {
+        const on = picked.indexOf(b.getAttribute('data-compare')) !== -1;
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = on ? '✓ 已选对比' : '⇄ 对比';
+      });
+    }
+    async function renderBar() {
+      syncButtons();
+      if (!picked.length) { bar.hidden = true; return; }
+      const idx = await ensureIndex();
+      const esc = CTA.ui.esc;
+      bar.querySelector('#cmp-cnt').textContent = String(picked.length);
+      bar.querySelector('#cmp-chips').innerHTML = picked.map(id => {
+        const d = idx.find(x => x.id === id);
+        return d ? '<span class="cmp-chip">' + esc(d.name) + '<button type="button" data-cmp-rm="' + esc(id) + '" aria-label="移出对比">×</button></span>' : '';
+      }).join('');
+      bar.querySelector('#cmp-open').disabled = picked.length < 2;
+      bar.hidden = false;
+    }
+    async function openCompare() {
+      if (picked.length < 2) { CTA.ui.toast('请至少选择 2 个目的地进行对比'); return; }
+      const idx = await ensureIndex();
+      const esc = CTA.ui.esc;
+      const items = picked.map(id => idx.find(x => x.id === id)).filter(Boolean);
+      modal.querySelector('#cmp-body').innerHTML =
+        '<div class="cmp-grid" style="grid-template-columns:repeat(' + items.length + ',1fr)">' +
+        items.map(d => {
+          const place = d.province + (d.city && d.city !== d.province ? ' · ' + d.city : '');
+          const seasons = (d.bestSeasons || []).map(s => CTA.ui.seasonLabel(s)).join('、') || '—';
+          const days = d.suggestedDays ? d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天' : '—';
+          const themes = (d.themes || []).map(t => (CTA.themeLabels || {})[t] || t).join(' · ') || '—';
+          return '<article class="cmp-col">' +
+            '<a class="cmp-col-img" href="#/dest/' + encodeURIComponent(d.id) + '"><img src="' + esc(d.coverThumb || d.coverFull) + '" alt="' + esc(d.name) + '"></a>' +
+            '<h4><a href="#/dest/' + encodeURIComponent(d.id) + '">' + esc(d.name) + '</a></h4>' +
+            '<dl class="cmp-dl">' +
+            '<div><dt>地区</dt><dd>' + esc(place) + '</dd></div>' +
+            '<div><dt>建议天数</dt><dd>' + esc(days) + '</dd></div>' +
+            '<div><dt>适游季节</dt><dd>' + esc(seasons) + '</dd></div>' +
+            '<div><dt>旅行主题</dt><dd>' + esc(themes) + '</dd></div>' +
+            '</dl><p class="cmp-sum">' + esc(d.summary || '') + '</p></article>';
+        }).join('') + '</div>' +
+        '<div class="cmp-dialog-foot"><a class="btn" id="cmp-plan-all" href="#/planner?dest=' + picked.map(encodeURIComponent).join(',') + '">一起加入行程规划 →</a></div>';
+      modal.hidden = false;
+    }
+
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest && e.target.closest('[data-compare]');
+      if (btn) {
+        const id = btn.getAttribute('data-compare');
+        const i = picked.indexOf(id);
+        if (i !== -1) { picked.splice(i, 1); CTA.ui.toast('已移出对比'); }
+        else if (picked.length >= 3) { CTA.ui.toast('最多同时对比 3 个目的地'); return; }
+        else { picked.push(id); CTA.ui.toast('已加入对比（' + picked.length + '/3）'); }
+        renderBar();
+        return;
+      }
+      const rm = e.target.closest && e.target.closest('[data-cmp-rm]');
+      if (rm) { picked = picked.filter(x => x !== rm.getAttribute('data-cmp-rm')); renderBar(); return; }
+      if (e.target.id === 'cmp-clear') { picked = []; renderBar(); return; }
+      if (e.target.id === 'cmp-open') { openCompare(); return; }
+      if (e.target.id === 'cmp-close' || e.target === modal || e.target.closest('#cmp-plan-all') || e.target.closest('.cmp-col a')) {
+        modal.hidden = true;
+      }
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) modal.hidden = true; });
+    window.addEventListener('hashchange', () => { setTimeout(syncButtons, 80); });
   }
 })();

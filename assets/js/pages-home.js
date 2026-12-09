@@ -112,6 +112,9 @@
       }
       let html = '<section class="car" data-carousel aria-roledescription="carousel" aria-label="中国风景轮播">' +
         '<div class="home-h1"><h1>中国旅行图鉴</h1><p>收录中国大陆 ' + index.length + ' 处值得专程前往的目的地，覆盖 ' + Object.keys(byProv).length + ' 个省级地区。</p></div>' +
+        '<nav class="hero-top-nav" aria-label="首屏快捷导航">' +
+        '<a href="#/discover">发现</a><a href="#/planner">规划</a><a href="#/favorites">收藏</a>' +
+        '<button type="button" data-open-qs aria-label="快速搜索目的地 (Ctrl+K)">快搜</button></nav>' +
         preload +
         '<div class="car-track">' + carSlides + '</div>' +
         '<div class="car-ctl"><span class="car-count" aria-hidden="true">1 / ' + slides.length + '</span><button type="button" data-car-pause aria-label="暂停或播放轮播">❚❚</button>' +
@@ -268,7 +271,48 @@
           ).join('') + '</div></div></section>';
       }
 
-      /* —— 第七屏：七大地理区域可视化省份探索（取代冗长 31 行纯文本电话簿） —— */
+      /* —— 第七屏：交互式中国坐标星图 + 七大地理区域可视化省份探索（学习 Japan.travel 地图联动模式） —— */
+      const provToRegion = {};
+      REGIONS.forEach(r => { r.provs.forEach(p => { provToRegion[p] = r.id; }); });
+      function projectChina(lat, lng) {
+        const x = 36 + ((lng - 73) / (135 - 73)) * 528;
+        const y = 396 - ((lat - 18) / (54 - 18)) * 356;
+        return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+      }
+      function renderAtlasMapSvg(activeRegion) {
+        const W = 600, H = 430;
+        const gridLines = [85, 100, 115, 130].map(lng => {
+          const p = projectChina(36, lng);
+          return '<line x1="' + p.x + '" y1="24" x2="' + p.x + '" y2="406" stroke="#DDD8CB" stroke-width="0.7" stroke-dasharray="3 4"/>';
+        }).join('') + [25, 35, 45].map(lat => {
+          const p = projectChina(lat, 100);
+          return '<line x1="24" y1="' + p.y + '" x2="576" y2="' + p.y + '" stroke="#DDD8CB" stroke-width="0.7" stroke-dasharray="3 4"/>';
+        }).join('');
+        const regionCentroids = REGIONS.map(r => {
+          const pts = index.filter(d => d.location && r.provs.indexOf(d.province) !== -1);
+          if (!pts.length) return '';
+          const avgLat = pts.reduce((s, d) => s + d.location.lat, 0) / pts.length;
+          const avgLng = pts.reduce((s, d) => s + d.location.lng, 0) / pts.length;
+          const c = projectChina(avgLat, avgLng);
+          const on = activeRegion === r.id || activeRegion === 'all';
+          return '<g class="atlas-reg-chip' + (activeRegion === r.id ? ' active' : '') + '" data-map-region="' + r.id + '" tabindex="0" role="button" aria-label="切换到' + r.label + '（' + pts.length + '处）">' +
+            '<circle cx="' + c.x + '" cy="' + c.y + '" r="' + (activeRegion === r.id ? 34 : 24) + '" fill="' + (on ? 'rgba(31,92,77,.12)' : 'rgba(92,107,100,.06)') + '" stroke="' + (activeRegion === r.id ? '#1F5C4D' : 'transparent') + '" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+            '<rect x="' + (c.x - 28) + '" y="' + (c.y - 11) + '" width="56" height="22" rx="11" fill="' + (activeRegion === r.id ? '#1F5C4D' : 'rgba(255,255,255,.92)') + '" stroke="' + (activeRegion === r.id ? '#1F5C4D' : '#CFC8B8') + '" stroke-width="1"/>' +
+            '<text x="' + c.x + '" y="' + (c.y + 4) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + (activeRegion === r.id ? '#FFFFFF' : '#1E2A26') + '">' + r.label + ' ' + pts.length + '</text></g>';
+        }).join('');
+        const dots = index.filter(d => d.location).map(d => {
+          const p = projectChina(d.location.lat, d.location.lng);
+          const reg = provToRegion[d.province] || '';
+          const on = activeRegion === 'all' || reg === activeRegion;
+          return '<a class="atlas-dot' + (on ? ' is-on' : '') + '" href="#/dest/' + encodeURIComponent(d.id) + '" data-dot-name="' + esc(d.name) + '" data-dot-prov="' + esc(d.province) + '">' +
+            '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (on ? 5.2 : 3.4) + '" fill="' + (on ? '#B25E1F' : '#8FA39A') + '" stroke="#FFFFFF" stroke-width="' + (on ? 1.6 : 1) + '"/>' +
+            '<title>' + esc(d.name) + '（' + esc(d.province) + '）</title></a>';
+        }).join('');
+        return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="china-atlas-svg" role="img" aria-label="中国 65 处目的地真实经纬度分布图">' +
+          gridLines +
+          '<text x="564" y="26" text-anchor="end" font-size="11" font-weight="700" fill="#5C6B64">N ↑ · WGS-84</text>' +
+          dots + regionCentroids + '</svg>';
+      }
       function renderRegionCards(regionId, query) {
         const q = (query || '').trim();
         let provList;
@@ -292,12 +336,15 @@
       }
       html += '<section class="home-band band-surface region-band" id="home-region-explorer" aria-label="按地域探索中国"><div class="wrap">' +
         '<div class="prov-head"><div><p class="kicker">Atlas · 按地域探索中国</p><h2 class="sec-title">山河七区，覆盖全部 31 省</h2>' +
-        '<p class="sec-sub">共 ' + index.length + ' 处正式目的地，选择地理区域或搜索省份直达</p></div>' +
+        '<p class="sec-sub">共 ' + index.length + ' 处正式目的地，点击左侧坐标星图或区域标签即可探索</p></div>' +
         '<label class="prov-search-box"><span class="sr-only">筛选省份</span><input type="search" id="home-prov-filter" placeholder="查找省份或目的地，如 云南、苏州" autocomplete="off"></label></div>' +
         '<div class="region-tabs" role="tablist" aria-label="中国七大地理区域">' +
         REGIONS.map((r, idx) => '<button type="button" role="tab" class="region-tab' + (idx === 0 ? ' active' : '') + '" data-region="' + r.id + '" aria-selected="' + (idx === 0) + '">' + r.label + '</button>').join('') +
         '<button type="button" role="tab" class="region-tab" data-region="all" aria-selected="false">全部 31 省</button></div>' +
-        '<div class="prov-card-grid" id="home-prov-grid">' + renderRegionCards('east', '') + '</div></div></section></div>';
+        '<div class="atlas-split">' +
+        '<div class="atlas-map-panel"><div id="home-atlas-map">' + renderAtlasMapSvg('east') + '</div>' +
+        '<p class="atlas-map-tip" id="atlas-map-tip">悬停或点击橙色坐标点直达目的地，点击区域标签切换省份。</p></div>' +
+        '<div class="prov-card-grid" id="home-prov-grid">' + renderRegionCards('east', '') + '</div></div></div></section></div>';
 
       body.innerHTML = html;
       if (typeof CTA.syncFavBadge === 'function') CTA.syncFavBadge();
@@ -311,14 +358,13 @@
           location.hash = kw ? '#/discover?keyword=' + encodeURIComponent(kw) : '#/discover';
         });
       }
-      /* 首页导航快搜按钮联动全局 Ctrl+K 弹窗 */
-      const qsBtn = body.querySelector('[data-open-qs]');
-      if (qsBtn) {
-        qsBtn.addEventListener('click', function () {
+      /* 首页所有快搜按钮联动全局 Ctrl+K 弹窗 */
+      body.querySelectorAll('[data-open-qs]').forEach(btn => {
+        btn.addEventListener('click', function () {
           const gBtn = document.getElementById('open-quick-search');
           if (gBtn) gBtn.click();
         });
-      }
+      });
       /* 最近浏览清除 */
       const clearRecBtn = body.querySelector('[data-clear-recent]');
       if (clearRecBtn) {
@@ -345,23 +391,37 @@
           }, 120);
         });
       }
-      /* 七大地理区域切换 + 实时省份筛选 */
+      /* 七大地理区域切换 + 坐标星图双向联动 + 实时省份筛选 */
       const provGrid = body.querySelector('#home-prov-grid');
       const provInput = body.querySelector('#home-prov-filter');
       const regionTabs = body.querySelectorAll('.region-tab');
+      const atlasMapBox = body.querySelector('#home-atlas-map');
+      const atlasTip = body.querySelector('#atlas-map-tip');
       let curRegion = 'east';
-      regionTabs.forEach(tab => {
-        tab.addEventListener('click', function () {
-          curRegion = tab.getAttribute('data-region');
-          regionTabs.forEach(t => {
-            const on = t === tab;
-            t.classList.toggle('active', on);
-            t.setAttribute('aria-selected', String(on));
-          });
-          if (provInput) provInput.value = '';
-          if (provGrid) provGrid.innerHTML = renderRegionCards(curRegion, '');
+      function selectRegion(regId) {
+        curRegion = regId;
+        regionTabs.forEach(t => {
+          const on = t.getAttribute('data-region') === regId;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', String(on));
         });
+        if (provInput) provInput.value = '';
+        if (provGrid) provGrid.innerHTML = renderRegionCards(curRegion, '');
+        if (atlasMapBox) atlasMapBox.innerHTML = renderAtlasMapSvg(curRegion);
+      }
+      regionTabs.forEach(tab => {
+        tab.addEventListener('click', () => selectRegion(tab.getAttribute('data-region')));
       });
+      if (atlasMapBox) {
+        atlasMapBox.addEventListener('click', function (e) {
+          const reg = e.target.closest('[data-map-region]');
+          if (reg) selectRegion(reg.getAttribute('data-map-region'));
+        });
+        atlasMapBox.addEventListener('mouseover', function (e) {
+          const dot = e.target.closest('[data-dot-name]');
+          if (dot && atlasTip) atlasTip.textContent = dot.getAttribute('data-dot-name') + ' · ' + dot.getAttribute('data-dot-prov') + '（点击查看详情）';
+        });
+      }
       if (provInput && provGrid) {
         provInput.addEventListener('input', function () {
           provGrid.innerHTML = renderRegionCards(curRegion, provInput.value);
