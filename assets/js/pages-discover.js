@@ -199,12 +199,12 @@
     ];
     /* 主题探索代表图：指定代表须确有该主题，否则回退到该主题首条未占用者；snow 无目的地，不展示。 */
     const THEME_REPS = { nature: 'huangshan', mountains: 'zhangjiajie-national-forest-park', coastal: 'gulangyu', historic: 'forbidden-city', 'ancient-town': 'wuzhen', family: 'chengdu-panda-base', photography: 'jiuzhaigou', hiking: 'daocheng-yading', 'grassland-desert': 'hulunbuir-grassland' };
-    /* 趣味探索：4 个编辑式问题入口，全部指向既有主题筛选路由。 */
+    /* 趣味探索：4 个编辑式问题入口，全部指向既有主题筛选路由，数量由真实索引动态计算。 */
     const FUN_EXPLORATIONS = [
-      { title: '想看中国最壮观的山？', desc: '从黄山到稻城亚丁，七座山岳目的地。', theme: 'mountains', imgId: 'huangshan' },
-      { title: '哪里的古镇最值得慢慢走？', desc: '八座古镇古城，水乡与山地各有味道。', theme: 'ancient-town', imgId: 'wuzhen' },
-      { title: '海岛度假去哪里？', desc: '三处海岛海岸，从厦门到三亚。', theme: 'coastal', imgId: 'gulangyu' },
-      { title: '想去徒步？', desc: '六条山岳徒步目的地，峰林与雪山任选。', theme: 'hiking', imgId: 'zhangjiajie-national-forest-park' },
+      { title: '想看中国最壮观的山？', descFn: n => '共 ' + n + ' 处山岳目的地，从黄山、华山到玉龙雪山与稻城亚丁。', theme: 'mountains', imgId: 'huangshan' },
+      { title: '哪里的古镇最值得慢慢走？', descFn: n => '共 ' + n + ' 处古镇古城，江南水乡与边城街巷各有味道。', theme: 'ancient-town', imgId: 'wuzhen' },
+      { title: '海岛度假去哪里？', descFn: n => '共 ' + n + ' 处海岛海岸，从鼓浪屿、涠洲岛到三亚亚龙湾。', theme: 'coastal', imgId: 'gulangyu' },
+      { title: '想去徒步？', descFn: n => '共 ' + n + ' 处山岳徒步目的地，峰林、峡谷与雪山任选。', theme: 'hiking', imgId: 'zhangjiajie-national-forest-park' },
     ];
     let featOffset = 0; /* “换一个精选”的轮换偏移（本页会话内有效） */
     function seasonIdNow() {
@@ -299,7 +299,7 @@
         '<a class="fun-card" href="#/discover?theme=' + encodeURIComponent(c.f.theme) + '">' +
         '<img src="' + esc(c.img.coverThumb || '') + '" alt="" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
         '<span class="fun-card-body"><span class="fun-card-q">' + esc(c.f.title) + '</span>' +
-        '<span class="fun-card-desc">' + esc(c.f.desc) + '</span></span></a>').join('') + '</div>';
+        '<span class="fun-card-desc">' + esc(typeof c.f.descFn === 'function' ? c.f.descFn(c.count) : c.f.desc) + '</span></span></a>').join('') + '</div>';
     }
     function render() {
       const filters = currentFilters();
@@ -317,14 +317,15 @@
       const band = bandHtml(list[0], '筛选首选', false);
       let more = '';
       if (list.length <= 1) {
-        const rest = index.filter(d => !list.some(x => x.id === d.id)).slice(0, 4);
-        if (rest.length) more = '<aside class="disc-more"><h3>' + (list.length === 1 ? '仅剩 1 条时看看' : '没有符合条件时看看') + '</h3><p class="muted">以下为正式索引中的其他目的地：</p><ul>' +
-          rest.map(d => '<li><a href="#/dest/' + encodeURIComponent(d.id) + '">No.' + String(noOf(d)).padStart(2, '0') + ' ' + esc(d.name) + ' · ' + esc(d.province) + '</a></li>').join('') + '</ul></aside>';
+        const rest = index.filter(d => !list.some(x => x.id === d.id)).slice(0, 3);
+        if (rest.length) more = '<aside class="disc-more"><h3>' + (list.length === 1 ? '仅剩 1 条时看看' : '没有符合条件时看看') + '</h3><p class="muted">也可以看看这些精选目的地：</p><div class="card-grid">' +
+          rest.map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('') + '</div></aside>';
       }
+      const mapBridge = '<a class="disc-map-bridge" href="#/map">在图鉴地图上查看 →</a>';
       results.innerHTML = band + activeFiltersHtml(filters, list.length > 0) + (list.length
-        ? '<p class="muted disc-result-meta"><span>共 ' + list.length + ' 个目的地</span>' + sortSelectHtml() + '</p><div class="card-grid">' + sortList(list).map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('') + '</div>' + more
-        : CTA.ui.emptyState('没有符合条件的目的地', '试试清除某个筛选条件，或等待更多目的地发布。') +
-          '<p><button type="button" class="btn" data-clear-filters>清除全部筛选</button></p>' + more);
+        ? '<p class="muted disc-result-meta"><span>共 ' + list.length + ' 个目的地 · ' + mapBridge + '</span>' + sortSelectHtml() + '</p><div class="card-grid">' + sortList(list).map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('') + '</div>' + more
+        : CTA.ui.emptyState('没有符合条件的目的地', '试试清除某个筛选条件，或到图鉴地图上直接按区域探索。') +
+          '<p class="disc-empty-acts"><button type="button" class="btn" data-clear-filters>清除全部筛选</button> <a class="btn-ghost" href="#/map">打开图鉴地图</a></p>' + more);
     }
     /* 无筛选 → 灵感视图：M1-M7。任一模块内容为空时整段隐藏，不留空白大区块。 */
     function renderInspiration(noOf) {

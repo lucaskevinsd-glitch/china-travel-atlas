@@ -58,6 +58,7 @@
           '<button type="button" data-thumb="' + i + '" class="' + (i === 0 ? 'active' : '') + '" aria-label="第' + (i + 1) + '张图片">' +
           '<img class="gallery-thumb-img" src="' + esc(im.thumb || im.src) + '" alt="" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')"></button>').join('') +
         '</div><div class="gallery-bar"><span class="gallery-count" data-count aria-live="polite">1 / ' + imgs.length + '</span>' +
+        '<span class="gallery-caption" data-caption>' + esc(imgs[0].alt || d.name) + '</span>' +
         '<a class="img-info" data-imginfo href="#/credits?dest=' + encodeURIComponent(d.id) + '&img=0">ⓘ 图片信息</a>' +
         '<button type="button" class="gallery-zoom" data-zoom>⤢ 放大</button></div></div>'
       : '<div class="detail-hero hero-placeholder">图片待补充（须有明确授权后才上线）</div>';
@@ -96,6 +97,7 @@
         (d.seasonNotes ? '<p class="info-note">' + esc(d.seasonNotes) + '</p>' : '')
       : '';
     el.innerHTML =
+      '<div class="detail-progress" id="detail-read-progress" aria-hidden="true"><span></span></div>' +
       '<nav class="detail-crumb" aria-label="当前位置">' +
       '<a href="#/">首页</a><span aria-hidden="true">/</span>' +
       '<a href="#/discover">发现</a><span aria-hidden="true">/</span>' +
@@ -108,6 +110,7 @@
       '<p class="detail-lede">' + esc(d.summary) + '</p>' +
       '<div class="detail-actions"><a class="btn" href="#/planner?dest=' + encodeURIComponent(d.id) + '">加入规划</a>' +
       '<button class="fav-btn" data-fav="' + esc(d.id) + '" aria-pressed="' + fav + '">' + (fav ? '⭐ 已收藏' : '☆ 收藏') + '</button>' +
+      '<button type="button" class="btn-ghost detail-cmp-btn" data-compare="' + esc(d.id) + '" aria-pressed="false">⇄ 对比</button>' +
       '<button type="button" class="btn-ghost detail-share-btn" data-share-dest>分享链接</button></div>' +
       '<div class="chip-row">' + (d.themes || []).map(t => '<a class="chip link-chip" href="#/discover?theme=' + encodeURIComponent(t) + '">' + esc((CTA.themeLabels || {})[t] || t) + '</a>').join('') + '</div>' +
       '</header>' +
@@ -125,6 +128,20 @@
       '</section>' +
       '</article>';
 
+    const progressFill = el.querySelector('#detail-read-progress span');
+    if (progressFill) {
+      const updateProgress = () => {
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
+        progressFill.style.width = pct.toFixed(1) + '%';
+      };
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('hashchange', function cleanupProg() {
+        window.removeEventListener('scroll', updateProgress);
+        window.removeEventListener('hashchange', cleanupProg);
+      });
+    }
     const shareBtn = el.querySelector('[data-share-dest]');
     if (shareBtn) {
       shareBtn.addEventListener('click', function () {
@@ -228,6 +245,7 @@
     if (gallery && imgs.length) {
       const track = gallery.querySelector('.gallery-track');
       const countEl = gallery.querySelector('[data-count]');
+      const capEl = gallery.querySelector('[data-caption]');
       const infoLink = gallery.querySelector('[data-imginfo]');
       const thumbBtns = gallery.querySelectorAll('[data-thumb]');
       let cur = 0;
@@ -236,6 +254,10 @@
         promote(t); promote(t + 1);
         track.scrollTo({ left: t * track.clientWidth, behavior: 'smooth' });
       }
+      track.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); goTo(cur + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(cur - 1); }
+      });
       const promoted = new Set([0]);
       /* B7-C：换入全图——仅当 img 带有 data-full-src（即初始为缩略图占位）时才换；换入后删 data 属性，
          * 避免 galleryImgErr 的 clone 重试走旧地址；同时把 loading 改 eager（与既有预加载策略一致）。 */
@@ -257,6 +279,7 @@
         if (i === cur) { promote(cur + 1); return; }
         cur = i;
         countEl.textContent = (cur + 1) + ' / ' + imgs.length;
+        if (capEl) capEl.textContent = imgs[cur].alt || d.name;
         if (infoLink) infoLink.href = '#/credits?dest=' + encodeURIComponent(d.id) + '&img=' + cur;
         thumbBtns.forEach((b, j) => b.classList.toggle('active', j === cur));
         promote(cur); promote(cur + 1);
@@ -315,6 +338,7 @@
         if (lbInfo) lbInfo.href = '#/credits?dest=' + encodeURIComponent(d.id) + '&img=' + cur;
         lb.querySelector('.lb-count').textContent = (cur + 1) + ' / ' + imgs.length;
         countEl.textContent = (cur + 1) + ' / ' + imgs.length;
+        if (capEl) capEl.textContent = imgs[cur].alt || d.name;
         if (infoLink) infoLink.href = '#/credits?dest=' + encodeURIComponent(d.id) + '&img=' + cur;
         thumbBtns.forEach((b, j) => b.classList.toggle('active', j === cur));
         track.scrollTo({ left: cur * track.clientWidth, behavior: 'smooth' });

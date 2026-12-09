@@ -1127,3 +1127,34 @@ h1,.sec-title,.disc-mod-head h3,.info-sec h3,.credits-page h1,.map-preview-body 
 @media (max-width:720px){
   .bottom-tabs a{font-size:12px;gap:3px}
 }
+
+/* ================= B21 详情阅读进度 + 图说栏 + 收藏足迹图 + 夜间模式精修 ================= */
+.detail-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:transparent;pointer-events:none}
+.detail-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .1s linear}
+.gallery-caption{flex:1;min-width:160px;font-size:13px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail-cmp-btn[aria-pressed="true"]{border-color:var(--brand);background:#E9F2ED;color:var(--brand)}
+.disc-map-bridge{color:var(--brand);font-weight:700;text-decoration:none}
+.disc-map-bridge:hover{text-decoration:underline}
+.disc-empty-acts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 24px}
+.disc-empty-acts .btn-ghost{display:inline-flex;align-items:center;text-decoration:none}
+.fav-top-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-bottom:20px;align-items:stretch}
+.fav-top-grid .fav-plan-bar{margin:0;display:flex;flex-direction:column;justify-content:space-between}
+.fav-atlas-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
+.fav-atlas-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fav-atlas-head h3{margin:2px 0 0;font-family:var(--font-display);font-size:20px;color:var(--ink)}
+.fav-atlas-head .btn-ghost{min-height:34px;padding:4px 12px;font-size:13px;display:inline-flex;align-items:center;text-decoration:none}
+.fav-atlas-svg{min-height:210px}
+.fav-atlas-pin{text-decoration:none;cursor:pointer}
+.fav-atlas-pin:hover circle:nth-child(2){fill:var(--brand);r:5.5}
+@media (max-width:900px){
+  .fav-top-grid{grid-template-columns:1fr}
+}
+
+/* 夜间模式细节对比度精修 */
+[data-theme="dark"] .season-cell{background:var(--surface-2);border-color:var(--line)}
+[data-theme="dark"] .season-cell.is-best{background:rgba(78,181,153,.14);border-color:rgba(78,181,153,.45)}
+[data-theme="dark"] .season-cell.is-now{box-shadow:0 0 0 1px var(--accent)}
+[data-theme="dark"] .theme-quick-chip,[data-theme="dark"] .filter-chip,[data-theme="dark"] .detail-nav button,[data-theme="dark"] .disc-jump button{background:var(--surface-2);border-color:var(--line);color:var(--ink-soft)}
+[data-theme="dark"] .theme-quick-chip[aria-pressed="true"],[data-theme="dark"] .detail-nav button.active,[data-theme="dark"] .disc-jump button.active,[data-theme="dark"] .detail-cmp-btn[aria-pressed="true"],[data-theme="dark"] .cmp-toggle[aria-pressed="true"]{background:rgba(78,181,153,.20);border-color:var(--brand);color:#7CE0C4}
+[data-theme="dark"] .fact-strip,[data-theme="dark"] .fav-plan-bar,[data-theme="dark"] .empty-state,[data-theme="dark"] .plan-day,[data-theme="dark"] .plan-route-map{background:var(--surface);border-color:var(--line)}
+[data-theme="dark"] .saved-plan-acts button:hover{background:rgba(78,181,153,.18);color:#7CE0C4}

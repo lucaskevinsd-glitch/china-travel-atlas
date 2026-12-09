@@ -15,6 +15,7 @@
         '<p class="empty-title">还没有收藏目的地</p>' +
         '<p class="empty-hint">在发现页或目的地详情页点击「收藏」，即可把心仪的目的地存到这里（保存在本机浏览器）。</p>' +
         '<div class="empty-actions"><a class="btn" href="#/discover">去发现目的地</a>' +
+        '<a class="btn-ghost" href="#/map">打开图鉴地图</a>' +
         '<a class="btn-ghost" href="#/planner">打开旅行规划</a></div></div>';
       return;
     }
@@ -58,8 +59,31 @@
         });
         renderSelection();
       }
+      /* B21：收藏足迹微缩地图（使用与首页/地图页同源的 WGS-84 投影与真实中国陆地轮廓） */
+      function favMiniAtlasHtml(items) {
+        const pts = items.filter(d => d.location && typeof d.location.lat === 'number' && typeof d.location.lng === 'number');
+        if (!pts.length) return '';
+        const proj = (lat, lng) => ({
+          x: Math.round((30 + ((lng - 73) / (135 - 73)) * 500) * 10) / 10,
+          y: Math.round((278 - ((lat - 18) / (54 - 18)) * 246) * 10) / 10,
+        });
+        const silhouette = typeof CTA.chinaSilhouetteSvg === 'function' ? CTA.chinaSilhouetteSvg(proj) : '';
+        const dots = pts.map(d => {
+          const p = proj(d.location.lat, d.location.lng);
+          return '<a href="#/dest/' + encodeURIComponent(d.id) + '" class="fav-atlas-pin" aria-label="' + CTA.ui.esc(d.name) + '">' +
+            '<circle cx="' + p.x + '" cy="' + p.y + '" r="8" fill="rgba(196,108,42,.22)"/>' +
+            '<circle cx="' + p.x + '" cy="' + p.y + '" r="4.5" fill="#C46C2A" stroke="#fff" stroke-width="1.4"/>' +
+            '<text x="' + (p.x + 7) + '" y="' + (p.y + 4) + '" font-size="10.5" fill="var(--ink)" font-weight="600">' + CTA.ui.esc(d.name) + '</text></a>';
+        }).join('');
+        return '<section class="fav-atlas-card" aria-label="收藏目的地地理分布">' +
+          '<div class="fav-atlas-head"><div><p class="kicker">FOOTPRINT · 收藏足迹</p><h3>你的心愿目的地分布</h3></div>' +
+          '<a class="btn-ghost" href="#/map">查看完整地图 →</a></div>' +
+          '<svg class="china-atlas-svg fav-atlas-svg" viewBox="0 0 560 300" role="img" aria-label="已收藏目的地的全国地理分布图">' +
+          silhouette + dots + '</svg></section>';
+      }
       body.innerHTML = (list.length
-        ? '<section class="fav-plan-bar" id="fav-plan-bar" aria-label="规划所选目的地">' +
+        ? '<div class="fav-top-grid">' +
+          '<section class="fav-plan-bar" id="fav-plan-bar" aria-label="规划所选目的地">' +
           '<p><strong id="fav-picked-count">未选择目的地</strong><span class="muted"> · 按所选顺序带入规划器。</span></p>' +
           '<ol id="fav-picked-list" class="fav-picked-list"></ol>' +
           '<div class="fav-plan-actions">' +
@@ -67,6 +91,7 @@
           '<button type="button" data-act="deselect-all">取消全选</button>' +
           '<button type="button" data-act="plan-selected" disabled>使用所选目的地规划行程</button>' +
           '</div></section>' +
+          favMiniAtlasHtml(list) + '</div>' +
           '<div class="card-grid">' + list.map(d => CTA.ui.destCard(d, { no: index.findIndex(x => x.id === d.id) + 1, pick: true })).join('') + '</div>'
         : CTA.ui.emptyState('收藏的目的地尚未发布', '收藏记录仍保存在本机，待目的地发布后会自动出现在这里。')) +
         (missing.length ? '<p class="muted">另有 ' + missing.length + ' 条收藏对应的目的地当前未发布。</p>' : '');
