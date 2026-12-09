@@ -49,9 +49,12 @@
       '<label>适宜季节<select id="f-season"><option value="">全部</option><option value="spring">春季</option><option value="summer">夏季</option><option value="autumn">秋季</option><option value="winter">冬季</option></select></label>' +
       '<button type="submit">筛选</button></form>' +
       '<div id="disc-theme-quick" class="theme-quick" role="group" aria-label="按主题快速筛选"></div>' +
+      '<div id="disc-days-quick" class="days-quick" role="group" aria-label="按建议游玩天数筛选"></div>' +
       '<div id="discover-results"><p class="muted">加载中…</p></div>';
     const results = el.querySelector('#discover-results');
     const quickEl = el.querySelector('#disc-theme-quick');
+    const daysEl = el.querySelector('#disc-days-quick');
+    let daysFilter = (params && ['short', 'medium', 'long'].indexOf(params.days) !== -1) ? params.days : '';
     let index = [];
     let newsItems = [];
     let themesDoc = null;
@@ -301,18 +304,42 @@
         '<span class="fun-card-body"><span class="fun-card-q">' + esc(c.f.title) + '</span>' +
         '<span class="fun-card-desc">' + esc(typeof c.f.descFn === 'function' ? c.f.descFn(c.count) : c.f.desc) + '</span></span></a>').join('') + '</div>';
     }
+    const DAYS_BUCKETS = [
+      { id: '', label: '全部时长', match: () => true },
+      { id: 'short', label: '1–2 天周末游', match: d => d.suggestedDays && d.suggestedDays.min <= 1 && d.suggestedDays.max <= 2 },
+      { id: 'medium', label: '2–3 天小长假', match: d => d.suggestedDays && d.suggestedDays.max >= 2 && d.suggestedDays.min <= 3 },
+      { id: 'long', label: '3 天以上深度游', match: d => d.suggestedDays && d.suggestedDays.max >= 3 },
+    ];
+    function renderDaysChips() {
+      if (!daysEl || !index.length) return;
+      daysEl.innerHTML = '<span class="days-quick-label">游玩时长：</span>' + DAYS_BUCKETS.map(b => {
+        const n = index.filter(b.match).length;
+        return '<button type="button" class="theme-quick-chip days-quick-chip" data-days="' + b.id + '" aria-pressed="' + (daysFilter === b.id) + '">' +
+          b.label + ' · ' + n + '</button>';
+      }).join('');
+    }
+    function syncDaysChips() {
+      if (!daysEl) return;
+      daysEl.querySelectorAll('[data-days]').forEach(b =>
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-days') === daysFilter)));
+    }
     function render() {
       const filters = currentFilters();
-      const hasFilter = !!(filters.keyword || filters.province || filters.theme || filters.season);
+      const hasFilter = !!(filters.keyword || filters.province || filters.theme || filters.season || daysFilter);
       /* 编号：按完整索引位置计算，筛选后同一目的地编号不变 */
       const noOf = d => index.findIndex(x => x.id === d.id) + 1;
       if (hasFilter) { renderResults(filters, noOf); } else { renderInspiration(noOf); }
       syncThemeChips();
+      syncDaysChips();
     }
     /* 有筛选 → 结果视图（B2 行为不变）：筛选首选 band + 筛选状态 + 结果网格 + 低结果承接区 */
     function renderResults(filters, noOf) {
       let list = CTA.dataService.searchDestinations(index, filters.keyword);
       list = CTA.dataService.filterDestinations(list, filters);
+      if (daysFilter) {
+        const bucket = DAYS_BUCKETS.find(b => b.id === daysFilter);
+        if (bucket) list = list.filter(bucket.match);
+      }
       lastResults = list;
       const band = bandHtml(list[0], '筛选首选', false);
       let more = '';
@@ -423,6 +450,7 @@
       el.querySelector('#f-province').value = '';
       el.querySelector('#f-theme').value = '';
       el.querySelector('#f-season').value = '';
+      daysFilter = '';
       render(); persist(); syncUrl(currentFilters(), 'push');
     });
     /* B6-B3：排序切换——只重排结果网格，不重建整个结果区（排序控件本身不失焦）。 */
@@ -443,7 +471,16 @@
       el.querySelector('#f-theme').value = b.getAttribute('data-theme');
       render(); persist(); syncUrl(currentFilters(), 'push');
     });
+    if (daysEl) {
+      daysEl.addEventListener('click', function (e) {
+        const b = e.target.closest('[data-days]');
+        if (!b) return;
+        daysFilter = b.getAttribute('data-days');
+        render();
+      });
+    }
     renderThemeChips();
+    renderDaysChips();
     render();
     persist();
     /* 无参数进入时把 localStorage 恢复的状态规范化进 URL，使复制当前链接即可分享筛选结果。 */

@@ -308,7 +308,50 @@
       { title: '江南诗画 3 日', sub: '西湖 · 乌镇 · 拙政园', days: 3, ids: ['west-lake-hangzhou', 'wuzhen', 'suzhou-humble-garden'] },
       { title: '川西秘境 5 日', sub: '九寨沟 · 稻城亚丁', days: 5, ids: ['jiuzhaigou', 'daocheng-yading'] },
       { title: '古都人文 4 日', sub: '故宫 · 平遥古城 · 兵马俑', days: 4, ids: ['forbidden-city', 'pingyao-ancient-city', 'terracotta-army'] },
+      { title: '丝路大漠 5 日', sub: '张掖丹霞 · 鸣沙山月牙泉 · 莫高窟', days: 5, ids: ['zhangye-danxia', 'mingsha-mountain-crescent-spring', 'mogao-caves'] },
     ];
+    /* B22：生成标准 RFC 5545 .ics 日历文件并触发浏览器下载，零外部依赖、支持苹果/谷歌/手机日历直接导入。 */
+    function buildPlanIcs(plan) {
+      const days = plan.itinerary || [];
+      const pad = n => String(n).padStart(2, '0');
+      const nextDateStr = iso => {
+        const dt = new Date(iso + 'T00:00:00Z');
+        dt.setUTCDate(dt.getUTCDate() + 1);
+        return dt.getUTCFullYear() + pad(dt.getUTCMonth() + 1) + pad(dt.getUTCDate());
+      };
+      const icsEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//China Travel Atlas//Planner//ZH', 'CALSCALE:GREGORIAN'];
+      days.forEach((day, i) => {
+        const dStr = String(day.date || '').replace(/-/g, '');
+        if (dStr.length !== 8) return;
+        const entry = index.find(x => x.id === day.destinationId);
+        const loc = entry ? (entry.province + (entry.city && entry.city !== entry.province ? ' ' + entry.city : '')) : '';
+        const acts = (day.activities && day.activities.length) ? '推荐活动：' + day.activities.join('、') : (entry && entry.summary ? entry.summary : '');
+        lines.push('BEGIN:VEVENT');
+        lines.push('UID:cta-' + dStr + '-' + i + '-' + (day.destinationId || 'stop') + '@china-travel-atlas');
+        lines.push('DTSTAMP:' + stamp);
+        lines.push('DTSTART;VALUE=DATE:' + dStr);
+        lines.push('DTEND;VALUE=DATE:' + nextDateStr(day.date));
+        lines.push('SUMMARY:' + icsEsc('DAY ' + pad(i + 1) + ' · ' + day.destinationName));
+        if (loc) lines.push('LOCATION:' + icsEsc(loc));
+        if (acts) lines.push('DESCRIPTION:' + icsEsc(acts));
+        lines.push('END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n');
+    }
+    function downloadTextFile(filename, text, mime) {
+      try {
+        const blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        return true;
+      } catch (e) { return false; }
+    }
     function renderEmptyPlanState() {
       const validPresets = PLAN_PRESETS.map((p, idx) => ({ p, idx })).filter(x => x.p.ids.every(id => index.some(d => d.id === id)));
       const presetHtml = validPresets.length
@@ -440,6 +483,7 @@
         (days.length ? '<div class="plan-head-tools">' +
           '<button type="button" class="btn-ghost plan-save-btn" data-act="save-named">保存为方案</button>' +
           '<button type="button" class="btn-ghost plan-copy-btn" data-act="copy-plan">复制行程文本</button>' +
+          '<button type="button" class="btn-ghost" data-act="export-ics">导出日历 (.ics)</button>' +
           '<button type="button" class="btn-ghost" data-act="print-plan">打印行程</button>' +
           '<button type="button" class="btn-ghost plan-clear-btn" data-act="clear-draft">清空草案</button></div>' : '') + '</div>';
       /* C2-A：计划短于所选天数时说明原因（候选池与已指定目的地的建议天数之和不足，不超 max 凑数）。 */
@@ -566,6 +610,16 @@
         const ok = CTA.store && CTA.store.saveNamedPlan && CTA.store.saveNamedPlan(defName, currentPlan);
         if (ok) { renderSavedPlansBox(); CTA.ui.toast('已保存到方案库：「' + defName + '」'); }
         else CTA.ui.toast('保存方案失败');
+        return;
+      }
+      if (act === 'export-ics') {
+        const ics = buildPlanIcs(currentPlan);
+        const fname = 'china-travel-plan-' + (currentPlan.startDate || 'trip') + '.ics';
+        if (downloadTextFile(fname, ics, 'text/calendar;charset=utf-8')) {
+          CTA.ui.toast('已导出日历文件，可直接导入手机或电脑日历');
+        } else {
+          CTA.ui.toast('当前环境不支持文件下载');
+        }
         return;
       }
       if (act === 'print-plan') {

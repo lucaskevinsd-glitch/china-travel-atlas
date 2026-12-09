@@ -1158,3 +1158,8 @@ h1,.sec-title,.disc-mod-head h3,.info-sec h3,.credits-page h1,.map-preview-body 
 [data-theme="dark"] .theme-quick-chip[aria-pressed="true"],[data-theme="dark"] .detail-nav button.active,[data-theme="dark"] .disc-jump button.active,[data-theme="dark"] .detail-cmp-btn[aria-pressed="true"],[data-theme="dark"] .cmp-toggle[aria-pressed="true"]{background:rgba(78,181,153,.20);border-color:var(--brand);color:#7CE0C4}
 [data-theme="dark"] .fact-strip,[data-theme="dark"] .fav-plan-bar,[data-theme="dark"] .empty-state,[data-theme="dark"] .plan-day,[data-theme="dark"] .plan-route-map{background:var(--surface);border-color:var(--line)}
 [data-theme="dark"] .saved-plan-acts button:hover{background:rgba(78,181,153,.18);color:#7CE0C4}
+
+/* B22 发现页建议天数筛选条 */
+.days-quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 18px}
+.days-quick-label{font-size:13px;color:var(--muted);font-weight:600;margin-right:2px}
+.days-quick-chip{min-height:34px;padding:4px 13px;font-size:13px}
