@@ -755,3 +755,16 @@ a.car-slide:hover .car-cta i { transform: translateX(4px); }
 .plan-head-tools{display:flex;gap:8px;flex-wrap:wrap}
 .plan-clear-btn{color:var(--muted)}
 .plan-clear-btn:hover{border-color:var(--err-ink);color:var(--err-ink)}
+
+/* B12：行程坐标路线示意 + 首页最近浏览带 */
+.plan-route-map{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 18px;box-shadow:var(--shadow-sm)}
+.plan-route-map-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:var(--fs-sm)}
+.plan-route-map-head strong{font-size:15px;color:var(--ink)}
+.plan-route-svg{width:100%;height:auto;display:block;background:var(--surface-2);border:1px solid var(--line);border-radius:8px}
+.route-pin{cursor:pointer}
+.route-pin:hover circle{fill:var(--accent)}
+.recent-band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.recent-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.recent-head .sec-title{margin-bottom:0}
+.recent-card{flex:0 0 220px}
+.recent-card img{height:140px}

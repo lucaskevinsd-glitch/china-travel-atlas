@@ -147,6 +147,20 @@
           '<p class="sec-more-row"><a href="#/discover">查看全部 ' + index.length + ' 个目的地 →</a></p></div></section>';
       }
 
+      /* —— B12：最近浏览（本地有记录时展示，方便回看研究过的目的地） —— */
+      const recentIds = (CTA.store && typeof CTA.store.getRecent === 'function') ? CTA.store.getRecent() : [];
+      const recentList = recentIds.map(id => byId[id]).filter(Boolean);
+      if (recentList.length) {
+        html += '<section class="recent-band" id="home-recent-band"><div class="wrap"><div class="recent-head"><div><p class="kicker">Recently Viewed · 最近浏览</p><h2 class="sec-title">继续上次的探索</h2></div>' +
+          '<button type="button" class="btn-ghost recent-clear-btn" data-clear-recent>清除记录</button></div>' +
+          '<div class="disc-hscroll">' + recentList.map(d =>
+            '<a class="season-card recent-card" href="#/dest/' + encodeURIComponent(d.id) + '">' +
+            '<img src="' + esc(d.coverThumb || d.coverFull) + '" alt="' + esc(d.name) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+            '<span class="season-card-body"><span class="season-card-name">' + esc(d.name) + '</span>' +
+            '<span class="season-card-place">' + esc(d.province) + (d.city && d.city !== d.province ? ' · ' + esc(d.city) : '') + '</span></span></a>'
+          ).join('') + '</div></div></section>';
+      }
+
       /* —— 第四屏：按省份探索（B 的索引列表；数量来自真实索引实时计算） —— */
       const counts = {};
       index.forEach(d => { counts[d.province] = (counts[d.province] || 0) + 1; });
@@ -159,6 +173,15 @@
 
       body.innerHTML = html;
       if (typeof CTA.syncFavBadge === 'function') CTA.syncFavBadge();
+      const clearRecBtn = body.querySelector('[data-clear-recent]');
+      if (clearRecBtn) {
+        clearRecBtn.addEventListener('click', function () {
+          if (CTA.store && typeof CTA.store.clearRecent === 'function') CTA.store.clearRecent();
+          const sec = body.querySelector('#home-recent-band');
+          if (sec) sec.remove();
+          CTA.ui.toast('已清除最近浏览记录');
+        });
+      }
       const provInput = body.querySelector('#home-prov-filter');
       const provList = body.querySelector('#home-prov-list');
       if (provInput && provList) {

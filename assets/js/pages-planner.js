@@ -321,6 +321,58 @@
         '<p class="empty-hint">选择出发日期、天数与偏好后点击「生成行程草案」，即可获得按地理位置优化的逐日安排。</p>' +
         presetHtml + '</div>';
     }
+    /* B12：零依赖纯 SVG 地理坐标路线示意（基于真实 WGS-84 坐标与直线距离，离线可用，点击站点定位当日卡片）。 */
+    function renderRouteMapSvg(days) {
+      if (!CTA.plannerGeo || !days || days.length < 2) return '';
+      const stops = [];
+      days.forEach((day, idx) => {
+        const c = coordMap[day.destinationId];
+        if (!c) return;
+        const prev = stops[stops.length - 1];
+        if (prev && prev.id === day.destinationId) { prev.dayIndices.push(idx); return; }
+        stops.push({ id: day.destinationId, name: day.destinationName, lat: c.lat, lng: c.lng, dayIndices: [idx] });
+      });
+      if (stops.length < 2) return '';
+      const W = 720, H = 220, PAD_X = 68, PAD_Y = 44;
+      let minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
+      stops.forEach(s => {
+        if (s.lng < minLng) minLng = s.lng;
+        if (s.lng > maxLng) maxLng = s.lng;
+        if (s.lat < minLat) minLat = s.lat;
+        if (s.lat > maxLat) maxLat = s.lat;
+      });
+      const spanLng = Math.max(maxLng - minLng, 0.5);
+      const spanLat = Math.max(maxLat - minLat, 0.5);
+      const pts = stops.map(s => ({
+        s,
+        x: Math.round(PAD_X + ((s.lng - minLng) / spanLng) * (W - PAD_X * 2)),
+        y: Math.round(H - PAD_Y - ((s.lat - minLat) / spanLat) * (H - PAD_Y * 2)),
+      }));
+      let legsSvg = '';
+      for (let k = 0; k + 1 < pts.length; k++) {
+        const a = pts[k], b = pts[k + 1];
+        const km = CTA.plannerGeo.haversineKm(a.s, b.s) || 0;
+        const color = km > 800 ? '#8C2B2B' : (km > 300 ? '#B25E1F' : '#1F5C4D');
+        const mx = Math.round((a.x + b.x) / 2), my = Math.round((a.y + b.y) / 2);
+        legsSvg += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + color + '" stroke-width="2.2" stroke-dasharray="6 4" opacity="0.82"/>';
+        if (km > 0) {
+          legsSvg += '<rect x="' + (mx - 26) + '" y="' + (my - 10) + '" width="52" height="18" rx="9" fill="#FAF6EE" stroke="' + color + '" stroke-width="1"/>' +
+            '<text x="' + mx + '" y="' + (my + 3) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + color + '">' + Math.round(km) + 'km</text>';
+        }
+      }
+      const pinsSvg = pts.map((p, k) => {
+        const labelY = p.y > H - 62 ? p.y - 18 : p.y + 26;
+        return '<g class="route-pin" data-map-day="' + p.s.dayIndices[0] + '" tabindex="0" role="button" aria-label="定位到第' + (p.s.dayIndices[0] + 1) + '天：' + esc(p.s.name) + '">' +
+          '<circle cx="' + p.x + '" cy="' + p.y + '" r="12" fill="#1F5C4D" stroke="#FFFFFF" stroke-width="2.5"/>' +
+          '<text x="' + p.x + '" y="' + (p.y + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">' + (k + 1) + '</text>' +
+          '<text x="' + p.x + '" y="' + labelY + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2A26">' + esc(p.s.name) + '</text></g>';
+      }).join('');
+      return '<section class="plan-route-map" aria-label="行程坐标连线示意">' +
+        '<div class="plan-route-map-head"><strong>路线方位示意</strong><span class="muted">基于真实经纬度 · 标注为直线距离（点击站点定位当日）</span></div>' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" class="plan-route-svg" role="img" aria-label="行程各站点相对方位连线图">' +
+        '<text x="' + (W - 22) + '" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#5C6B64">N ↑</text>' +
+        legsSvg + pinsSvg + '</svg></section>';
+    }
     function buildPlanShareText(plan, totalKm) {
       const days = plan.itinerary || [];
       const lines = ['【中国旅行图鉴 · 行程草案】', '出发日期：' + plan.startDate + ' · 共 ' + days.length + ' 天'];
@@ -386,7 +438,7 @@
           '<div class="plan-stat"><span>目的地</span><b>' + destCount + ' 处</b></div>' +
           '<div class="plan-stat"><span>覆盖省份</span><b>' + provCount + ' 个</b></div>' +
           '<div class="plan-stat"><span>地理跨度</span><b>' + esc(spanText) + '</b></div>' +
-          '</div>';
+          '</div>' + renderRouteMapSvg(days);
       }
       if (lastReorder) {
         const names = lastReorder.order.map(function (oi) { return esc(days[oi].destinationName); });
@@ -432,6 +484,12 @@
     }
 
     result.addEventListener('click', function (e) {
+      const mapPin = e.target.closest('[data-map-day]');
+      if (mapPin) {
+        const dayEl = result.querySelector('.plan-day[data-day="' + mapPin.getAttribute('data-map-day') + '"]');
+        if (dayEl) dayEl.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+        return;
+      }
       const presetBtn = e.target.closest('button[data-preset]');
       if (presetBtn) {
         const p = PLAN_PRESETS[parseInt(presetBtn.getAttribute('data-preset'), 10)];

@@ -19,6 +19,7 @@
       return;
     }
     const fav = CTA.store.isFavorite(d.id);
+    if (CTA.store && typeof CTA.store.addRecent === 'function') CTA.store.addRecent(d.id);
     const imgs = (d.images || []).filter(i => i && i.src);
     /* 横向画廊：第一张优先加载，其余懒加载；srcset 两档（缩略图 640w / 原图 1600w） */
     const hero = imgs.length

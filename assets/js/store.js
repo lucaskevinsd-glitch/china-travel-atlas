@@ -39,6 +39,25 @@
       save();
     },
     clearDiscoverState() { state.discover = null; save(); },
+    /* B12：最近浏览记录（独立键 cta.recent.v1，最多 6 条，不污染 cta.store.v1 结构）。 */
+    getRecent() {
+      try {
+        const raw = localStorage.getItem('cta.recent.v1');
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter(x => typeof x === 'string').slice(0, 6) : [];
+      } catch (e) { return []; }
+    },
+    addRecent(id) {
+      if (typeof id !== 'string' || !id) return;
+      try {
+        const cur = this.getRecent().filter(x => x !== id);
+        cur.unshift(id);
+        localStorage.setItem('cta.recent.v1', JSON.stringify(cur.slice(0, 6)));
+      } catch (e) { /* 存储不可用时静默忽略 */ }
+    },
+    clearRecent() {
+      try { localStorage.removeItem('cta.recent.v1'); } catch (e) {}
+    },
     _resetForTest() { state = emptyState(); save(); },
   };
 })();
