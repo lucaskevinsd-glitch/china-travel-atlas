@@ -3,12 +3,31 @@
   CTA.pages = CTA.pages || {};
   CTA.pages.favorites = async function (el) {
     el.innerHTML =
-      '<div class="page-head"><p class="kicker">Favorites · 我的收藏</p><h1>我的收藏</h1>' +
+      '<div class="page-head"><p class="kicker">Favorites & Passport · 收藏与旅行护照</p><h1>我的收藏与足迹</h1>' +
       '<p class="page-lede" id="fav-subtitle">收藏感兴趣的目的地，勾选后可按顺序一键带入旅行规划。</p></div>' +
+      '<div class="passport-bar" id="fav-passport" aria-label="旅行护照进度"></div>' +
       '<div id="fav-body"><p class="muted">加载中…</p></div>';
     const body = el.querySelector('#fav-body');
     const subtitle = el.querySelector('#fav-subtitle');
+    const passportEl = el.querySelector('#fav-passport');
     const favIds = CTA.store.getFavorites();
+    const visitedIds = CTA.store && typeof CTA.store.getVisited === 'function' ? CTA.store.getVisited() : [];
+    (async () => {
+      if (!passportEl) return;
+      try {
+        const idx = await CTA.dataService.loadIndex();
+        const vDests = idx.filter(d => visitedIds.indexOf(d.id) !== -1);
+        const provs = new Set(vDests.map(d => d.province));
+        const totalProvs = new Set(idx.map(d => d.province)).size;
+        const pct = idx.length ? Math.round((vDests.length / idx.length) * 100) : 0;
+        passportEl.innerHTML =
+          '<div class="passport-info"><span class="passport-dot" aria-hidden="true"></span>' +
+          '<strong>中国旅行护照</strong>' +
+          '<span>已点亮 <b>' + vDests.length + '</b> / ' + idx.length + ' 处 · 覆盖 <b>' + provs.size + '</b> / ' + totalProvs + ' 省（' + pct + '%）</span>' +
+          '<a class="passport-link" href="#/map">在地图上点亮更多 →</a></div>' +
+          '<div class="passport-track" aria-hidden="true"><span style="width:' + pct + '%"></span></div>';
+      } catch (e) {}
+    })();
     if (!favIds.length) {
       body.innerHTML =
         '<div class="empty-state fav-empty-state">' +

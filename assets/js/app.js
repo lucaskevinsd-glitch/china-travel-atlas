@@ -355,6 +355,19 @@
     try { saved = localStorage.getItem('cta.theme.v1'); } catch (e) {}
     applyTheme(saved === 'dark' ? 'dark' : 'light');
     document.addEventListener('click', e => {
+      const vBtn = e.target.closest && e.target.closest('[data-visited]');
+      if (vBtn && CTA.store && typeof CTA.store.toggleVisited === 'function') {
+        const id = vBtn.getAttribute('data-visited');
+        const on = CTA.store.toggleVisited(id);
+        const cnt = CTA.store.getVisited().length;
+        document.querySelectorAll('[data-visited="' + id + '"]').forEach(b => {
+          b.setAttribute('aria-pressed', String(on));
+          b.textContent = on ? '✓ 已去过' : '○ 标记去过';
+        });
+        CTA.ui.toast(on ? '已点亮旅行足迹（已去过 ' + cnt + ' 处）' : '已取消去过标记');
+        window.dispatchEvent(new CustomEvent('cta:visited-changed', { detail: { id, visited: on, count: cnt } }));
+        return;
+      }
       if (!e.target.closest || !e.target.closest('[data-toggle-theme]')) return;
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('cta.theme.v1', next); } catch (err) {}

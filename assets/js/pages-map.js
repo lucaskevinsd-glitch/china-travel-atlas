@@ -49,7 +49,9 @@
       '<label>地理区域<select id="map-region">' + REGIONS.map(r => '<option value="' + r.id + '">' + r.label + '</option>').join('') + '</select></label>' +
       '<label>旅行主题<select id="map-theme"><option value="">全部主题</option></select></label>' +
       '<label>适宜季节<select id="map-season"><option value="">不限季节</option><option value="spring">春季</option><option value="summer">夏季</option><option value="autumn">秋季</option><option value="winter">冬季</option></select></label>' +
+      '<label>足迹状态<select id="map-visited"><option value="">全部</option><option value="visited">仅看已去过</option><option value="unvisited">仅看待探索</option></select></label>' +
       '<div class="map-stat-pill" id="map-count">加载中…</div></div>' +
+      '<div class="passport-bar" id="map-passport" aria-label="旅行护照进度"></div>' +
       '<div class="map-layout">' +
       '<div class="map-canvas-card"><div id="map-svg-host"></div><p class="atlas-map-tip" id="map-hover-tip">点击任意橙色坐标点查看目的地详情与 300km 内邻近景点。</p></div>' +
       '<aside class="map-preview-panel" id="map-preview" aria-label="目的地预览"></aside></div>';
@@ -77,19 +79,42 @@
     const regSel = el.querySelector('#map-region');
     const themeSel = el.querySelector('#map-theme');
     const seasonSel = el.querySelector('#map-season');
+    const visitSel = el.querySelector('#map-visited');
     const countEl = el.querySelector('#map-count');
+    const passportEl = el.querySelector('#map-passport');
     const svgHost = el.querySelector('#map-svg-host');
     const previewEl = el.querySelector('#map-preview');
     const tipEl = el.querySelector('#map-hover-tip');
 
+    function visitedSet() {
+      const arr = CTA.store && typeof CTA.store.getVisited === 'function' ? CTA.store.getVisited() : [];
+      return new Set(arr);
+    }
+    function renderPassport() {
+      if (!passportEl) return;
+      const vSet = visitedSet();
+      const vDests = index.filter(d => vSet.has(d.id));
+      const provs = new Set(vDests.map(d => d.province));
+      const totalProvs = new Set(index.map(d => d.province)).size;
+      const pct = index.length ? Math.round((vDests.length / index.length) * 100) : 0;
+      passportEl.innerHTML =
+        '<div class="passport-info"><span class="passport-dot" aria-hidden="true"></span>' +
+        '<strong>中国旅行护照</strong>' +
+        '<span>已点亮 <b>' + vDests.length + '</b> / ' + index.length + ' 处 · 覆盖 <b>' + provs.size + '</b> / ' + totalProvs + ' 省（' + pct + '%）</span></div>' +
+        '<div class="passport-track" aria-hidden="true"><span style="width:' + pct + '%"></span></div>';
+    }
     function filteredList() {
       const reg = REGIONS.find(r => r.id === regSel.value);
       const th = themeSel.value;
       const se = seasonSel.value;
+      const vf = visitSel ? visitSel.value : '';
+      const vSet = visitedSet();
       return index.filter(d => {
         if (reg && reg.provs && reg.provs.indexOf(d.province) === -1) return false;
         if (th && (d.themes || []).indexOf(th) === -1) return false;
         if (se && (d.bestSeasons || []).indexOf(se) === -1) return false;
+        if (vf === 'visited' && !vSet.has(d.id)) return false;
+        if (vf === 'unvisited' && vSet.has(d.id)) return false;
         return true;
       });
     }
@@ -100,6 +125,7 @@
         return;
       }
       const fav = CTA.store.isFavorite(d.id);
+      const vis = CTA.store && typeof CTA.store.isVisited === 'function' ? CTA.store.isVisited(d.id) : false;
       const place = d.province + (d.city && d.city !== d.province ? ' · ' + d.city : '');
       const seasons = (d.bestSeasons || []).map(s => CTA.ui.seasonLabel(s)).join(' / ') || '四季皆宜';
       const days = d.suggestedDays ? d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天' : '';
@@ -129,6 +155,7 @@
         '<a class="btn" href="#/dest/' + encodeURIComponent(d.id) + '">查看详情</a>' +
         '<a class="btn-ghost" href="#/planner?dest=' + encodeURIComponent(d.id) + '">加入规划</a>' +
         '<button type="button" class="fav-btn" data-fav="' + esc(d.id) + '" aria-pressed="' + fav + '">' + (fav ? '⭐ 已收藏' : '☆ 收藏') + '</button>' +
+        '<button type="button" class="btn-ghost detail-visit-btn" data-visited="' + esc(d.id) + '" aria-pressed="' + vis + '">' + (vis ? '✓ 已去过' : '○ 标记去过') + '</button>' +
         '</div>' + nearbyHtml + '</div></article>';
     }
 
@@ -162,14 +189,18 @@
         }).join('');
         radarSvg = '<ellipse cx="' + ap.x + '" cy="' + ap.y + '" rx="' + rx + '" ry="' + ry + '" fill="rgba(31,92,77,.07)" stroke="var(--brand)" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.7"/>' + links;
       }
+      const vSet = visitedSet();
+      renderPassport();
       const dots = index.map(d => {
         const p = project(d.location.lat, d.location.lng);
         const on = listIds.has(d.id);
         const sel = d.id === activeId;
         const isNear = nearIds.has(d.id);
-        return '<g class="map-pin' + (on ? ' is-on' : '') + (sel ? ' is-sel' : '') + '" data-pick-dest="' + esc(d.id) + '" data-tip="' + esc(d.name + ' · ' + d.province) + '" tabindex="' + (on ? '0' : '-1') + '" role="button" aria-label="' + esc(d.name) + '">' +
+        const isVis = vSet.has(d.id);
+        const fill = sel ? 'var(--brand)' : (isVis ? '#D4A037' : (isNear ? 'var(--brand)' : (on ? 'var(--accent)' : '#9BA9A2')));
+        return '<g class="map-pin' + (on ? ' is-on' : '') + (sel ? ' is-sel' : '') + (isVis ? ' is-visited' : '') + '" data-pick-dest="' + esc(d.id) + '" data-tip="' + esc(d.name + ' · ' + d.province + (isVis ? '（已去过）' : '')) + '" tabindex="' + (on ? '0' : '-1') + '" role="button" aria-label="' + esc(d.name) + '">' +
           (sel ? '<circle cx="' + p.x + '" cy="' + p.y + '" r="13" fill="rgba(31,92,77,.18)" stroke="var(--brand)" stroke-width="1.5"/>' : '') +
-          '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (sel ? 7 : (isNear ? 5.8 : (on ? 5.2 : 3.2))) + '" fill="' + (sel ? 'var(--brand)' : (isNear ? 'var(--brand)' : (on ? 'var(--accent)' : '#9BA9A2'))) + '" stroke="#FFFFFF" stroke-width="' + (sel ? 2 : 1.3) + '"/>' +
+          '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (sel ? 7 : (isVis ? 6 : (isNear ? 5.8 : (on ? 5.2 : 3.2)))) + '" fill="' + fill + '" stroke="#FFFFFF" stroke-width="' + (sel ? 2 : 1.3) + '"/>' +
           (sel ? '<text x="' + p.x + '" y="' + (p.y - 16) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">' + esc(d.name) + '</text>' : '') +
           '<title>' + esc(d.name) + '（' + esc(d.province) + '）</title></g>';
       }).join('');
@@ -195,7 +226,13 @@
       });
     }
 
-    [regSel, themeSel, seasonSel].forEach(s => s.addEventListener('change', renderMap));
+    [regSel, themeSel, seasonSel, visitSel].filter(Boolean).forEach(s => s.addEventListener('change', renderMap));
+    const onVisitedChanged = () => { if (document.contains(svgHost)) renderMap(); };
+    window.addEventListener('cta:visited-changed', onVisitedChanged);
+    window.addEventListener('hashchange', function cleanupVis() {
+      window.removeEventListener('cta:visited-changed', onVisitedChanged);
+      window.removeEventListener('hashchange', cleanupVis);
+    });
     el.addEventListener('click', e => {
       const pin = e.target.closest('[data-pick-dest]');
       if (!pin) return;

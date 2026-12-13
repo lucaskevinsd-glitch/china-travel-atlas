@@ -1190,3 +1190,16 @@ html,body{overflow-x:clip}
 [data-theme="dark"] .month-tile.is-now{background:rgba(78,181,153,.16);border-color:var(--brand)}
 @media (max-width:1024px){.month-strip{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:640px){.month-strip{grid-template-columns:repeat(3,1fr);gap:8px}.month-tile{padding:10px 10px}}
+
+/* B27 中国旅行护照进度条 + 已去过金印按钮 */
+.passport-bar{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px}
+.passport-info{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--ink-soft)}
+.passport-info strong{font-family:var(--font-display);font-size:16px;color:var(--ink)}
+.passport-info b{color:var(--accent-deep)}
+.passport-dot{width:10px;height:10px;border-radius:50%;background:#D4A037;box-shadow:0 0 0 3px rgba(212,160,55,.22);flex:none}
+.passport-link{margin-left:auto;font-size:13px;font-weight:700;color:var(--brand);text-decoration:none}
+.passport-link:hover{text-decoration:underline}
+.passport-track{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.passport-track span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#D4A037,var(--brand));transition:width .35s ease}
+.detail-visit-btn[aria-pressed="true"]{border-color:#D4A037;background:rgba(212,160,55,.15);color:#9A6E12;font-weight:700}
+[data-theme="dark"] .detail-visit-btn[aria-pressed="true"]{border-color:#E5B952;background:rgba(229,185,82,.18);color:#F3CF76}

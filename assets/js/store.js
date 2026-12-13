@@ -101,6 +101,23 @@
         return cur;
       } catch (e) { return []; }
     },
+    /* B27：旅行护照「已去过」足迹记录（独立键 cta.visited.v1，不污染 cta.store.v1）。 */
+    getVisited() {
+      try {
+        const raw = localStorage.getItem('cta.visited.v1');
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter(x => typeof x === 'string') : [];
+      } catch (e) { return []; }
+    },
+    isVisited(id) { return this.getVisited().indexOf(id) !== -1; },
+    toggleVisited(id) {
+      if (typeof id !== 'string' || !id) return false;
+      const list = this.getVisited();
+      const i = list.indexOf(id);
+      if (i === -1) list.push(id); else list.splice(i, 1);
+      try { localStorage.setItem('cta.visited.v1', JSON.stringify(list)); } catch (e) {}
+      return list.indexOf(id) !== -1;
+    },
     _resetForTest() { state = emptyState(); save(); },
   };
 })();

@@ -19,6 +19,7 @@
       return;
     }
     const fav = CTA.store.isFavorite(d.id);
+    const visited = CTA.store && typeof CTA.store.isVisited === 'function' ? CTA.store.isVisited(d.id) : false;
     if (CTA.store && typeof CTA.store.addRecent === 'function') CTA.store.addRecent(d.id);
     const imgs = (d.images || []).filter(i => i && i.src);
     /* 横向画廊：第一张优先加载，其余懒加载；srcset 两档（缩略图 640w / 原图 1600w） */
@@ -110,6 +111,7 @@
       '<p class="detail-lede">' + esc(d.summary) + '</p>' +
       '<div class="detail-actions"><a class="btn" href="#/planner?dest=' + encodeURIComponent(d.id) + '">加入规划</a>' +
       '<button class="fav-btn" data-fav="' + esc(d.id) + '" aria-pressed="' + fav + '">' + (fav ? '⭐ 已收藏' : '☆ 收藏') + '</button>' +
+      '<button type="button" class="btn-ghost detail-visit-btn" data-visited="' + esc(d.id) + '" aria-pressed="' + visited + '">' + (visited ? '✓ 已去过' : '○ 标记去过') + '</button>' +
       '<button type="button" class="btn-ghost detail-cmp-btn" data-compare="' + esc(d.id) + '" aria-pressed="false">⇄ 对比</button>' +
       '<button type="button" class="btn-ghost detail-share-btn" data-share-dest>分享链接</button></div>' +
       '<div class="chip-row">' + (d.themes || []).map(t => '<a class="chip link-chip" href="#/discover?theme=' + encodeURIComponent(t) + '">' + esc((CTA.themeLabels || {})[t] || t) + '</a>').join('') + '</div>' +
