@@ -196,6 +196,29 @@
           }).join('') + '</div></div></section>';
       }
 
+      /* —— B26：12 个月旅行日历条（按真实月份→季节映射，实时统计 100 处适游数量，高亮当月） —— */
+      const nowMo = new Date().getMonth() + 1;
+      const MONTHS = [
+        { m: 1, s: 'winter', tag: '冰雪避寒' }, { m: 2, s: 'winter', tag: '年味冬景' },
+        { m: 3, s: 'spring', tag: '江南初春' }, { m: 4, s: 'spring', tag: '花海古镇' },
+        { m: 5, s: 'spring', tag: '山川新绿' }, { m: 6, s: 'summer', tag: '草原湖泊' },
+        { m: 7, s: 'summer', tag: '高原避暑' }, { m: 8, s: 'summer', tag: '碧海山林' },
+        { m: 9, s: 'autumn', tag: '初秋层林' }, { m: 10, s: 'autumn', tag: '金秋巅峰' },
+        { m: 11, s: 'autumn', tag: '晚秋红叶' }, { m: 12, s: 'winter', tag: '雾凇初雪' },
+      ];
+      const sCount = { spring: 0, summer: 0, autumn: 0, winter: 0 };
+      index.forEach(d => (d.bestSeasons || []).forEach(s => { if (s in sCount) sCount[s]++; }));
+      html += '<section class="home-band" aria-label="十二个月旅行日历"><div class="wrap">' +
+        '<div class="band-head"><div><p class="kicker">Calendar · 全年旅行日历</p><h2 class="sec-title">十二个月，每个季节都有好去处</h2>' +
+        '<p class="sec-sub">全站已收录 ' + index.length + ' 处目的地，点击任意月份按当季适游条件探索</p></div>' +
+        '<a class="band-more" href="#/discover">全部 ' + index.length + ' 处 →</a></div>' +
+        '<div class="month-strip">' + MONTHS.map(it =>
+          '<a class="month-tile' + (it.m === nowMo ? ' is-now' : '') + '" href="#/discover?season=' + it.s + '">' +
+          '<span class="month-num">' + String(it.m).padStart(2, '0') + '月</span>' +
+          '<b>' + it.tag + '</b>' +
+          '<span class="month-cnt">' + sCount[it.s] + ' 处适游</span></a>'
+        ).join('') + '</div></div></section>';
+
       /* —— 第四屏：编辑精选 Bento（零重复构图，1 巨幅 + 3 精选） —— */
       const feat = CURATED_FEAT_IDS.map(id => byId[id]).filter(Boolean);
       if (feat.length < 4) {

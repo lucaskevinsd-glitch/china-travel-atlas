@@ -120,6 +120,36 @@
   }
  },
  {
+  "id": "temple-of-heaven",
+  "name": "天坛公园",
+  "province": "北京市",
+  "city": "北京市",
+  "district": "东城区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "明清两代皇帝祭天祈谷的皇家坛庙建筑群，以三重蓝色琉璃瓦攒尖顶祈年殿、回音壁与圜丘坛闻名于世。",
+  "coverThumb": "assets/img/thumb/temple-of-heaven-1.jpg",
+  "coverFull": "assets/img/full/temple-of-heaven-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 39.8822,
+   "lng": 116.4066,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "summer-palace",
   "name": "颐和园",
   "province": "北京市",
@@ -207,6 +237,38 @@
   "location": {
    "lat": 29.4294,
    "lng": 107.8047,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "fujian-tulou",
+  "name": "福建土楼（南靖·永定）",
+  "province": "福建省",
+  "city": "漳州市",
+  "district": "南靖县",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "ancient-town",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "闽西山谷间以生土夯筑而成的巨型聚族民居世界文化遗产，田螺坑“四菜一汤”圆方楼群与云水谣古道蜚声海内外。",
+  "coverThumb": "assets/img/thumb/fujian-tulou-1.jpg",
+  "coverFull": "assets/img/full/fujian-tulou-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 24.5872,
+   "lng": 117.0586,
    "coordSystem": "WGS-84"
   }
  },
@@ -299,6 +361,37 @@
   "location": {
    "lat": 39.8017,
    "lng": 98.2156,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "maijishan-grottoes",
+  "name": "麦积山石窟",
+  "province": "甘肃省",
+  "city": "天水市",
+  "district": "麦积区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "mountains",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "中国四大石窟之一与丝绸之路世界遗产，开凿于形似农家麦垛的孤峰峭壁之上，以精美北朝泥塑与凌空栈道著称。",
+  "coverThumb": "assets/img/thumb/maijishan-grottoes-1.jpg",
+  "coverFull": "assets/img/full/maijishan-grottoes-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 34.3508,
+   "lng": 106.0028,
    "coordSystem": "WGS-84"
   }
  },
@@ -446,6 +539,37 @@
   "location": {
    "lat": 23.1090145,
    "lng": 113.3191477,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "kaiping-diaolou",
+  "name": "开平碉楼与村落",
+  "province": "广东省",
+  "city": "江门市",
+  "district": "开平市",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "ancient-town",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "广东唯一的世界文化遗产，明清至民国时期侨乡兴建的中西合璧多层防卫塔楼群，与岭南稻田水塘相映成趣。",
+  "coverThumb": "assets/img/thumb/kaiping-diaolou-1.jpg",
+  "coverFull": "assets/img/full/kaiping-diaolou-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 22.3692,
+   "lng": 112.5675,
    "coordSystem": "WGS-84"
   }
  },
@@ -990,6 +1114,37 @@
   }
  },
  {
+  "id": "shennongjia",
+  "name": "神农架",
+  "province": "湖北省",
+  "city": "神农架林区",
+  "district": "木鱼镇",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "mountains",
+   "hiking",
+   "photography"
+  ],
+  "bestSeasons": [
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 2,
+   "max": 4
+  },
+  "summary": "华中屋脊与世界自然遗产，完整保存亚热带原始森林、高山冷杉草甸与大九湖高山湿地，亦是金丝猴重要栖息地。",
+  "coverThumb": "assets/img/thumb/shennongjia-1.jpg",
+  "coverFull": "assets/img/full/shennongjia-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 31.4667,
+   "lng": 110.3167,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "wudang-mountains",
   "name": "武当山",
   "province": "湖北省",
@@ -1047,6 +1202,39 @@
   "location": {
    "lat": 27.9483,
    "lng": 109.5992,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "tianmen-mountain",
+  "name": "天门山",
+  "province": "湖南省",
+  "city": "张家界市",
+  "district": "永定区",
+  "type": "mountain",
+  "themes": [
+   "mountains",
+   "nature",
+   "photography",
+   "hiking"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "张家界海拔最高的喀斯特台地名山，以穿山而过的天然溶洞天门洞、超长高山客运索道与绝壁玻璃栈道著称。",
+  "coverThumb": "assets/img/thumb/tianmen-mountain-1.jpg",
+  "coverFull": "assets/img/full/tianmen-mountain-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 29.0519,
+   "lng": 110.4792,
    "coordSystem": "WGS-84"
   }
  },
@@ -1262,6 +1450,36 @@
   }
  },
  {
+  "id": "zhouzhuang",
+  "name": "周庄古镇",
+  "province": "江苏省",
+  "city": "苏州市",
+  "district": "昆山市",
+  "type": "rural",
+  "themes": [
+   "ancient-town",
+   "historic",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "四面环水的江南经典水乡古镇，井字形河道串联十四座明清古石桥，双桥、沈厅与摇橹船声勾勒水乡画卷。",
+  "coverThumb": "assets/img/thumb/zhouzhuang-1.jpg",
+  "coverFull": "assets/img/full/zhouzhuang-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 31.1167,
+   "lng": 120.8489,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "mount-lushan",
   "name": "庐山",
   "province": "江西省",
@@ -1290,6 +1508,38 @@
   "location": {
    "lat": 29.5716,
    "lng": 115.9766,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "sanqingshan",
+  "name": "三清山",
+  "province": "江西省",
+  "city": "上饶市",
+  "district": "玉山县",
+  "type": "mountain",
+  "themes": [
+   "mountains",
+   "nature",
+   "hiking",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "以奇绝花岗岩峰林与高空悬崖栈道闻名的世界自然遗产，巨蟒出山、东方女神峰与云海古松构成仙境奇观。",
+  "coverThumb": "assets/img/thumb/sanqingshan-1.jpg",
+  "coverFull": "assets/img/full/sanqingshan-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 28.9125,
+   "lng": 118.0658,
    "coordSystem": "WGS-84"
   }
  },
@@ -1592,6 +1842,38 @@
   }
  },
  {
+  "id": "penglai-pavilion",
+  "name": "蓬莱阁",
+  "province": "山东省",
+  "city": "烟台市",
+  "district": "蓬莱区",
+  "type": "coastal",
+  "themes": [
+   "coastal",
+   "historic",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "矗立丹崖山巅濒临黄渤海交界处的中国四大名楼之一，以“八仙过海”神话传说、古水城遗址与海市蜃楼奇观闻名。",
+  "coverThumb": "assets/img/thumb/penglai-pavilion-1.jpg",
+  "coverFull": "assets/img/full/penglai-pavilion-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 37.8236,
+   "lng": 120.7519,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "qingdao-badaguan-zhanqiao",
   "name": "青岛八大关与栈桥",
   "province": "山东省",
@@ -1738,6 +2020,36 @@
   "location": {
    "lat": 40.1097,
    "lng": 113.122,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "giant-wild-goose-pagoda",
+  "name": "大雁塔",
+  "province": "陕西省",
+  "city": "西安市",
+  "district": "雁塔区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "唐永徽三年为保存玄奘自天竺带回的佛经佛像而建的七层楼阁式砖塔，是古都长安最具标志性的盛唐地标。",
+  "coverThumb": "assets/img/thumb/giant-wild-goose-pagoda-1.jpg",
+  "coverFull": "assets/img/full/giant-wild-goose-pagoda-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 34.2186,
+   "lng": 108.9642,
    "coordSystem": "WGS-84"
   }
  },
@@ -2070,6 +2382,38 @@
   }
  },
  {
+  "id": "mount-qingcheng",
+  "name": "青城山",
+  "province": "四川省",
+  "city": "成都市",
+  "district": "都江堰市",
+  "type": "mountain",
+  "themes": [
+   "mountains",
+   "nature",
+   "historic",
+   "hiking"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "中国道教发源地之一与世界文化遗产，三十六峰环翠、林木幽深，素有“青城天下幽”之美誉。",
+  "coverThumb": "assets/img/thumb/mount-qingcheng-1.jpg",
+  "coverFull": "assets/img/full/mount-qingcheng-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 30.9006,
+   "lng": 103.5681,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "tianjin-ancient-culture-street",
   "name": "天津古文化街",
   "province": "天津市",
@@ -2275,6 +2619,38 @@
   }
  },
  {
+  "id": "nalati-grassland",
+  "name": "那拉提草原",
+  "province": "新疆维吾尔自治区",
+  "city": "伊犁哈萨克自治州",
+  "district": "新源县",
+  "type": "natural",
+  "themes": [
+   "grassland-desert",
+   "nature",
+   "mountains",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "天山北麓伊犁河谷深处的世界著名河谷与空中草原，雪岭云杉、蜿蜒溪流、野花草甸与哈萨克毡房共同绘就塞外江南。",
+  "coverThumb": "assets/img/thumb/nalati-grassland-1.jpg",
+  "coverFull": "assets/img/full/nalati-grassland-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 43.2528,
+   "lng": 84.0167,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "sayram-lake",
   "name": "赛里木湖",
   "province": "新疆维吾尔自治区",
@@ -2392,6 +2768,38 @@
   "location": {
    "lat": 26.8739042,
    "lng": 100.2352809,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "potatso-national-park",
+  "name": "香格里拉普达措",
+  "province": "云南省",
+  "city": "迪庆藏族自治州",
+  "district": "香格里拉市",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "mountains",
+   "hiking",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "横断山脉腹地的高原生态湿地与原始森林公园，属都湖碧波映冷杉、高山牧场牦牛悠然，宛如世外桃源。",
+  "coverThumb": "assets/img/thumb/potatso-national-park-1.jpg",
+  "coverFull": "assets/img/full/potatso-national-park-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 27.8286,
+   "lng": 99.9508,
    "coordSystem": "WGS-84"
   }
  },
@@ -2518,6 +2926,37 @@
   }
  },
  {
+  "id": "qiandao-lake",
+  "name": "千岛湖",
+  "province": "浙江省",
+  "city": "杭州市",
+  "district": "淳安县",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 2,
+   "max": 3
+  },
+  "summary": "因新安江水电站蓄水形成的千余座翠岛湖泊，水质清澈见底，梅峰岛俯瞰星罗棋布的绿岛群落与环湖绿道闻名。",
+  "coverThumb": "assets/img/thumb/qiandao-lake-1.jpg",
+  "coverFull": "assets/img/full/qiandao-lake-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 29.6042,
+   "lng": 119.0419,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "wuzhen",
   "name": "乌镇",
   "province": "浙江省",
@@ -2544,6 +2983,36 @@
   "location": {
    "lat": 30.7428,
    "lng": 120.4878,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "xitang",
+  "name": "西塘古镇",
+  "province": "浙江省",
+  "city": "嘉兴市",
+  "district": "嘉善县",
+  "type": "rural",
+  "themes": [
+   "ancient-town",
+   "photography",
+   "family"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "以“桥多、弄多、廊棚多”著称的活态江南古镇，绵延千余米的临河烟雨长廊让人晴不打伞、雨不湿鞋。",
+  "coverThumb": "assets/img/thumb/xitang-1.jpg",
+  "coverFull": "assets/img/full/xitang-1.jpg",
+  "shard": "b26-expansion15",
+  "location": {
+   "lat": 30.9436,
+   "lng": 120.8922,
    "coordSystem": "WGS-84"
   }
  }

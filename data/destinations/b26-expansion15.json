@@ -1,0 +1,996 @@
+[
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "temple-of-heaven",
+    "name": "天坛公园",
+    "province": "北京市",
+    "city": "北京市",
+    "district": "东城区",
+    "adcode": "110101",
+    "location": {
+      "lat": 39.8822,
+      "lng": 116.4066,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "明清两代皇帝祭天祈谷的皇家坛庙建筑群，以三重蓝色琉璃瓦攒尖顶祈年殿、回音壁与圜丘坛闻名于世。",
+    "highlights": [
+      "纯木结构三重檐蓝瓦祈年殿",
+      "声学奇观回音壁与三音石",
+      "古柏参天的丹陛桥与圜丘坛"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "祈年殿古建参观",
+      "古柏林荫漫步",
+      "皇家建筑对称构图摄影"
+    ],
+    "transportNotes": "北京地铁5号线天坛东门站或8号线天桥站出站步行即可抵达。",
+    "seasonNotes": "春秋晴空映衬蓝瓦红墙最为通透，初冬雪后古柏祈年殿别具韵味。",
+    "source": {
+      "name": "维基百科：天坛",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E5%9D%9B",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/temple-of-heaven-1.jpg",
+        "thumb": "assets/img/thumb/temple-of-heaven-1.jpg",
+        "alt": "北京天坛公园三重蓝色琉璃瓦祈年殿",
+        "credit": "Andrey Filippov 安德烈 from Moscow, Russia / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven,_Beijing,_China_(26434807249).jpg"
+      },
+      {
+        "src": "assets/img/full/temple-of-heaven-2.jpg",
+        "thumb": "assets/img/thumb/temple-of-heaven-2.jpg",
+        "alt": "天坛古柏与明清皇家坛庙建筑群",
+        "credit": "Andrey Filippov 安德烈 from Moscow, Russia / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven,_Beijing,_China_(36243505613).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "mount-qingcheng",
+    "name": "青城山",
+    "province": "四川省",
+    "city": "成都市",
+    "district": "都江堰市",
+    "adcode": "510181",
+    "location": {
+      "lat": 30.9006,
+      "lng": 103.5681,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "nature",
+      "historic",
+      "hiking"
+    ],
+    "summary": "中国道教发源地之一与世界文化遗产，三十六峰环翠、林木幽深，素有“青城天下幽”之美誉。",
+    "highlights": [
+      "前山建福宫、天师洞与上清宫道观群",
+      "月城湖泛舟与林荫石阶古道",
+      "后山飞瀑流泉与原始森林徒步"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "道教古观探访",
+      "山林步道徒步",
+      "避暑品茗观景"
+    ],
+    "transportNotes": "成都犀浦站乘城际铁路约40分钟直达青城山站，换乘景区观光车即达山门。",
+    "seasonNotes": "夏季苍翠清凉是成都周边经典避暑胜地，春秋薄雾缭绕更具仙山清幽意境。",
+    "source": {
+      "name": "维基百科：青城山",
+      "url": "https://zh.wikipedia.org/wiki/%E9%9D%92%E5%9F%8E%E5%B1%B1",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/mount-qingcheng-1.jpg",
+        "thumb": "assets/img/thumb/mount-qingcheng-1.jpg",
+        "alt": "四川青城山幽深翠绿林木与道观建筑",
+        "credit": "jetsun / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dujiangyan,_Chengdu,_Sichuan,_China_-_panoramio_-_jetsun_(6).jpg"
+      },
+      {
+        "src": "assets/img/full/mount-qingcheng-2.jpg",
+        "thumb": "assets/img/thumb/mount-qingcheng-2.jpg",
+        "alt": "青城山古木石阶与山间亭阁景观",
+        "credit": "jetsun / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dujiangyan,_Chengdu,_Sichuan,_China_-_panoramio_-_jetsun_(7).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "zhouzhuang",
+    "name": "周庄古镇",
+    "province": "江苏省",
+    "city": "苏州市",
+    "district": "昆山市",
+    "adcode": "320583",
+    "location": {
+      "lat": 31.1167,
+      "lng": 120.8489,
+      "coordSystem": "WGS-84"
+    },
+    "type": "rural",
+    "themes": [
+      "ancient-town",
+      "historic",
+      "photography"
+    ],
+    "summary": "四面环水的江南经典水乡古镇，井字形河道串联十四座明清古石桥，双桥、沈厅与摇橹船声勾勒水乡画卷。",
+    "highlights": [
+      "世德桥与永安桥相连的标志性双桥",
+      "明清江南大宅沈厅与张厅",
+      "清晨水巷摇橹船与夜色灯影"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "摇橹船游水巷",
+      "明清古宅参观",
+      "古镇清晨与夜景摄影"
+    ],
+    "transportNotes": "可从苏州站、昆山南站或上海虹桥乘旅游大巴及公交专线抵达周庄。",
+    "seasonNotes": "春秋烟雨温和最宜漫步，建议住一晚感受清晨游人稀少时的水乡静谧。",
+    "source": {
+      "name": "维基百科：周庄镇",
+      "url": "https://zh.wikipedia.org/wiki/%E5%91%A8%E5%BA%84%E9%95%87",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/zhouzhuang-1.jpg",
+        "thumb": "assets/img/thumb/zhouzhuang-1.jpg",
+        "alt": "江苏周庄古镇江南水乡河道与明清古石桥",
+        "credit": "Kristoffer Trolle / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boat_in_Zhouzhuang_%E5%91%A8%E5%BA%84_(%22Venice_of_China%22).jpg"
+      },
+      {
+        "src": "assets/img/full/zhouzhuang-2.jpg",
+        "thumb": "assets/img/thumb/zhouzhuang-2.jpg",
+        "alt": "周庄白墙黛瓦水巷与摇橹船风光",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zhouzhuang_-_55459387527.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "xitang",
+    "name": "西塘古镇",
+    "province": "浙江省",
+    "city": "嘉兴市",
+    "district": "嘉善县",
+    "adcode": "330421",
+    "location": {
+      "lat": 30.9436,
+      "lng": 120.8922,
+      "coordSystem": "WGS-84"
+    },
+    "type": "rural",
+    "themes": [
+      "ancient-town",
+      "photography",
+      "family"
+    ],
+    "summary": "以“桥多、弄多、廊棚多”著称的活态江南古镇，绵延千余米的临河烟雨长廊让人晴不打伞、雨不湿鞋。",
+    "highlights": [
+      "临水绵延的千米烟雨长廊",
+      "纵横交错的百余条明清古弄堂",
+      "送子来凤桥与永宁桥水乡倒影"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "烟雨长廊漫步",
+      "古弄堂探幽",
+      "水乡灯火夜游"
+    ],
+    "transportNotes": "乘高铁至嘉善南站，换乘K222路公交或打车约30分钟直达西塘景区。",
+    "seasonNotes": "春秋气候温润，小雨天在烟雨长廊下看水波涟漪尤为迷人。",
+    "source": {
+      "name": "维基百科：西塘镇",
+      "url": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%A1%98%E9%95%87",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/xitang-1.jpg",
+        "thumb": "assets/img/thumb/xitang-1.jpg",
+        "alt": "浙江西塘古镇临河烟雨长廊与水乡倒影",
+        "credit": "N509FZ / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CRH380D-1529@EAH_(20180101094515).jpg"
+      },
+      {
+        "src": "assets/img/full/xitang-2.jpg",
+        "thumb": "assets/img/thumb/xitang-2.jpg",
+        "alt": "西塘古桥河道与江南民居夜景",
+        "credit": "そらみみ / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_near_water_stage_of_Xitang_Town_at_dusk_1.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "qiandao-lake",
+    "name": "千岛湖",
+    "province": "浙江省",
+    "city": "杭州市",
+    "district": "淳安县",
+    "adcode": "330127",
+    "location": {
+      "lat": 29.6042,
+      "lng": 119.0419,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "family",
+      "photography"
+    ],
+    "summary": "因新安江水电站蓄水形成的千余座翠岛湖泊，水质清澈见底，梅峰岛俯瞰星罗棋布的绿岛群落与环湖绿道闻名。",
+    "highlights": [
+      "梅峰观岛俯瞰三百余座大小翠岛",
+      "全长百余公里的环湖骑行绿道",
+      "乘船穿行中心湖区与东南湖区"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 2,
+      "max": 3
+    },
+    "activities": [
+      "游船登岛观景",
+      "环湖绿道骑行",
+      "湖岸日落摄影"
+    ],
+    "transportNotes": "杭州东站乘杭黄高铁约1小时直达千岛湖站，出站换乘穿梭巴士至城区与码头。",
+    "seasonNotes": "春赏湖畔花海、夏享清凉水色、秋观红叶倒影，晴日登梅峰视野最佳。",
+    "source": {
+      "name": "维基百科：千岛湖",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%83%E5%B2%9B%E6%B9%96",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/qiandao-lake-1.jpg",
+        "thumb": "assets/img/thumb/qiandao-lake-1.jpg",
+        "alt": "杭州千岛湖星罗棋布的翠绿岛屿与碧蓝湖面",
+        "credit": "HCCB3947 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cruise_boats_docked_at_Qiandao_Lake_Tourism_Pier.jpg"
+      },
+      {
+        "src": "assets/img/full/qiandao-lake-2.jpg",
+        "thumb": "assets/img/thumb/qiandao-lake-2.jpg",
+        "alt": "千岛湖环湖山色与游船航道全景",
+        "credit": "JesseW900 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hai_Rui_Temple_at_Qiandao_Lake.JPG"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "sanqingshan",
+    "name": "三清山",
+    "province": "江西省",
+    "city": "上饶市",
+    "district": "玉山县",
+    "adcode": "361123",
+    "location": {
+      "lat": 28.9125,
+      "lng": 118.0658,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "nature",
+      "hiking",
+      "photography"
+    ],
+    "summary": "以奇绝花岗岩峰林与高空悬崖栈道闻名的世界自然遗产，巨蟒出山、东方女神峰与云海古松构成仙境奇观。",
+    "highlights": [
+      "巨蟒出山与东方女神标志性花岗岩峰柱",
+      "西海岸与阳光海岸高空悬崖栈道",
+      "玉京峰云海日出与高山杜鹃"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "高空悬崖栈道徒步",
+      "花岗岩奇峰摄影",
+      "山巅观云海日出"
+    ],
+    "transportNotes": "乘高铁至上饶站或玉山南站，转乘景区直通班车约1小时可达东部金沙或南部外双溪索道站。",
+    "seasonNotes": "5至6月高山杜鹃盛开，夏秋云海频繁且凉爽，雨后初晴最易见壮阔云瀑。",
+    "source": {
+      "name": "维基百科：三清山",
+      "url": "https://zh.wikipedia.org/wiki/%E4%B8%89%E6%B8%85%E5%B1%B1",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/sanqingshan-1.jpg",
+        "thumb": "assets/img/thumb/sanqingshan-1.jpg",
+        "alt": "江西三清山花岗岩奇峰与云雾松林景观",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:19190-SanQingShan_(45434925915).jpg"
+      },
+      {
+        "src": "assets/img/full/sanqingshan-2.jpg",
+        "thumb": "assets/img/thumb/sanqingshan-2.jpg",
+        "alt": "三清山高空栈道与群峰连绵风光",
+        "credit": "Zhangzhugang / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ilex_cornuta_in_Mount_Sanqing_20120708-01.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "tianmen-mountain",
+    "name": "天门山",
+    "province": "湖南省",
+    "city": "张家界市",
+    "district": "永定区",
+    "adcode": "430802",
+    "location": {
+      "lat": 29.0519,
+      "lng": 110.4792,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "nature",
+      "photography",
+      "hiking"
+    ],
+    "summary": "张家界海拔最高的喀斯特台地名山，以穿山而过的天然溶洞天门洞、超长高山客运索道与绝壁玻璃栈道著称。",
+    "highlights": [
+      "天然穿山巨洞天门洞与九百九十九级天梯",
+      "横跨城区与绝壁的高山客运索道",
+      "鬼谷栈道与悬崖玻璃栈道"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "乘高山索道观奇峰",
+      "绝壁栈道漫步",
+      "天门洞登梯瞻仰"
+    ],
+    "transportNotes": "索道下站位于张家界市区内，距张家界西高铁站与荷花机场均约15–25分钟车程。",
+    "seasonNotes": "四季皆有奇景：春夏云雾穿洞如仙境，秋高气爽，冬季山顶常现晶莹雾凇冰挂。",
+    "source": {
+      "name": "维基百科：天门山",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E9%97%A8%E5%B1%B1",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/tianmen-mountain-1.jpg",
+        "thumb": "assets/img/thumb/tianmen-mountain-1.jpg",
+        "alt": "张家界天门山天然穿山天门洞与云雾绝壁",
+        "credit": "Qa003qa003 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tianmen_Mountain_20180326_094808.jpg"
+      },
+      {
+        "src": "assets/img/full/tianmen-mountain-2.jpg",
+        "thumb": "assets/img/thumb/tianmen-mountain-2.jpg",
+        "alt": "天门山盘山公路与喀斯特高山风光",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tianmen_Mountain_38192-Zhangjiajie_(48757754852).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "shennongjia",
+    "name": "神农架",
+    "province": "湖北省",
+    "city": "神农架林区",
+    "district": "木鱼镇",
+    "adcode": "429021",
+    "location": {
+      "lat": 31.4667,
+      "lng": 110.3167,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "mountains",
+      "hiking",
+      "photography"
+    ],
+    "summary": "华中屋脊与世界自然遗产，完整保存亚热带原始森林、高山冷杉草甸与大九湖高山湿地，亦是金丝猴重要栖息地。",
+    "highlights": [
+      "海拔3106米华中第一峰神农顶与板壁岩",
+      "晨雾如画的大九湖高山湿地九连湖",
+      "原始冷杉林与川金丝猴生态保护区"
+    ],
+    "bestSeasons": [
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 2,
+      "max": 4
+    },
+    "activities": [
+      "高山原始森林徒步",
+      "大九湖晨雾摄影",
+      "避暑生态观光"
+    ],
+    "transportNotes": "可乘郑渝高铁至神农架站或兴山站，再转乘景区直通车前往木鱼镇与大九湖。",
+    "seasonNotes": "夏季气温清凉宜人，10月中下旬漫山彩林层林尽染；景区海拔跨度大需备保暖外套。",
+    "source": {
+      "name": "维基百科：神农架林区",
+      "url": "https://zh.wikipedia.org/wiki/%E7%A5%9E%E5%86%9C%E6%9E%B6%E6%9E%97%E5%8C%BA",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/shennongjia-1.jpg",
+        "thumb": "assets/img/thumb/shennongjia-1.jpg",
+        "alt": "湖北神农架高山原始森林与云雾山脊景观",
+        "credit": "Z Zzl / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shennongjia,_Hubei,_China_-_panoramio_(1).jpg"
+      },
+      {
+        "src": "assets/img/full/shennongjia-2.jpg",
+        "thumb": "assets/img/thumb/shennongjia-2.jpg",
+        "alt": "神农架大九湖高山湿地与青山倒影",
+        "credit": "Z Zzl / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shennongjia,_Hubei,_China_-_panoramio_(12).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "kaiping-diaolou",
+    "name": "开平碉楼与村落",
+    "province": "广东省",
+    "city": "江门市",
+    "district": "开平市",
+    "adcode": "440783",
+    "location": {
+      "lat": 22.3692,
+      "lng": 112.5675,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "ancient-town",
+      "photography"
+    ],
+    "summary": "广东唯一的世界文化遗产，明清至民国时期侨乡兴建的中西合璧多层防卫塔楼群，与岭南稻田水塘相映成趣。",
+    "highlights": [
+      "自力村稻田间错落矗立的铭石楼群",
+      "立园中西融合侨乡私家园林",
+      "赤坎古镇骑楼街区与马降龙竹林碉楼"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "碉楼建筑群探访",
+      "岭南稻田田园摄影",
+      "侨乡历史文化游览"
+    ],
+    "transportNotes": "广州南站乘深湛铁路约1小时至开平南站，出站打车或包车游览各村落最为方便。",
+    "seasonNotes": "春耕插秧与秋季稻浪金黄时节最为出片，冬季温暖晴朗适合慢游。",
+    "source": {
+      "name": "维基百科：开平碉楼与村落",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BC%80%E5%B9%B3%E7%A2%89%E6%A5%BC%E4%B8%8E%E6%9D%91%E8%90%BD",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/kaiping-diaolou-1.jpg",
+        "thumb": "assets/img/thumb/kaiping-diaolou-1.jpg",
+        "alt": "广东开平自力村田野间的中西合璧碉楼群",
+        "credit": "Kevin Poh from Petaling Jaya, Malaysia / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaiping_Diaolou_(3548696583).jpg"
+      },
+      {
+        "src": "assets/img/full/kaiping-diaolou-2.jpg",
+        "thumb": "assets/img/thumb/kaiping-diaolou-2.jpg",
+        "alt": "开平碉楼建筑细节与岭南乡村风光",
+        "credit": "DragonSamYU / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaiping_Diaolou_Castles_in_Zili_Village_-_20181028-2.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "fujian-tulou",
+    "name": "福建土楼（南靖·永定）",
+    "province": "福建省",
+    "city": "漳州市",
+    "district": "南靖县",
+    "adcode": "350627",
+    "location": {
+      "lat": 24.5872,
+      "lng": 117.0586,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "ancient-town",
+      "family",
+      "photography"
+    ],
+    "summary": "闽西山谷间以生土夯筑而成的巨型聚族民居世界文化遗产，田螺坑“四菜一汤”圆方楼群与云水谣古道蜚声海内外。",
+    "highlights": [
+      "田螺坑四圆一方依山错落的土楼群",
+      "“土楼之王”承启楼与裕昌楼东倒西歪奇观",
+      "云水谣千年古榕与鹅卵石溪畔古道"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "客家土楼建筑参观",
+      "山谷观景台全景摄影",
+      "云水谣古道漫步"
+    ],
+    "transportNotes": "可乘动车至南靖站或龙岩站，再转乘景区专线车或从厦门包车约2.5小时抵达。",
+    "seasonNotes": "秋冬与春季少雨温和、山谷视野通透，非常适合感受闽西客家慢生活。",
+    "source": {
+      "name": "维基百科：福建土楼",
+      "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E5%BB%BA%E5%9C%9F%E6%A5%BC",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/fujian-tulou-1.jpg",
+        "thumb": "assets/img/thumb/fujian-tulou-1.jpg",
+        "alt": "福建南靖田螺坑依山而建的圆方形土楼群全景",
+        "credit": "Gisling / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lamda_insertion_techique_of_Fujian_Tulou.JPG"
+      },
+      {
+        "src": "assets/img/full/fujian-tulou-2.jpg",
+        "thumb": "assets/img/thumb/fujian-tulou-2.jpg",
+        "alt": "福建客家圆形夯土民居内部院落景观",
+        "credit": "Bob Clemintime / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tulou_birds_eye_view_fujian_china.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "maijishan-grottoes",
+    "name": "麦积山石窟",
+    "province": "甘肃省",
+    "city": "天水市",
+    "district": "麦积区",
+    "adcode": "620503",
+    "location": {
+      "lat": 34.3508,
+      "lng": 106.0028,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "mountains",
+      "photography"
+    ],
+    "summary": "中国四大石窟之一与丝绸之路世界遗产，开凿于形似农家麦垛的孤峰峭壁之上，以精美北朝泥塑与凌空栈道著称。",
+    "highlights": [
+      "高悬丹霞绝壁的层叠凌空木栈道",
+      "以“东方微笑”著称的北朝至宋代泥塑群",
+      "秦岭西端林木苍翠的“麦积烟雨”山景"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "峭壁栈道石窟参观",
+      "古代泥塑艺术欣赏",
+      "秦岭森林山景摄影"
+    ],
+    "transportNotes": "乘宝兰高铁至天水南站，换乘34路旅游公交或打车约45分钟直达景区。",
+    "seasonNotes": "夏秋山林清凉、细雨初歇时云雾缠绕孤峰最见“麦积烟雨”古景。",
+    "source": {
+      "name": "维基百科：麦积山石窟",
+      "url": "https://zh.wikipedia.org/wiki/%E9%BA%A6%E7%A7%AF%E5%B1%B1%E7%9F%B3%E7%AA%9F",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/maijishan-grottoes-1.jpg",
+        "thumb": "assets/img/thumb/maijishan-grottoes-1.jpg",
+        "alt": "甘肃天水麦积山孤峰绝壁上的石窟与凌空栈道",
+        "credit": "颐园居 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maijishan_Grottoes,_Tianshui_20260929.jpg"
+      },
+      {
+        "src": "assets/img/full/maijishan-grottoes-2.jpg",
+        "thumb": "assets/img/thumb/maijishan-grottoes-2.jpg",
+        "alt": "麦积山石窟峭壁巨佛造像与苍翠山林",
+        "credit": "Shizhao / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maijishan_Grottoes_1.JPG"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "giant-wild-goose-pagoda",
+    "name": "大雁塔",
+    "province": "陕西省",
+    "city": "西安市",
+    "district": "雁塔区",
+    "adcode": "610113",
+    "location": {
+      "lat": 34.2186,
+      "lng": 108.9642,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "唐永徽三年为保存玄奘自天竺带回的佛经佛像而建的七层楼阁式砖塔，是古都长安最具标志性的盛唐地标。",
+    "highlights": [
+      "巍峨古朴的七层方形楼阁式唐代砖塔",
+      "大慈恩寺古院落与玄奘三藏院",
+      "南北广场与大唐不夜城盛唐文化街区"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "登塔远眺长安城景",
+      "大慈恩寺历史巡礼",
+      "傍晚广场与夜景漫步"
+    ],
+    "transportNotes": "西安地铁3号线、4号线大雁塔站出站即达，可与陕西历史博物馆同日游览。",
+    "seasonNotes": "春秋气候干爽舒适，黄昏日落至华灯初上时段拍摄古塔剪影与灯火最为迷人。",
+    "source": {
+      "name": "维基百科：大雁塔",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E9%9B%81%E5%A1%94",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/giant-wild-goose-pagoda-1.jpg",
+        "thumb": "assets/img/thumb/giant-wild-goose-pagoda-1.jpg",
+        "alt": "陕西西安大慈恩寺七层唐代大雁塔古建",
+        "credit": "Fabio Achilli from Milano, Italy / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda,_Xian,_China_(9739005827).jpg"
+      },
+      {
+        "src": "assets/img/full/giant-wild-goose-pagoda-2.jpg",
+        "thumb": "assets/img/thumb/giant-wild-goose-pagoda-2.jpg",
+        "alt": "大雁塔广场与蓝天映衬下的盛唐砖塔全景",
+        "credit": "Fabio Achilli from Milano, Italy / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda,_Xian,_China_(9739005849).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "potatso-national-park",
+    "name": "香格里拉普达措",
+    "province": "云南省",
+    "city": "迪庆藏族自治州",
+    "district": "香格里拉市",
+    "adcode": "533401",
+    "location": {
+      "lat": 27.8286,
+      "lng": 99.9508,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "mountains",
+      "hiking",
+      "photography"
+    ],
+    "summary": "横断山脉腹地的高原生态湿地与原始森林公园，属都湖碧波映冷杉、高山牧场牦牛悠然，宛如世外桃源。",
+    "highlights": [
+      "属都湖环湖木栈道与倒映松林的晨雾",
+      "高山亚高山原始云杉与冷杉林带",
+      "春夏杜鹃花海与秋季金色草甸彩林"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "高原湖泊木栈道徒步",
+      "原始森林生态摄影",
+      "高原牧场自然观察"
+    ],
+    "transportNotes": "距香格里拉市区约22公里，可乘景区专线巴士或包车约40分钟抵达。",
+    "seasonNotes": "5至6月杜鹃盛放，9至10月层林尽染；海拔约3600米以上，徒步需放慢节奏并注意防风防晒。",
+    "source": {
+      "name": "维基百科：普达措国家公园",
+      "url": "https://zh.wikipedia.org/wiki/%E6%99%AE%E8%BE%BE%E6%8E%AA%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/potatso-national-park-1.jpg",
+        "thumb": "assets/img/thumb/potatso-national-park-1.jpg",
+        "alt": "云南香格里拉普达措属都湖高原碧水与冷杉林",
+        "credit": "Jason Zhang / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Domestic_yak_in_Pudacuo_National_Park.jpg"
+      },
+      {
+        "src": "assets/img/full/potatso-national-park-2.jpg",
+        "thumb": "assets/img/thumb/potatso-national-park-2.jpg",
+        "alt": "普达措高原草甸湿地与木栈道自然风光",
+        "credit": "Asaikana / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meadow_in_Pudacuo.JPG"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "nalati-grassland",
+    "name": "那拉提草原",
+    "province": "新疆维吾尔自治区",
+    "city": "伊犁哈萨克自治州",
+    "district": "新源县",
+    "adcode": "654025",
+    "location": {
+      "lat": 43.2528,
+      "lng": 84.0167,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "grassland-desert",
+      "nature",
+      "mountains",
+      "photography"
+    ],
+    "summary": "天山北麓伊犁河谷深处的世界著名河谷与空中草原，雪岭云杉、蜿蜒溪流、野花草甸与哈萨克毡房共同绘就塞外江南。",
+    "highlights": [
+      "海拔两千余米的空中草原与天山雪峰",
+      "河谷草原蜿蜒溪流与成群牛羊骏马",
+      "雪岭云杉森林与盘龙谷道生态风光"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "空中草原自驾或观光车漫游",
+      "天山雪岭草原摄影",
+      "体验草原骑马与民俗风情"
+    ],
+    "transportNotes": "可飞抵伊宁或那拉提机场，或沿独库公路、伊犁环线自驾抵达那拉提镇游客中心。",
+    "seasonNotes": "5月底至8月草色最翠绿、山花烂漫，9月秋草金黄与初雪同框；早晚温差大需备冲锋衣。",
+    "source": {
+      "name": "维基百科：那拉提草原",
+      "url": "https://zh.wikipedia.org/wiki/%E9%82%A3%E6%8B%89%E6%8F%90%E8%8D%89%E5%8E%9F",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/nalati-grassland-1.jpg",
+        "thumb": "assets/img/thumb/nalati-grassland-1.jpg",
+        "alt": "新疆伊犁那拉提空中草原与天山雪峰云杉景观",
+        "credit": "Yoshi Canopus / Wikimedia Commons（本站已缩放）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nalati_Grassland_1.jpg"
+      },
+      {
+        "src": "assets/img/full/nalati-grassland-2.jpg",
+        "thumb": "assets/img/thumb/nalati-grassland-2.jpg",
+        "alt": "那拉提河谷草原牧群与蜿蜒山川风光",
+        "credit": "Yoshi Canopus / Wikimedia Commons（本站已缩放）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nalati_Grassland_2.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-13",
+    "id": "penglai-pavilion",
+    "name": "蓬莱阁",
+    "province": "山东省",
+    "city": "烟台市",
+    "district": "蓬莱区",
+    "adcode": "370614",
+    "location": {
+      "lat": 37.8236,
+      "lng": 120.7519,
+      "coordSystem": "WGS-84"
+    },
+    "type": "coastal",
+    "themes": [
+      "coastal",
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "矗立丹崖山巅濒临黄渤海交界处的中国四大名楼之一，以“八仙过海”神话传说、古水城遗址与海市蜃楼奇观闻名。",
+    "highlights": [
+      "丹崖绝壁上的宋代始建主阁与古建群",
+      "登阁远眺黄渤海分界与长山列岛",
+      "明代戚继光练兵的蓬莱古水城遗址"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "丹崖古阁登高望海",
+      "古水城历史遗迹漫步",
+      "海岸礁石与落日摄影"
+    ],
+    "transportNotes": "乘高铁至蓬莱站，出站乘公交或打车约15分钟即可抵达蓬莱阁景区。",
+    "seasonNotes": "夏秋海风清爽、海水湛蓝，非常适合与长岛或烟台海岸线串联安排。",
+    "source": {
+      "name": "维基百科：蓬莱阁",
+      "url": "https://zh.wikipedia.org/wiki/%E8%93%AC%E8%8E%B1%E9%98%81",
+      "retrievedAt": "2026-12-13"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/penglai-pavilion-1.jpg",
+        "thumb": "assets/img/thumb/penglai-pavilion-1.jpg",
+        "alt": "山东烟台丹崖山巅濒临大海的蓬莱阁古建筑群",
+        "credit": "Benlisquare / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canon_EOS_70D_on_wall_at_Penglai_Pavilion.jpg"
+      },
+      {
+        "src": "assets/img/full/penglai-pavilion-2.jpg",
+        "thumb": "assets/img/thumb/penglai-pavilion-2.jpg",
+        "alt": "蓬莱阁海滨悬崖与黄渤海碧波远景",
+        "credit": "Chrishcn / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PenglaiPavilion.jpg"
+      }
+    ]
+  }
+]
