@@ -1203,3 +1203,14 @@ html,body{overflow-x:clip}
 .passport-track span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#D4A037,var(--brand));transition:width .35s ease}
 .detail-visit-btn[aria-pressed="true"]{border-color:#D4A037;background:rgba(212,160,55,.15);color:#9A6E12;font-weight:700}
 [data-theme="dark"] .detail-visit-btn[aria-pressed="true"]{border-color:#E5B952;background:rgba(229,185,82,.18);color:#F3CF76}
+
+/* B28 收藏与旅行护照双标签 + 备份工具 + 省份徽章 */
+.passport-tools{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.passport-tools .passport-link{margin-left:4px}
+.passport-tool-btn{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink-soft);font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:border-color var(--t-fast),color var(--t-fast)}
+.passport-tool-btn:hover{border-color:var(--brand);color:var(--brand)}
+.fav-tabs{display:flex;gap:8px;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.fav-tab{min-height:38px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-soft);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:all var(--t-fast)}
+.fav-tab:hover{border-color:var(--brand);color:var(--brand)}
+.fav-tab.active{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.passport-provs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 18px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}

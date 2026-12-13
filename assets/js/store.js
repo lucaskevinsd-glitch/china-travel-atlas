@@ -118,6 +118,37 @@
       try { localStorage.setItem('cta.visited.v1', JSON.stringify(list)); } catch (e) {}
       return list.indexOf(id) !== -1;
     },
+    /* B28：个人旅行数据一键导出/导入备份（收藏、已去过足迹、已保存方案，合并去重不覆盖有效数据）。 */
+    exportUserData() {
+      return {
+        schema: 'cta.backup.v1',
+        exportedAt: new Date().toISOString(),
+        favorites: this.getFavorites(),
+        visited: this.getVisited(),
+        savedPlans: this.getSavedPlans(),
+      };
+    },
+    importUserData(payload) {
+      try {
+        const obj = typeof payload === 'string' ? JSON.parse(payload) : payload;
+        if (!obj || typeof obj !== 'object' || obj.schema !== 'cta.backup.v1') return { ok: false, error: 'INVALID_BACKUP' };
+        const favIn = Array.isArray(obj.favorites) ? obj.favorites.filter(x => typeof x === 'string' && x) : [];
+        const visIn = Array.isArray(obj.visited) ? obj.visited.filter(x => typeof x === 'string' && x) : [];
+        const plansIn = Array.isArray(obj.savedPlans) ? obj.savedPlans.filter(x => x && x.id && x.plan && x.plan.ok) : [];
+        const mergedFav = Array.from(new Set(state.favorites.concat(favIn)));
+        state.favorites = mergedFav;
+        save();
+        const mergedVis = Array.from(new Set(this.getVisited().concat(visIn)));
+        try { localStorage.setItem('cta.visited.v1', JSON.stringify(mergedVis)); } catch (e) {}
+        if (plansIn.length) {
+          const curPlans = this.getSavedPlans();
+          const byId = new Map(curPlans.map(p => [p.id, p]));
+          plansIn.forEach(p => { if (!byId.has(p.id)) byId.set(p.id, p); });
+          try { localStorage.setItem('cta.savedPlans.v1', JSON.stringify(Array.from(byId.values()).slice(0, 8))); } catch (e) {}
+        }
+        return { ok: true, favorites: mergedFav.length, visited: mergedVis.length, savedPlans: this.getSavedPlans().length };
+      } catch (e) { return { ok: false, error: 'PARSE_ERROR' }; }
+    },
     _resetForTest() { state = emptyState(); save(); },
   };
 })();

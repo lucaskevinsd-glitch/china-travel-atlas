@@ -54,3 +54,31 @@ test('B27 旅行护照已去过 API：切换持久化、不污染收藏、存储
   assert.deepEqual(Array.from(brokenStore.getVisited()), []);
   assert.equal(brokenStore.toggleVisited('huangshan'), true);
 });
+
+test('B28 个人旅行数据导出/导入备份：合并去重且拦截非法格式', () => {
+  const mem = new Map();
+  const mockLs = {
+    getItem: k => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: k => mem.delete(k),
+  };
+  const store = loadStore(mockLs);
+  store.toggleFavorite('west-lake-hangzhou');
+  store.toggleVisited('huangshan');
+  const exported = store.exportUserData();
+  assert.equal(exported.schema, 'cta.backup.v1');
+  assert.deepEqual(Array.from(exported.favorites), ['west-lake-hangzhou']);
+  assert.deepEqual(Array.from(exported.visited), ['huangshan']);
+
+  const resMerge = store.importUserData(JSON.stringify({
+    schema: 'cta.backup.v1',
+    favorites: ['west-lake-hangzhou', 'jiuzhaigou'],
+    visited: ['temple-of-heaven'],
+    savedPlans: [],
+  }));
+  assert.equal(resMerge.ok, true);
+  assert.equal(resMerge.favorites, 2);
+  assert.equal(resMerge.visited, 2);
+  assert.equal(store.importUserData('not-json').ok, false);
+  assert.equal(store.importUserData({ schema: 'wrong' }).ok, false);
+});
