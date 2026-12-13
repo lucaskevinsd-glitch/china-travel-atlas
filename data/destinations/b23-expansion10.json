@@ -510,20 +510,20 @@
     },
     "images": [
       {
-        "src": "assets/img/full/yamdrok-lake-1.jpg",
-        "thumb": "assets/img/thumb/yamdrok-lake-1.jpg",
-        "alt": "西藏羊卓雍措高原松石蓝湖面与连绵山脉",
-        "credit": "Dennis G. Jarvis / Wikimedia Commons（本站已缩放）",
-        "license": "CC BY-SA 3.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bos_grunniens_at_Yundrok_Yumtso_Lake.jpg"
-      },
-      {
         "src": "assets/img/full/yamdrok-lake-2.jpg",
         "thumb": "assets/img/thumb/yamdrok-lake-2.jpg",
         "alt": "岗巴拉山口俯瞰蜿蜒的羊卓雍措湖湾",
         "credit": "Luca Galuzzi (Lucag) / Wikimedia Commons（本站已缩放）",
         "license": "CC BY-SA 2.5",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:IMG_1565_Yamdrok_Tso.jpg"
+      },
+      {
+        "src": "assets/img/full/yamdrok-lake-1.jpg",
+        "thumb": "assets/img/thumb/yamdrok-lake-1.jpg",
+        "alt": "西藏羊卓雍措高原松石蓝湖面与连绵山脉",
+        "credit": "Dennis G. Jarvis / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bos_grunniens_at_Yundrok_Yumtso_Lake.jpg"
       }
     ]
   },

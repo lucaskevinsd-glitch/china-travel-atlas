@@ -1166,3 +1166,15 @@ h1,.sec-title,.disc-mod-head h3,.info-sec h3,.credits-page h1,.map-preview-body 
 .map-nearby-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .map-nearby-head h4{margin:0}
 .map-nearby-head .rec-nearby-cta{margin-left:0}
+
+/* B25 移动端防溢出精修（390px 零横向滚动，底部 5 标签完整呈现） */
+html,body{overflow-x:clip}
+.filter-form>label{min-width:0;max-width:100%}
+.filter-form input,.filter-form select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.map-canvas-card,.map-preview-panel,.map-controls{min-width:0;max-width:100%}
+@media (max-width:640px){
+  .map-controls>label{flex:1 1 100%;width:100%}
+  .map-full-svg{min-height:240px}
+  .bottom-tabs{width:100%;max-width:100vw}
+  .bottom-tabs a{padding:6px 2px;font-size:11px;min-width:0}
+}
