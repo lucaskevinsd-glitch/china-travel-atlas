@@ -1214,3 +1214,20 @@ html,body{overflow-x:clip}
 .fav-tab:hover{border-color:var(--brand);color:var(--brand)}
 .fav-tab.active{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .passport-provs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 18px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+
+/* B29 详情页杂志级上一站/下一站翻页 + 版权页即时检索条 */
+.detail-pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:36px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+.detail-pager-card{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm);transition:transform var(--t-fast),border-color var(--t-fast),box-shadow var(--t-fast)}
+.detail-pager-card:hover{transform:translateY(-2px);border-color:var(--brand);box-shadow:var(--shadow-md)}
+.detail-pager-card.is-next{justify-content:flex-end;text-align:right}
+.detail-pager-card img{width:88px;height:64px;border-radius:10px;object-fit:cover;flex:none;background:#E7E2D4}
+.detail-pager-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.detail-pager-txt strong{font-family:var(--font-display);font-size:18px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail-pager-txt span:last-child{font-size:13px;color:var(--muted)}
+.credits-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.credits-filter input{flex:1 1 280px;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.credits-filter input:focus{outline:none;border-color:var(--brand)}
+@media (max-width:640px){
+  .detail-pager{grid-template-columns:1fr}
+  .detail-pager-card.is-next{flex-direction:row-reverse;justify-content:flex-start;text-align:left}
+}

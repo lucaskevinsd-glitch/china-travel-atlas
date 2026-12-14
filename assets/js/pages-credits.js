@@ -29,7 +29,10 @@
       '<span>已收录目的地 <strong>' + dests.length + '</strong> 处</span>' +
       '<span>目的地实拍图 <strong>' + destImgTotal + '</strong> 张</span>' +
       (heroList.length ? '<span>首页轮播图 <strong>' + heroList.length + '</strong> 张</span>' : '') +
-      '</div>';
+      '</div>' +
+      '<div class="credits-filter"><label class="sr-only" for="credits-search">搜索摄影版权</label>' +
+      '<input type="search" id="credits-search" placeholder="按目的地、省份、摄影师或 CC 协议筛选（如 黄山、CC BY 4.0）…" autocomplete="off">' +
+      '<span class="muted" id="credits-match-cnt">显示全部 ' + dests.length + ' 处</span></div>';
     /* B1：首页轮播图（data/heroes.json，独立于目的地相册） */
     if (heroList.length) {
       html += '<section class="credit-dest" id="cd-heroes" aria-label="首页轮播图片版权">' +
@@ -70,6 +73,21 @@
     }
     html += '</div>';
     el.innerHTML = html;
+    const searchInput = el.querySelector('#credits-search');
+    const matchCnt = el.querySelector('#credits-match-cnt');
+    if (searchInput) {
+      const secs = Array.from(el.querySelectorAll('.credit-dest'));
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        let vis = 0;
+        secs.forEach(s => {
+          const hit = !q || s.textContent.toLowerCase().indexOf(q) !== -1;
+          s.hidden = !hit;
+          if (hit) vis++;
+        });
+        if (matchCnt) matchCnt.textContent = q ? '匹配 ' + vis + ' 个分区' : '显示全部 ' + dests.length + ' 处';
+      });
+    }
     /* 深链定位：dest 分区滚动 + 高亮；img 行进一步高亮 */
     try {
       const destId = params && params.dest;

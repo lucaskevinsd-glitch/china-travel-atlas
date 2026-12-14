@@ -128,6 +128,7 @@
       '<div class="rec-module" data-rec-similar hidden><h4>相似旅行体验</h4><p class="rec-intro">与这里有相似的主题与旅行体验</p><div class="card-grid"></div></div>' +
       '<div class="rec-module" data-rec-extended hidden><h4>延伸探索</h4><p class="rec-intro">同一地区或同一主题的下一步探索</p><div class="card-grid"></div></div>' +
       '</section>' +
+      '<nav class="detail-pager" id="detail-pager" aria-label="图鉴翻页导航" hidden></nav>' +
       '</article>';
 
     const progressFill = el.querySelector('#detail-read-progress span');
@@ -197,6 +198,23 @@
           parts.push(d.province);
           if (d.city && d.city !== d.province) parts.push(d.city);
           eyebrow.textContent = parts.join(' · ');
+        }
+        /* B29：图鉴杂志级「上一站 / 下一站」底部翻页卡片（全站 100 处循环翻阅） */
+        const pagerEl = el.querySelector('#detail-pager');
+        if (pagerEl && pos >= 0 && index.length > 1) {
+          const prevIdx = (pos - 1 + index.length) % index.length;
+          const nextIdx = (pos + 1) % index.length;
+          const prevD = index[prevIdx], nextD = index[nextIdx];
+          pagerEl.innerHTML =
+            '<a class="detail-pager-card is-prev" href="#/dest/' + encodeURIComponent(prevD.id) + '">' +
+            '<img src="' + esc(prevD.coverThumb || prevD.coverFull || '') + '" alt="" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+            '<div class="detail-pager-txt"><span class="kicker">← 上一站 · No.' + String(prevIdx + 1).padStart(2, '0') + '</span>' +
+            '<strong>' + esc(prevD.name) + '</strong><span>' + esc(prevD.province) + (prevD.city && prevD.city !== prevD.province ? ' · ' + esc(prevD.city) : '') + '</span></div></a>' +
+            '<a class="detail-pager-card is-next" href="#/dest/' + encodeURIComponent(nextD.id) + '">' +
+            '<div class="detail-pager-txt"><span class="kicker">下一站 · No.' + String(nextIdx + 1).padStart(2, '0') + ' →</span>' +
+            '<strong>' + esc(nextD.name) + '</strong><span>' + esc(nextD.province) + (nextD.city && nextD.city !== nextD.province ? ' · ' + esc(nextD.city) : '') + '</span></div>' +
+            '<img src="' + esc(nextD.coverThumb || nextD.coverFull || '') + '" alt="" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')"></a>';
+          pagerEl.hidden = false;
         }
         if (!CTA.recommendations || typeof CTA.recommendations.getRecommendations !== 'function') return;
         const rec = CTA.recommendations.getRecommendations(index, d.id, CTA.plannerGeo, { themes: CTA.themeLabels, types: CTA.typeLabels });
