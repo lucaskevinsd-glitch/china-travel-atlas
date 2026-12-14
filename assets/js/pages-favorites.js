@@ -69,6 +69,7 @@
         '<strong>中国旅行护照</strong>' +
         '<span>已点亮 <b>' + visList.length + '</b> / ' + index.length + ' 处 · 覆盖 <b>' + visProvs.length + '</b> / ' + totalProvs + ' 省（' + pct + '%）</span>' +
         '<div class="passport-tools">' +
+        '<button type="button" class="passport-tool-btn passport-poster-btn" data-backup="poster">生成足迹海报 (.png)</button>' +
         '<button type="button" class="passport-tool-btn" data-backup="export">导出备份</button>' +
         '<label class="passport-tool-btn" tabindex="0">导入备份<input type="file" id="cta-import-file" accept=".json,application/json" hidden></label>' +
         '<a class="passport-link" href="#/map">在地图上点亮 →</a></div></div>' +
@@ -154,7 +155,87 @@
       renderAll();
     });
 
+    /* B30：零依赖 HTML5 Canvas 中国旅行护照分享海报（1200x800 高清羊皮纸质感 PNG，实时绘制真实 WGS-84 陆地轮廓与百景金色足迹） */
+    function exportPassportPosterPng() {
+      const visSet = new Set((CTA.store && CTA.store.getVisited) ? CTA.store.getVisited() : []);
+      const favCount = CTA.store ? CTA.store.getFavorites().length : 0;
+      const visList = index.filter(d => visSet.has(d.id));
+      const visProvs = Array.from(new Set(visList.map(d => d.province)));
+      const totalProvs = new Set(index.map(d => d.province)).size;
+      const pct = index.length ? Math.round((visList.length / index.length) * 100) : 0;
+
+      const c = document.createElement('canvas');
+      c.width = 1200; c.height = 800;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#F7F3EA';
+      ctx.fillRect(0, 0, 1200, 800);
+      ctx.strokeStyle = '#DDD5C4';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(28, 28, 1144, 744);
+
+      ctx.fillStyle = '#9C5622';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText('CHINA TRAVEL ATLAS · 中国旅行护照', 64, 82);
+      ctx.fillStyle = '#1E2A26';
+      ctx.font = 'bold 42px Georgia, serif';
+      ctx.fillText('我的中国百景旅行足迹', 64, 134);
+      ctx.fillStyle = '#4B5B54';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('已点亮 ' + visList.length + ' / ' + index.length + ' 处目的地 · 覆盖 ' + visProvs.length + ' / ' + totalProvs + ' 个省级地区（' + pct + '%）· 心愿收藏 ' + favCount + ' 处', 64, 174);
+
+      const proj = (lat, lng) => ({
+        x: 110 + ((lng - 73) / (135 - 73)) * 960,
+        y: 650 - ((lat - 18) / (54 - 18)) * 430,
+      });
+      if (CTA.chinaPolys) {
+        const drawPoly = pts => {
+          ctx.beginPath();
+          pts.forEach((pt, idx) => {
+            const p = proj(pt[0], pt[1]);
+            if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+          });
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        };
+        ctx.fillStyle = 'rgba(31, 92, 77, 0.08)';
+        ctx.strokeStyle = 'rgba(31, 92, 77, 0.35)';
+        ctx.lineWidth = 2;
+        drawPoly(CTA.chinaPolys.mainland);
+        drawPoly(CTA.chinaPolys.hainan);
+      }
+      index.forEach(d => {
+        if (!d.location || typeof d.location.lat !== 'number') return;
+        const p = proj(d.location.lat, d.location.lng);
+        const on = visSet.has(d.id);
+        if (on) {
+          ctx.beginPath(); ctx.arc(p.x, p.y, 12, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(212, 160, 55, 0.28)'; ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(p.x, p.y, on ? 6.5 : 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = on ? '#D4A037' : '#B5BEB9'; ctx.fill();
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.6; ctx.stroke();
+      });
+
+      ctx.fillStyle = '#4B5B54';
+      ctx.font = '15px sans-serif';
+      const provText = visProvs.length ? '已点亮省份：' + visProvs.slice(0, 12).join(' · ') + (visProvs.length > 12 ? ' 等' : '') : '尚未点亮足迹，欢迎在图鉴地图上开启你的中国旅程';
+      ctx.fillText(provText, 64, 712);
+      ctx.fillStyle = '#1F5C4D';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('中国旅行图鉴 China Travel Atlas · ' + new Date().toISOString().slice(0, 10), 64, 744);
+
+      const a = document.createElement('a');
+      a.href = c.toDataURL('image/png');
+      a.download = 'china-travel-passport-' + new Date().toISOString().slice(0, 10) + '.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      CTA.ui.toast('已生成高清中国旅行护照海报 (.png)');
+    }
+
     passportEl.addEventListener('click', e => {
+      if (e.target.closest('[data-backup="poster"]')) {
+        try { exportPassportPosterPng(); } catch (err) { CTA.ui.toast('生成海报失败'); }
+        return;
+      }
       const exp = e.target.closest('[data-backup="export"]');
       if (!exp || !CTA.store || typeof CTA.store.exportUserData !== 'function') return;
       try {

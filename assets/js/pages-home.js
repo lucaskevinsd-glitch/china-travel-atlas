@@ -301,6 +301,22 @@
           ).join('') + '</div></div></section>';
       }
 
+      /* —— B30：首页中国旅行护照进度条（实时显示已点亮百景足迹，一键进入探索地图或足迹护照） —— */
+      const visIds = (CTA.store && typeof CTA.store.getVisited === 'function') ? CTA.store.getVisited() : [];
+      const visDests = index.filter(d => visIds.indexOf(d.id) !== -1);
+      const visProvCnt = new Set(visDests.map(d => d.province)).size;
+      const totalProvCnt = Object.keys(byProv).length;
+      const visPct = index.length ? Math.round((visDests.length / index.length) * 100) : 0;
+      html += '<section class="home-band home-passport-band" aria-label="我的中国旅行护照"><div class="wrap">' +
+        '<div class="home-passport-card">' +
+        '<div class="home-passport-left"><p class="kicker">CHINA TRAVEL PASSPORT · 百景旅行护照</p>' +
+        '<h2 class="sec-title">已点亮 ' + visDests.length + ' / ' + index.length + ' 处中国风景</h2>' +
+        '<p class="sec-sub">覆盖 ' + visProvCnt + ' / ' + totalProvCnt + ' 个省级地区（' + visPct + '%）· 在地图或详情页点击「标记去过」即可用金色坐标点亮足迹，并支持生成分享海报。</p>' +
+        '<div class="passport-track home-passport-track" aria-hidden="true"><span style="width:' + visPct + '%"></span></div></div>' +
+        '<div class="home-passport-acts"><a class="btn" href="#/map">点亮我的中国地图 →</a>' +
+        '<a class="btn-ghost" href="#/favorites?tab=visited">查看旅行护照与海报</a></div>' +
+        '</div></div></section>';
+
       /* —— 第七屏：交互式中国坐标星图 + 七大地理区域可视化省份探索（学习 Japan.travel 地图联动模式） —— */
       const provToRegion = {};
       REGIONS.forEach(r => { r.provs.forEach(p => { provToRegion[p] = r.id; }); });

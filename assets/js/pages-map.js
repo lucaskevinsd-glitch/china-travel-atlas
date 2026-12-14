@@ -29,6 +29,7 @@
   function polyPath(pts, proj) {
     return 'M' + pts.map(p => { const c = proj(p[0], p[1]); return c.x + ',' + c.y; }).join(' L') + ' Z';
   }
+  CTA.chinaPolys = { mainland: CHINA_POLY, hainan: HAINAN_POLY };
   CTA.chinaSilhouetteSvg = function (proj) {
     return '<path class="china-silhouette" d="' + polyPath(CHINA_POLY, proj) + ' ' + polyPath(HAINAN_POLY, proj) + '"/>';
   };

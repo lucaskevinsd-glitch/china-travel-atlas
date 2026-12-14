@@ -1231,3 +1231,14 @@ html,body{overflow-x:clip}
   .detail-pager{grid-template-columns:1fr}
   .detail-pager-card.is-next{flex-direction:row-reverse;justify-content:flex-start;text-align:left}
 }
+
+/* B30 首页中国旅行护照卡 + 海报按钮 */
+.home-passport-card{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px 28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,var(--surface) 0%,var(--surface-2) 100%);box-shadow:var(--shadow-sm)}
+.home-passport-left{flex:1 1 360px;min-width:0}
+.home-passport-left .sec-title{margin:4px 0 6px}
+.home-passport-track{margin-top:14px;max-width:460px}
+.home-passport-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.home-passport-acts .btn-ghost{display:inline-flex;align-items:center;text-decoration:none}
+.passport-poster-btn{border-color:#D4A037;color:#9A6E12;background:rgba(212,160,55,.12)}
+.passport-poster-btn:hover{background:rgba(212,160,55,.22);border-color:#B8861B;color:#7C570A}
+[data-theme="dark"] .passport-poster-btn{border-color:#E5B952;color:#F3CF76;background:rgba(229,185,82,.16)}
