@@ -6,13 +6,16 @@
   --radius:6px; --radius-lg:20px; --radius-sm:8px; --gap:16px;
   --shadow-sm:0 1px 3px rgba(30,42,38,.08); --shadow-md:0 8px 24px rgba(30,42,38,.13); --shadow-lg:0 16px 40px rgba(30,42,38,.18);
   --fs-base:16px; --fs-sm:14px; --fs-lg:20px; --fs-xl:26px; --fs-display:clamp(34px,6vw,64px);
-  --font-latin:"Avenir Next","Segoe UI",system-ui,sans-serif;
-  --t-fast:150ms ease; --t-med:250ms ease;
+  --font-sans:"Plus Jakarta Sans","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  --font-display:"Noto Serif SC","Source Han Serif SC","Songti SC","PingFang SC","Microsoft YaHei UI",Georgia,serif;
+  --font-latin:"Plus Jakarta Sans","Inter",system-ui,sans-serif;
+  --t-fast:150ms cubic-bezier(.22,1,.36,1); --t-med:260ms cubic-bezier(.22,1,.36,1);
   --maxw:1120px; --tabbar-h:60px;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{font-size:var(--fs-base)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.6}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);line-height:1.68;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 a{color:var(--brand)}
 :focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
 /* C3-2：仅读屏可见（视觉隐藏但保留在无障碍树中，供轮播位置说明与外链提示使用） */
@@ -864,7 +867,7 @@ body.home-hero .wrap{max-width:1240px;padding:64px 32px}
 body.home-hero .sec-title,
 body.home-hero .car-title,
 body.home-hero .feat-main-t b,
-body.home-hero .lucky-body h3{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif;letter-spacing:.02em}
+body.home-hero .lucky-body h3{font-family:var(--font-display);font-weight:700;letter-spacing:.015em}
 body.home-hero .sec-title{font-size:34px;font-weight:700;line-height:1.25}
 
 /* 全宽磨砂页内导航 */
@@ -1116,9 +1119,8 @@ body.home-hero .feat-card img{width:170px;min-height:156px}
 [data-theme="dark"] .dest-card>.fav-btn{background:rgba(26,34,31,.88);color:var(--ink)}
 [data-theme="dark"] .gallery-prev,[data-theme="dark"] .gallery-next{background:rgba(26,34,31,.86);color:var(--ink)}
 
-/* ================= B20 全站设计系统精修（frontend-design skill：统一衬线展示字体 + 中国陆地轮廓 + 移动端 5 标签呼吸感） ================= */
-:root{--font-display:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif}
-h1,.sec-title,.disc-mod-head h3,.info-sec h3,.credits-page h1,.map-preview-body h2,.disc-band-title,.lucky-body h3,.car-title,.feat-main-t b{font-family:var(--font-display);letter-spacing:.02em}
+/* ================= B20 全站设计系统精修（B31 已移除 Windows 老宋体 SimSun，全面切换 Noto Serif SC + Noto Sans SC + Plus Jakarta Sans） ================= */
+h1,.sec-title,.disc-mod-head h3,.info-sec h3,.credits-page h1,.map-preview-body h2,.disc-band-title,.lucky-body h3,.car-title,.feat-main-t b{font-family:var(--font-display);font-weight:700;letter-spacing:.015em;text-wrap:balance}
 .china-silhouette{fill:rgba(31,92,77,.065);stroke:rgba(31,92,77,.28);stroke-width:1.4;stroke-linejoin:round}
 [data-theme="dark"] .china-silhouette{fill:rgba(78,181,153,.10);stroke:rgba(78,181,153,.35)}
 .rec-nearby-cta{display:inline-flex;align-items:center;margin-left:10px;padding:3px 12px;border-radius:999px;background:#E9F2ED;color:var(--brand);font-size:13px;font-weight:700;text-decoration:none}
@@ -1210,7 +1212,7 @@ html,body{overflow-x:clip}
 .passport-tool-btn{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink-soft);font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:border-color var(--t-fast),color var(--t-fast)}
 .passport-tool-btn:hover{border-color:var(--brand);color:var(--brand)}
 .fav-tabs{display:flex;gap:8px;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:10px}
-.fav-tab{min-height:38px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-soft);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:all var(--t-fast)}
+.fav-tab{min-height:38px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-soft);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast),transform var(--t-fast)}
 .fav-tab:hover{border-color:var(--brand);color:var(--brand)}
 .fav-tab.active{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .passport-provs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 18px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
@@ -1242,3 +1244,28 @@ html,body{overflow-x:clip}
 .passport-poster-btn{border-color:#D4A037;color:#9A6E12;background:rgba(212,160,55,.12)}
 .passport-poster-btn:hover{background:rgba(212,160,55,.22);border-color:#B8861B;color:#7C570A}
 [data-theme="dark"] .passport-poster-btn{border-color:#E5B952;color:#F3CF76;background:rgba(229,185,82,.16)}
+
+/* ================= B31 UI/UX Pro Max + Vercel Web Interface Guidelines 全局视觉与交互精修 ================= */
+[data-theme="dark"]{color-scheme:dark}
+[data-theme="dark"] select option{background-color:#1A221F;color:#ECE8DF}
+button,a,input,select{touch-action:manipulation}
+.brand{font-family:var(--font-display);font-weight:700;letter-spacing:.03em}
+.topbar{background:rgba(255,255,255,.88);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--line)}
+.top-nav a{transition:background-color var(--t-fast),color var(--t-fast)}
+.top-nav a:hover{color:var(--brand);background:rgba(31,92,77,.07)}
+.btn{box-shadow:0 1px 2px rgba(24,42,36,.12),inset 0 1px 0 rgba(255,255,255,.16);transition:transform var(--t-fast),background-color var(--t-fast),box-shadow var(--t-fast)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(31,92,77,.24)}
+.btn:active{transform:translateY(0)}
+.btn-ghost{transition:border-color var(--t-fast),color var(--t-fast),background-color var(--t-fast),transform var(--t-fast)}
+.btn-ghost:hover{transform:translateY(-1px)}
+.filter-form input:focus-visible,.filter-form select:focus-visible,.credits-filter input:focus-visible{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,92,77,.15)}
+.dest-card{border-radius:14px;box-shadow:0 1px 2px rgba(24,36,30,.04),0 6px 18px rgba(24,36,30,.05);transition:transform var(--t-med),box-shadow var(--t-med),border-color var(--t-fast);content-visibility:auto;contain-intrinsic-size:360px}
+.dest-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(24,36,30,.12);border-color:rgba(31,92,77,.35)}
+.dest-card img{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.dest-card:hover img{transform:scale(1.045)}
+.credit-dest{content-visibility:auto;contain-intrinsic-size:280px}
+.card-no,.plan-stat b,.map-stat-pill,.passport-info b,.credits-stats strong,.month-num,.month-cnt,.gallery-count,.car-count{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){
+  .dest-card:hover,.btn:hover,.btn-ghost:hover,.month-tile:hover,.detail-pager-card:hover{transform:none}
+  .dest-card:hover img,.hseason-card:hover .hseason-media img,.hroute-card:hover .hroute-media img{transform:none}
+}
