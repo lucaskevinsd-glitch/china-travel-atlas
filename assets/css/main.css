@@ -1287,3 +1287,10 @@ button,a,input,select{touch-action:manipulation}
 @media (max-width:860px){
   .card-grid.is-compact{grid-template-columns:1fr}
 }
+
+/* ================= B33 详情页个人旅行备忘 + 同省顺游芯片条 ================= */
+.detail-memo-sec .info-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.memo-status{margin-left:auto;font-size:12px}
+.detail-memo-input{width:100%;margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;line-height:1.65;resize:vertical;transition:border-color var(--t-fast),box-shadow var(--t-fast)}
+.detail-memo-input:focus-visible{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,92,77,.14)}
+.same-prov-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}

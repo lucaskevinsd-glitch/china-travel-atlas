@@ -82,3 +82,23 @@ test('B28 个人旅行数据导出/导入备份：合并去重且拦截非法格
   assert.equal(store.importUserData('not-json').ok, false);
   assert.equal(store.importUserData({ schema: 'wrong' }).ok, false);
 });
+
+test('B33 目的地个人旅行备忘录：读写、清空及随备份合并导入', () => {
+  const mem = new Map();
+  const mockLs = {
+    getItem: k => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: k => mem.delete(k),
+  };
+  const store = loadStore(mockLs);
+  assert.equal(store.getNote('huangshan'), '');
+  assert.equal(store.setNote('huangshan', '早起看光明顶日出'), true);
+  assert.equal(store.getNote('huangshan'), '早起看光明顶日出');
+  const exp = store.exportUserData();
+  assert.equal(exp.notes.huangshan, '早起看光明顶日出');
+  store.importUserData({ schema: 'cta.backup.v1', favorites: [], visited: [], savedPlans: [], notes: { huangshan: '不覆盖已有', jiuzhaigou: '秋季看彩林' } });
+  assert.equal(store.getNote('huangshan'), '早起看光明顶日出');
+  assert.equal(store.getNote('jiuzhaigou'), '秋季看彩林');
+  store.setNote('huangshan', '   ');
+  assert.equal(store.getNote('huangshan'), '');
+});

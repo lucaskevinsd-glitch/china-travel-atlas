@@ -123,6 +123,11 @@
       '<section class="info-sec" id="sec-season"><div class="info-head"><p class="info-kicker">BEST SEASON</p><h3>最佳旅行季节</h3></div>' + seasonHtml + '</section>' +
       '<section class="info-sec" id="sec-plan"><div class="info-head"><p class="info-kicker">SUGGESTED DAYS</p><h3>建议游玩</h3></div><p>' + esc(d.suggestedDays ? (d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天') : '') + '</p></section>' +
       '<section class="info-sec" id="sec-transport"><div class="info-head"><p class="info-kicker">TRANSPORT</p><h3>交通说明</h3></div><p>' + esc(d.transportNotes || '') + '</p></section>' +
+      '<section class="info-sec detail-memo-sec" id="sec-memo" aria-label="我的旅行备忘">' +
+      '<div class="info-head"><p class="info-kicker">MY TRIP MEMO</p><h3>我的旅行备忘</h3><span class="memo-status muted" id="detail-memo-status"></span></div>' +
+      '<label class="sr-only" for="detail-memo-input">为' + esc(d.name) + '记录个人旅行备忘</label>' +
+      '<textarea id="detail-memo-input" class="detail-memo-input" rows="3" maxlength="1000" placeholder="记录你的个人计划，例如：想住的区域、必带装备、预约提醒或同行伙伴想法…（仅保存在本机浏览器，随护照备份导出）">' + esc((CTA.store && CTA.store.getNote) ? CTA.store.getNote(d.id) : '') + '</textarea>' +
+      '<div class="same-prov-bar" id="detail-same-prov" hidden></div></section>' +
       '<section id="rec-section" hidden><h3>关联推荐</h3>' +
       '<div class="rec-module" data-rec-nearby hidden><h4>附近值得一起游览</h4><p class="rec-intro">直线距离 300 公里以内，适合顺路一起游览</p><div class="card-grid"></div></div>' +
       '<div class="rec-module" data-rec-similar hidden><h4>相似旅行体验</h4><p class="rec-intro">与这里有相似的主题与旅行体验</p><div class="card-grid"></div></div>' +
@@ -143,6 +148,20 @@
       window.addEventListener('hashchange', function cleanupProg() {
         window.removeEventListener('scroll', updateProgress);
         window.removeEventListener('hashchange', cleanupProg);
+      });
+    }
+    const memoInput = el.querySelector('#detail-memo-input');
+    const memoStatus = el.querySelector('#detail-memo-status');
+    if (memoInput && CTA.store && typeof CTA.store.setNote === 'function') {
+      if (memoInput.value.trim() && memoStatus) memoStatus.textContent = '已保存在本机';
+      let memoTimer = null;
+      memoInput.addEventListener('input', () => {
+        if (memoStatus) memoStatus.textContent = '保存中…';
+        if (memoTimer) clearTimeout(memoTimer);
+        memoTimer = setTimeout(() => {
+          const ok = CTA.store.setNote(d.id, memoInput.value);
+          if (memoStatus) memoStatus.textContent = ok ? (memoInput.value.trim() ? '✓ 已保存在本机' : '已清空') : '本机存储不可用';
+        }, 250);
       });
     }
     const shareBtn = el.querySelector('[data-share-dest]');
@@ -198,6 +217,16 @@
           parts.push(d.province);
           if (d.city && d.city !== d.province) parts.push(d.city);
           eyebrow.textContent = parts.join(' · ');
+        }
+        /* B33：同省其他目的地快速跳转芯片条 */
+        const sameProvEl = el.querySelector('#detail-same-prov');
+        if (sameProvEl) {
+          const peers = index.filter(x => x.id !== d.id && x.province === d.province);
+          if (peers.length) {
+            sameProvEl.innerHTML = '<span class="muted">同省顺游（' + esc(d.province) + '）：</span>' +
+              peers.map(p => '<a class="chip link-chip" href="#/dest/' + encodeURIComponent(p.id) + '">' + esc(p.name) + '</a>').join('');
+            sameProvEl.hidden = false;
+          }
         }
         /* B29：图鉴杂志级「上一站 / 下一站」底部翻页卡片（全站 100 处循环翻阅） */
         const pagerEl = el.querySelector('#detail-pager');

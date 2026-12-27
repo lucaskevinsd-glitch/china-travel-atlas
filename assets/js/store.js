@@ -118,7 +118,27 @@
       try { localStorage.setItem('cta.visited.v1', JSON.stringify(list)); } catch (e) {}
       return list.indexOf(id) !== -1;
     },
-    /* B28：个人旅行数据一键导出/导入备份（收藏、已去过足迹、已保存方案，合并去重不覆盖有效数据）。 */
+    /* B33：目的地个人旅行备忘录（独立键 cta.notes.v1，随备份导出导入）。 */
+    getAllNotes() {
+      try {
+        const raw = localStorage.getItem('cta.notes.v1');
+        const obj = raw ? JSON.parse(raw) : {};
+        return (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+      } catch (e) { return {}; }
+    },
+    getNote(id) {
+      if (typeof id !== 'string' || !id) return '';
+      const v = this.getAllNotes()[id];
+      return typeof v === 'string' ? v : '';
+    },
+    setNote(id, text) {
+      if (typeof id !== 'string' || !id) return false;
+      const map = this.getAllNotes();
+      const val = String(text || '').trim();
+      if (val) map[id] = val.slice(0, 1000); else delete map[id];
+      try { localStorage.setItem('cta.notes.v1', JSON.stringify(map)); return true; } catch (e) { return false; }
+    },
+    /* B28：个人旅行数据一键导出/导入备份（收藏、已去过足迹、已保存方案、旅行备忘，合并去重不覆盖有效数据）。 */
     exportUserData() {
       return {
         schema: 'cta.backup.v1',
@@ -126,6 +146,7 @@
         favorites: this.getFavorites(),
         visited: this.getVisited(),
         savedPlans: this.getSavedPlans(),
+        notes: this.getAllNotes(),
       };
     },
     importUserData(payload) {
@@ -145,6 +166,15 @@
           const byId = new Map(curPlans.map(p => [p.id, p]));
           plansIn.forEach(p => { if (!byId.has(p.id)) byId.set(p.id, p); });
           try { localStorage.setItem('cta.savedPlans.v1', JSON.stringify(Array.from(byId.values()).slice(0, 8))); } catch (e) {}
+        }
+        if (obj.notes && typeof obj.notes === 'object' && !Array.isArray(obj.notes)) {
+          const curNotes = this.getAllNotes();
+          Object.keys(obj.notes).forEach(k => {
+            if (typeof obj.notes[k] === 'string' && obj.notes[k].trim() && !curNotes[k]) {
+              curNotes[k] = obj.notes[k].trim().slice(0, 1000);
+            }
+          });
+          try { localStorage.setItem('cta.notes.v1', JSON.stringify(curNotes)); } catch (e) {}
         }
         return { ok: true, favorites: mergedFav.length, visited: mergedVis.length, savedPlans: this.getSavedPlans().length };
       } catch (e) { return { ok: false, error: 'PARSE_ERROR' }; }
