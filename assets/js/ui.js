@@ -71,9 +71,11 @@
     const img = cardSrc
       ? '<img class="card-img" src="' + esc(cardSrc) + '" alt="' + esc(d.name) + '"' + (prio ? ' fetchpriority="high" decoding="async"' : ' decoding="async" loading="lazy"') + ' width="640" height="400" onerror="CTA.imgErr(this,\'card\')">'
       : '<div class="card-img card-img-placeholder" aria-hidden="true">🏞️</div>';
-    /* 角标：编号（中性深绿）与主推标记纵向排列；主推仅首页首张可用（调用方控制） */
-    const badges = (no || featured) ? '<div class="card-badges">' +
+    const visited = !!(CTA.store && typeof CTA.store.isVisited === 'function' && CTA.store.isVisited(d.id));
+    /* 角标：编号（中性深绿）、已去过（暖金）与主推标记纵向排列 */
+    const badges = (no || featured || visited) ? '<div class="card-badges">' +
       (no ? '<span class="dest-no">No.' + String(no).padStart(2, '0') + '</span>' : '') +
+      (visited ? '<span class="visited-tag">✓ 已去过</span>' : '') +
       (featured ? '<span class="featured-tag">本期主推</span>' : '') + '</div>' : '';
     /* 主题标签上限 3 个，超出记 +N（不改变数据，只控制展示） */
     const shownThemes = (d.themes || []).slice(0, 3);

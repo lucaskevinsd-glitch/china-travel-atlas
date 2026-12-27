@@ -346,13 +346,29 @@
       const idx = await ensureIndex();
       const esc = CTA.ui.esc;
       const items = picked.map(id => idx.find(x => x.id === id)).filter(Boolean);
-      modal.querySelector('#cmp-body').innerHTML =
+      /* B37：并排对比弹窗计算两两真实直线距离（WGS-84 Haversine），帮助判断是否适合串联同行 */
+      let distPairs = [];
+      if (CTA.plannerGeo && items.length >= 2) {
+        for (let a = 0; a < items.length; a++) {
+          for (let b = a + 1; b < items.length; b++) {
+            const km = CTA.plannerGeo.haversineKm(items[a].location, items[b].location);
+            if (typeof km === 'number' && !isNaN(km)) {
+              distPairs.push(esc(items[a].name) + ' ↔ ' + esc(items[b].name) + ' 约 ' + Math.round(km) + ' km');
+            }
+          }
+        }
+      }
+      const distBar = distPairs.length
+        ? '<p class="cmp-dist-bar"><strong>直线间距参考：</strong>' + distPairs.join(' · ') + '</p>'
+        : '';
+      modal.querySelector('#cmp-body').innerHTML = distBar +
         '<div class="cmp-grid" style="grid-template-columns:repeat(' + items.length + ',1fr)">' +
         items.map(d => {
           const place = d.province + (d.city && d.city !== d.province ? ' · ' + d.city : '');
           const seasons = (d.bestSeasons || []).map(s => CTA.ui.seasonLabel(s)).join('、') || '—';
           const days = d.suggestedDays ? d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天' : '—';
           const themes = (d.themes || []).map(t => (CTA.themeLabels || {})[t] || t).join(' · ') || '—';
+          const vis = CTA.store && typeof CTA.store.isVisited === 'function' && CTA.store.isVisited(d.id);
           return '<article class="cmp-col">' +
             '<a class="cmp-col-img" href="#/dest/' + encodeURIComponent(d.id) + '"><img src="' + esc(d.coverThumb || d.coverFull) + '" alt="' + esc(d.name) + '"></a>' +
             '<h4><a href="#/dest/' + encodeURIComponent(d.id) + '">' + esc(d.name) + '</a></h4>' +
@@ -361,9 +377,10 @@
             '<div><dt>建议天数</dt><dd>' + esc(days) + '</dd></div>' +
             '<div><dt>适游季节</dt><dd>' + esc(seasons) + '</dd></div>' +
             '<div><dt>旅行主题</dt><dd>' + esc(themes) + '</dd></div>' +
+            '<div><dt>旅行足迹</dt><dd>' + (vis ? '✓ 已去过' : '待探索') + '</dd></div>' +
             '</dl><p class="cmp-sum">' + esc(d.summary || '') + '</p></article>';
         }).join('') + '</div>' +
-        '<div class="cmp-dialog-foot"><a class="btn" id="cmp-plan-all" href="#/planner?dest=' + picked.map(encodeURIComponent).join(',') + '">一起加入行程规划 →</a></div>';
+        '<div class="cmp-dialog-foot"><a class="btn" id="cmp-plan-all" href="#/planner?dest=' + picked.map(encodeURIComponent).join(',') + '&days=' + Math.max(3, items.length) + '&auto=1">一起加入行程规划 →</a></div>';
       modal.hidden = false;
     }
 

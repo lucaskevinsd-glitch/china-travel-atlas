@@ -1306,3 +1306,8 @@ button,a,input,select{touch-action:manipulation}
 .map-canvas-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
 .map-canvas-foot .atlas-map-tip{margin:0}
 .map-radar-tools{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+
+/* ================= B37 卡片金色已去过角标 + 对比弹窗直线间距提示条 ================= */
+.visited-tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:rgba(212,160,55,.92);color:#1E2A26;font-size:11px;font-weight:700;letter-spacing:.03em;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.cmp-dist-bar{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.cmp-dist-bar strong{color:var(--brand)}
