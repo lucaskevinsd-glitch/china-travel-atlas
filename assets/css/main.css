@@ -1311,3 +1311,15 @@ button,a,input,select{touch-action:manipulation}
 .visited-tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:rgba(212,160,55,.92);color:#1E2A26;font-size:11px;font-weight:700;letter-spacing:.03em;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .cmp-dist-bar{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .cmp-dist-bar strong{color:var(--brand)}
+
+/* ================= B38 中国旅行护照成就勋章网格 ================= */
+.passport-medals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.medal-card{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);opacity:.78;transition:border-color var(--t-fast),opacity var(--t-fast)}
+.medal-card.is-unlocked{opacity:1;border-color:#D4A037;background:linear-gradient(135deg,var(--surface) 0%,rgba(212,160,55,.11) 100%);box-shadow:var(--shadow-sm)}
+.medal-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px}
+.medal-top strong{font-family:var(--font-display);font-size:16px;color:var(--ink)}
+.medal-card.is-unlocked .medal-top strong{color:#9A6E12}
+[data-theme="dark"] .medal-card.is-unlocked .medal-top strong{color:#F3CF76}
+.medal-top span{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.medal-card p{margin:4px 0 0;font-size:12.5px;color:var(--ink-soft)}
+@media (max-width:720px){.passport-medals{grid-template-columns:repeat(2,1fr)}}

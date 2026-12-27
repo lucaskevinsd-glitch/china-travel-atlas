@@ -92,8 +92,27 @@
         }
         const provBadges = '<div class="passport-provs" aria-label="已点亮省份"><span class="muted">已点亮省份（' + visProvs.length + '）：</span>' +
           visProvs.map(p => '<a class="chip link-chip" href="#/discover?province=' + encodeURIComponent(p) + '">' + esc(p) + '</a>').join('') + '</div>';
+        /* B38：中国旅行护照成就勋章（完全基于真实已去过目的地统计） */
+        const mtnCnt = visList.filter(d => (d.themes || []).indexOf('mountains') !== -1).length;
+        const townCnt = visList.filter(d => (d.themes || []).indexOf('ancient-town') !== -1).length;
+        const medals = [
+          { title: '初启山河', desc: '点亮第 1 处目的地', cur: visList.length, target: 1, unit: '处' },
+          { title: '山岳行者', desc: '点亮 3 处山岳风景', cur: mtnCnt, target: 3, unit: '处' },
+          { title: '古镇寻踪', desc: '点亮 2 处古镇古城', cur: townCnt, target: 2, unit: '处' },
+          { title: '跨省旅人', desc: '足迹覆盖 5 个省级地区', cur: visProvs.length, target: 5, unit: '省' },
+          { title: '万里神州', desc: '足迹覆盖 15 个省级地区', cur: visProvs.length, target: 15, unit: '省' },
+          { title: '百景藏家', desc: '点亮 20 处以上风景', cur: visList.length, target: 20, unit: '处' },
+        ];
+        const medalsHtml = '<section class="passport-medals" aria-label="旅行护照成就勋章">' +
+          medals.map(m => {
+            const ok = m.cur >= m.target;
+            return '<div class="medal-card' + (ok ? ' is-unlocked' : '') + '">' +
+              '<div class="medal-top"><strong>' + (ok ? '★ ' : '○ ') + m.title + '</strong><span>' + Math.min(m.cur, m.target) + ' / ' + m.target + ' ' + m.unit + '</span></div>' +
+              '<p>' + m.desc + '</p></div>';
+          }).join('') + '</section>';
         body.innerHTML =
           miniAtlasHtml(visList, { kicker: 'PASSPORT · 金色足迹地图', title: '我去过的 ' + visList.length + ' 处中国风景', gold: true }) +
+          medalsHtml +
           provBadges +
           '<div class="card-grid">' + visList.map(d => CTA.ui.destCard(d, { no: index.findIndex(x => x.id === d.id) + 1 })).join('') + '</div>';
         return;
