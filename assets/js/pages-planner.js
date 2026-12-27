@@ -78,6 +78,14 @@
       pinnedIds = parsed.pinnedIds;
       invalidDestIds = parsed.invalidIds;
     }
+    /* B32：支持从分享链接或首页经典路线卡片带入 days / date 参数 */
+    if (params && params.days) {
+      const dNum = parseInt(params.days, 10);
+      if (dNum >= 1 && dNum <= 30) el.querySelector('#p-days').value = String(dNum);
+    }
+    if (params && typeof params.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(params.date)) {
+      el.querySelector('#p-date').value = params.date;
+    }
     function pinnedDests() {
       return pinnedIds.map(id => index.filter(d => d.id === id)[0]).filter(Boolean);
     }
@@ -482,6 +490,7 @@
       let html = '<div class="plan-result-head"><h3>行程草案（' + days.length + ' 天，自 ' + esc(plan.startDate) + '）</h3>' +
         (days.length ? '<div class="plan-head-tools">' +
           '<button type="button" class="btn-ghost plan-save-btn" data-act="save-named">保存为方案</button>' +
+          '<button type="button" class="btn-ghost" data-act="share-plan-url">分享行程链接</button>' +
           '<button type="button" class="btn-ghost plan-copy-btn" data-act="copy-plan">复制行程文本</button>' +
           '<button type="button" class="btn-ghost" data-act="export-ics">导出日历 (.ics)</button>' +
           '<button type="button" class="btn-ghost" data-act="print-plan">打印行程</button>' +
@@ -610,6 +619,25 @@
         const ok = CTA.store && CTA.store.saveNamedPlan && CTA.store.saveNamedPlan(defName, currentPlan);
         if (ok) { renderSavedPlansBox(); CTA.ui.toast('已保存到方案库：「' + defName + '」'); }
         else CTA.ui.toast('保存方案失败');
+        return;
+      }
+      if (act === 'share-plan-url') {
+        const uniq = [];
+        (currentPlan.itinerary || []).forEach(d => { if (d.destinationId && uniq.indexOf(d.destinationId) === -1) uniq.push(d.destinationId); });
+        const q = new URLSearchParams();
+        if (uniq.length) q.set('dest', uniq.join(','));
+        q.set('days', String((currentPlan.itinerary || []).length || 3));
+        if (currentPlan.startDate) q.set('date', currentPlan.startDate);
+        q.set('auto', '1');
+        const shareUrl = location.origin + location.pathname + '#/planner?' + q.toString();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(
+            () => CTA.ui.toast('已复制行程分享链接，好友打开即可查看同款路线'),
+            () => CTA.ui.toast('复制失败，请手动复制地址栏链接')
+          );
+        } else {
+          CTA.ui.toast('当前浏览器不支持一键复制');
+        }
         return;
       }
       if (act === 'export-ics') {
@@ -746,7 +774,9 @@
     }
     renderSavedPlansBox();
     const draft = CTA.store.getPlanDraft();
-    if (draft && draft.plan && draft.plan.ok && Array.isArray(draft.plan.itinerary)) {
+    if (params && params.auto === '1' && pinnedIds.length) {
+      generate();
+    } else if (draft && draft.plan && draft.plan.ok && Array.isArray(draft.plan.itinerary)) {
       currentPlan = draft.plan;
       renderPlan(draft.plan, draft.savedAt ? '草案已保存（' + timeLabel(draft.savedAt) + '）' : null, null);
     } else {

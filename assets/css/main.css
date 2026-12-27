@@ -1269,3 +1269,21 @@ button,a,input,select{touch-action:manipulation}
   .dest-card:hover,.btn:hover,.btn-ghost:hover,.month-tile:hover,.detail-pager-card:hover{transform:none}
   .dest-card:hover img,.hseason-card:hover .hseason-media img,.hroute-card:hover .hroute-media img{transform:none}
 }
+
+/* ================= B32 发现页画报/清单视图切换 + 随机推荐按钮 ================= */
+.disc-view-tools{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.disc-tool-btn{min-height:32px;padding:4px 12px;border:1px solid var(--accent);border-radius:999px;background:transparent;color:var(--accent-deep);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background-color var(--t-fast),color var(--t-fast)}
+.disc-tool-btn:hover{background:var(--accent);color:#fff}
+.disc-view-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.disc-view-btn{min-height:32px;padding:4px 12px;border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background-color var(--t-fast),color var(--t-fast)}
+.disc-view-btn.active{background:var(--brand);color:var(--brand-ink)}
+.card-grid.is-compact{grid-template-columns:repeat(2,1fr);gap:12px}
+.card-grid.is-compact .dest-card{flex-direction:row;align-items:center;padding:10px;gap:12px}
+.card-grid.is-compact .dest-card .card-link{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.card-grid.is-compact .dest-card .card-media{width:116px;height:82px;aspect-ratio:auto;border-radius:10px;flex:none}
+.card-grid.is-compact .dest-card .card-body{padding:0;min-width:0;flex:1}
+.card-grid.is-compact .dest-card .card-sum,.card-grid.is-compact .dest-card .chip-row{display:none}
+.card-grid.is-compact .dest-card .cmp-toggle{margin:0;flex:none}
+@media (max-width:860px){
+  .card-grid.is-compact{grid-template-columns:1fr}
+}

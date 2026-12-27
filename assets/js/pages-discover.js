@@ -145,6 +145,7 @@
     /* B6-B3：结果排序——仅视图内排序，不进 URL、不改数据顺序、不改“筛选首选”band（band 仍取索引首条）。
        sortMode 为本页会话内状态，筛选变化后保留。 */
     let sortMode = 'index';
+    let viewMode = 'grid';
     let lastResults = null;
     function sortList(arr) {
       const out = (arr || []).slice();
@@ -153,10 +154,15 @@
       return out;
     }
     function sortSelectHtml() {
-      return '<label class="disc-sort">排序 <select id="disc-sort">' +
+      return '<span class="disc-view-tools">' +
+        '<button type="button" class="disc-tool-btn" data-random-dest title="从当前列表中随机挑选一处目的地">随机去一处</button>' +
+        '<span class="disc-view-seg" role="group" aria-label="视图切换">' +
+        '<button type="button" class="disc-view-btn' + (viewMode === 'grid' ? ' active' : '') + '" data-view-mode="grid" aria-pressed="' + (viewMode === 'grid') + '">画报</button>' +
+        '<button type="button" class="disc-view-btn' + (viewMode === 'list' ? ' active' : '') + '" data-view-mode="list" aria-pressed="' + (viewMode === 'list') + '">清单</button></span>' +
+        '<label class="disc-sort">排序 <select id="disc-sort">' +
         '<option value="index"' + (sortMode === 'index' ? ' selected' : '') + '>默认顺序</option>' +
         '<option value="name"' + (sortMode === 'name' ? ' selected' : '') + '>按名称</option>' +
-        '<option value="province"' + (sortMode === 'province' ? ' selected' : '') + '>按省份</option></select></label>';
+        '<option value="province"' + (sortMode === 'province' ? ' selected' : '') + '>按省份</option></select></label></span>';
     }
     /* ============ B3：旅行灵感中心 ============
        无筛选 → 灵感视图（M1 今日精选 / M2 当季旅行 / M3 主题探索 / M4 小众目的地 /
@@ -350,7 +356,7 @@
       }
       const mapBridge = '<a class="disc-map-bridge" href="#/map">在图鉴地图上查看 →</a>';
       results.innerHTML = band + activeFiltersHtml(filters, list.length > 0) + (list.length
-        ? '<p class="muted disc-result-meta"><span>共 ' + list.length + ' 个目的地 · ' + mapBridge + '</span>' + sortSelectHtml() + '</p><div class="card-grid">' + sortList(list).map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('') + '</div>' + more
+        ? '<p class="muted disc-result-meta"><span>共 ' + list.length + ' 个目的地 · ' + mapBridge + '</span>' + sortSelectHtml() + '</p><div class="card-grid' + (viewMode === 'list' ? ' is-compact' : '') + '">' + sortList(list).map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('') + '</div>' + more
         : CTA.ui.emptyState('没有符合条件的目的地', '试试清除某个筛选条件，或到图鉴地图上直接按区域探索。') +
           '<p class="disc-empty-acts"><button type="button" class="btn" data-clear-filters>清除全部筛选</button> <a class="btn-ghost" href="#/map">打开图鉴地图</a></p>' + more);
     }
@@ -383,7 +389,7 @@
       parts.push('<section class="disc-mod" id="disc-sec-all" aria-label="全部目的地">' +
         modHead('ALL · 全部目的地', '全部目的地', '共 ' + index.length + ' 个目的地，覆盖 31 个省级地区。') +
         '<p class="muted disc-result-meta"><span>共 ' + index.length + ' 个目的地</span>' + sortSelectHtml() + '</p>' +
-        '<div class="card-grid">' + sortList(index).map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('') + '</div></section>');
+        '<div class="card-grid' + (viewMode === 'list' ? ' is-compact' : '') + '">' + sortList(index).map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('') + '</div></section>');
       /* B6-B1：本页导航——只列实际存在的模块；按钮滚动，不改 hash，不触发路由。 */
       const navItems = [['disc-sec-featured', '今日精选']];
       if (seasonal) navItems.push(['disc-sec-season', '当季旅行']);
@@ -435,6 +441,28 @@
       }
       const next = e.target.closest('[data-next-featured]');
       if (next) { featOffset = (featOffset + 1) % FEATURED_IDS.length; render(); return; }
+      const randBtn = e.target.closest('[data-random-dest]');
+      if (randBtn) {
+        const pool = (lastResults && lastResults.length) ? lastResults : index;
+        if (pool.length) {
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          location.hash = '#/dest/' + encodeURIComponent(pick.id);
+        }
+        return;
+      }
+      const vmBtn = e.target.closest('[data-view-mode]');
+      if (vmBtn) {
+        viewMode = vmBtn.getAttribute('data-view-mode') === 'list' ? 'list' : 'grid';
+        results.querySelectorAll('[data-view-mode]').forEach(b => {
+          const on = b.getAttribute('data-view-mode') === viewMode;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        const allSec = document.getElementById('disc-sec-all');
+        const grid = allSec ? allSec.querySelector('.card-grid') : results.querySelector('.card-grid');
+        if (grid) grid.classList.toggle('is-compact', viewMode === 'list');
+        return;
+      }
       const single = e.target.closest('[data-clear-key]');
       if (single) {
         const key = single.getAttribute('data-clear-key');

@@ -255,7 +255,7 @@
           '<a class="band-more" href="#/planner">打开旅行规划器 →</a></div>' +
           '<div class="home-route-grid">' + validRoutes.map(r => {
             const cov = byId[r.coverId] || byId[r.ids[0]];
-            return '<a class="hroute-card" href="#/planner?dest=' + r.ids.map(encodeURIComponent).join(',') + '">' +
+            return '<a class="hroute-card" href="#/planner?dest=' + r.ids.map(encodeURIComponent).join(',') + '&days=' + r.days + '&auto=1">' +
               '<div class="hroute-media"><img src="' + esc(cov.coverThumb || cov.coverFull) + '" alt="' + esc(r.title) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
               '<span class="hroute-days">' + r.days + ' 日路线 · ' + esc(r.tag) + '</span></div>' +
               '<div class="hroute-body"><b>' + esc(r.title) + '</b><span class="hroute-stops">' + esc(r.stops) + '</span>' +
