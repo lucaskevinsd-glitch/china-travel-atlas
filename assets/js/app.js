@@ -182,9 +182,17 @@
     const input = modal.querySelector('#qs-input');
     const listEl = modal.querySelector('#qs-results');
     let cachedIndex = null;
+    let activeIdx = -1;
+
+    function syncActiveItem() {
+      const items = Array.from(listEl.querySelectorAll('.qs-item'));
+      items.forEach((el, i) => el.classList.toggle('is-active', i === activeIdx));
+      if (items[activeIdx]) items[activeIdx].scrollIntoView({ block: 'nearest' });
+    }
 
     function renderHits(q) {
       const esc = CTA.ui.esc;
+      activeIdx = -1;
       if (!cachedIndex) { listEl.innerHTML = '<p class="qs-hint">正在加载目的地索引…</p>'; return; }
       const kw = (q || '').trim().toLowerCase();
       const hits = kw
@@ -195,20 +203,29 @@
             (d.themes || []).some(t => ((CTA.themeLabels || {})[t] || t).toLowerCase().indexOf(kw) !== -1)
           ).slice(0, 8)
         : cachedIndex.slice(0, 6);
+      const quickCmds = !kw
+        ? '<div class="qs-cmds" aria-label="快捷命令">' +
+          '<a class="qs-cmd-pill" href="#/map">探索百景地图</a>' +
+          '<a class="qs-cmd-pill" href="#/planner">定制逐日行程</a>' +
+          '<a class="qs-cmd-pill" href="#/favorites?tab=visited">中国旅行护照</a>' +
+          '<button type="button" class="qs-cmd-pill" data-qs-cmd="random">随机去一处</button>' +
+          '<button type="button" class="qs-cmd-pill" data-qs-cmd="theme">切换深浅主题</button></div>'
+        : '';
       if (!hits.length) {
-        listEl.innerHTML = '<p class="qs-hint">未找到与「' + esc(q) + '」匹配的目的地，可试试省份或城市名。</p>';
+        listEl.innerHTML = '<p class="qs-hint">未找到与「' + esc(q) + '」匹配的目的地，可试试省份、城市或主题名（如 雪、海岛、古镇）。</p>';
         return;
       }
-      listEl.innerHTML =
-        '<p class="qs-meta">' + (kw ? '匹配结果（前 ' + hits.length + ' 项）' : '精选速览 · 共收录 ' + cachedIndex.length + ' 处目的地') + '</p>' +
-        '<ul class="qs-list">' + hits.map(d => {
+      listEl.innerHTML = quickCmds +
+        '<p class="qs-meta">' + (kw ? '匹配结果（前 ' + hits.length + ' 项 · ↑↓ 选择，Enter 直达）' : '精选速览 · 共收录 ' + cachedIndex.length + ' 处目的地 · ↑↓ 键盘选择') + '</p>' +
+        '<ul class="qs-list">' + hits.map((d, i) => {
           const place = d.province + (d.city && d.city !== d.province ? ' · ' + d.city : '');
           const days = d.suggestedDays ? d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天' : '';
-          return '<li><a class="qs-item" href="#/dest/' + encodeURIComponent(d.id) + '">' +
+          return '<li><a class="qs-item' + (i === 0 && kw ? ' is-active' : '') + '" href="#/dest/' + encodeURIComponent(d.id) + '">' +
             (d.coverThumb ? '<img src="' + esc(d.coverThumb) + '" alt="" width="64" height="40" loading="lazy">' : '') +
             '<span class="qs-item-text"><strong>' + esc(d.name) + '</strong><span>' + esc(place) + (days ? ' · ' + esc(days) : '') + '</span></span>' +
             '<span class="qs-go" aria-hidden="true">→</span></a></li>';
         }).join('') + '</ul>';
+      if (kw && hits.length) activeIdx = 0;
     }
 
     async function openModal() {
@@ -226,9 +243,40 @@
     if (trigger) trigger.addEventListener('click', openModal);
     modal.querySelector('#qs-close').addEventListener('click', closeModal);
     modal.addEventListener('click', e => {
-      if (e.target === modal || e.target.closest('.qs-item')) closeModal();
+      const cmdBtn = e.target.closest && e.target.closest('[data-qs-cmd]');
+      if (cmdBtn) {
+        const cmd = cmdBtn.getAttribute('data-qs-cmd');
+        closeModal();
+        if (cmd === 'random' && cachedIndex && cachedIndex.length) {
+          const pick = cachedIndex[Math.floor(Math.random() * cachedIndex.length)];
+          location.hash = '#/dest/' + encodeURIComponent(pick.id);
+        } else if (cmd === 'theme') {
+          const tBtn = document.querySelector('[data-toggle-theme]');
+          if (tBtn) tBtn.click();
+        }
+        return;
+      }
+      if (e.target === modal || e.target.closest('.qs-item') || e.target.closest('.qs-cmd-pill')) closeModal();
     });
     input.addEventListener('input', () => renderHits(input.value));
+    input.addEventListener('keydown', e => {
+      const items = listEl.querySelectorAll('.qs-item');
+      if (!items.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % items.length;
+        syncActiveItem();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + items.length) % items.length;
+        syncActiveItem();
+      } else if (e.key === 'Enter' && activeIdx >= 0 && items[activeIdx]) {
+        e.preventDefault();
+        const href = items[activeIdx].getAttribute('href');
+        closeModal();
+        if (href) location.hash = href;
+      }
+    });
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();

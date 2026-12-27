@@ -64,10 +64,11 @@
         subtitle.textContent = '已收藏 ' + favList.length + ' 处心愿目的地 · 已点亮 ' + visList.length + ' / ' + index.length + ' 处足迹，支持本机数据一键备份与恢复。';
       }
 
+      const noteCnt = (CTA.store && CTA.store.getAllNotes) ? Object.keys(CTA.store.getAllNotes()).length : 0;
       passportEl.innerHTML =
         '<div class="passport-info"><span class="passport-dot" aria-hidden="true"></span>' +
         '<strong>中国旅行护照</strong>' +
-        '<span>已点亮 <b>' + visList.length + '</b> / ' + index.length + ' 处 · 覆盖 <b>' + visProvs.length + '</b> / ' + totalProvs + ' 省（' + pct + '%）</span>' +
+        '<span>已点亮 <b>' + visList.length + '</b> / ' + index.length + ' 处 · 覆盖 <b>' + visProvs.length + '</b> / ' + totalProvs + ' 省（' + pct + '%）' + (noteCnt ? ' · 备忘 <b>' + noteCnt + '</b> 条' : '') + '</span>' +
         '<div class="passport-tools">' +
         '<button type="button" class="passport-tool-btn passport-poster-btn" data-backup="poster">生成足迹海报 (.png)</button>' +
         '<button type="button" class="passport-tool-btn" data-backup="export">导出备份</button>' +
