@@ -276,7 +276,7 @@
             const chainIds = [d.id].concat(items.slice(0, 2).map(x => x.dest.id));
             const intro = box.querySelector('.rec-intro');
             if (intro && !box.querySelector('.rec-nearby-cta')) {
-              intro.insertAdjacentHTML('beforeend', ' <a class="rec-nearby-cta" href="#/planner?dest=' + chainIds.map(encodeURIComponent).join(',') + '">串联周边一起规划 →</a>');
+              intro.insertAdjacentHTML('beforeend', ' <a class="rec-nearby-cta" href="#/planner?dest=' + chainIds.map(encodeURIComponent).join(',') + '&days=' + Math.max(3, chainIds.length) + '&auto=1">串联周边一起规划 →</a>');
             }
           }
           box.hidden = false;

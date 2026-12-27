@@ -346,17 +346,23 @@
             '<rect x="' + (c.x - 28) + '" y="' + (c.y - 11) + '" width="56" height="22" rx="11" fill="' + (activeRegion === r.id ? '#1F5C4D' : 'rgba(255,255,255,.92)') + '" stroke="' + (activeRegion === r.id ? '#1F5C4D' : '#CFC8B8') + '" stroke-width="1"/>' +
             '<text x="' + c.x + '" y="' + (c.y + 4) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + (activeRegion === r.id ? '#FFFFFF' : '#1E2A26') + '">' + r.label + ' ' + pts.length + '</text></g>';
         }).join('');
+        const visSet = new Set(visIds);
         const dots = index.filter(d => d.location).map(d => {
           const p = projectChina(d.location.lat, d.location.lng);
           const reg = provToRegion[d.province] || '';
           const on = activeRegion === 'all' || reg === activeRegion;
-          return '<a class="atlas-dot' + (on ? ' is-on' : '') + '" href="#/dest/' + encodeURIComponent(d.id) + '" data-dot-name="' + esc(d.name) + '" data-dot-prov="' + esc(d.province) + '">' +
-            '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (on ? 5.2 : 3.4) + '" fill="' + (on ? '#B25E1F' : '#8FA39A') + '" stroke="#FFFFFF" stroke-width="' + (on ? 1.6 : 1) + '"/>' +
-            '<title>' + esc(d.name) + '（' + esc(d.province) + '）</title></a>';
+          const isVis = visSet.has(d.id);
+          const fill = isVis ? '#D4A037' : (on ? '#B25E1F' : '#8FA39A');
+          return '<a class="atlas-dot' + (on ? ' is-on' : '') + (isVis ? ' is-visited' : '') + '" href="#/dest/' + encodeURIComponent(d.id) + '" data-dot-name="' + esc(d.name) + '" data-dot-prov="' + esc(d.province) + '">' +
+            (isVis ? '<circle cx="' + p.x + '" cy="' + p.y + '" r="9" fill="rgba(212,160,55,.24)"/>' : '') +
+            '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (isVis ? 5.8 : (on ? 5.2 : 3.4)) + '" fill="' + fill + '" stroke="#FFFFFF" stroke-width="' + (on || isVis ? 1.6 : 1) + '"/>' +
+            '<title>' + esc(d.name) + '（' + esc(d.province) + (isVis ? ' · 已去过' : '') + '）</title></a>';
         }).join('');
         return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="china-atlas-svg" role="img" aria-label="中国 ' + index.length + ' 处目的地真实经纬度分布图">' +
           gridLines + (CTA.chinaSilhouetteSvg ? CTA.chinaSilhouetteSvg(projectChina) : '') +
-          '<text x="564" y="26" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted)">N ↑ · WGS-84</text>' +
+          '<text x="564" y="26" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted)">N ↑ · WGS-84 · ' + index.length + ' 处</text>' +
+          '<g font-size="10.5" fill="var(--muted)"><circle cx="34" cy="412" r="4" fill="#D4A037"/><text x="43" y="416">已去过 (' + visDests.length + ')</text>' +
+          '<circle cx="116" cy="412" r="4" fill="#B25E1F"/><text x="125" y="416">待探索</text></g>' +
           dots + regionCentroids + '</svg>';
       }
       function renderRegionCards(regionId, query) {
