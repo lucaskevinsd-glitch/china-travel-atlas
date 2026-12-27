@@ -54,7 +54,14 @@
       '<div class="map-stat-pill" id="map-count">加载中…</div></div>' +
       '<div class="passport-bar" id="map-passport" aria-label="旅行护照进度"></div>' +
       '<div class="map-layout">' +
-      '<div class="map-canvas-card"><div id="map-svg-host"></div><p class="atlas-map-tip" id="map-hover-tip">点击任意橙色坐标点查看目的地详情与 300km 内邻近景点。</p></div>' +
+      '<div class="map-canvas-card"><div id="map-svg-host"></div>' +
+      '<div class="map-canvas-foot"><p class="atlas-map-tip" id="map-hover-tip">点击任意坐标点查看详情与周边联动。</p>' +
+      '<div class="map-radar-tools"><span class="muted">雷达半径：</span>' +
+      '<span class="disc-view-seg" role="group" aria-label="邻近雷达半径">' +
+      '<button type="button" class="disc-view-btn" data-radar-km="150" aria-pressed="false">150km</button>' +
+      '<button type="button" class="disc-view-btn active" data-radar-km="300" aria-pressed="true">300km</button>' +
+      '<button type="button" class="disc-view-btn" data-radar-km="600" aria-pressed="false">600km</button></span>' +
+      '<button type="button" class="disc-tool-btn" data-map-random>随机漫游</button></div></div></div>' +
       '<aside class="map-preview-panel" id="map-preview" aria-label="目的地预览"></aside></div>';
 
     let index = [];
@@ -72,6 +79,7 @@
       return;
     }
 
+    let radarKm = 300;
     const reqId = params && params.dest ? params.dest : '';
     let activeId = (reqId && index.some(x => x.id === reqId))
       ? reqId
@@ -134,11 +142,11 @@
       if (CTA.plannerGeo) {
         const near = index.filter(x => x.id !== d.id).map(x => ({
           d: x, km: Math.round(CTA.plannerGeo.haversineKm(d.location, x.location) || 99999)
-        })).filter(x => x.km <= 300).sort((a, b) => a.km - b.km).slice(0, 4);
+        })).filter(x => x.km <= radarKm).sort((a, b) => a.km - b.km).slice(0, 5);
         if (near.length) {
           const chainIds = [d.id].concat(near.slice(0, 2).map(n => n.d.id));
-          nearbyHtml = '<div class="map-nearby"><div class="map-nearby-head"><h4>300km 内顺路景点（' + near.length + ' 处）</h4>' +
-            '<a class="rec-nearby-cta" href="#/planner?dest=' + chainIds.map(encodeURIComponent).join(',') + '">一键串联规划 →</a></div><div class="map-nearby-chips">' +
+          nearbyHtml = '<div class="map-nearby"><div class="map-nearby-head"><h4>' + radarKm + 'km 内顺路景点（' + near.length + ' 处）</h4>' +
+            '<a class="rec-nearby-cta" href="#/planner?dest=' + chainIds.map(encodeURIComponent).join(',') + '&days=' + Math.max(3, chainIds.length) + '&auto=1">一键串联规划 →</a></div><div class="map-nearby-chips">' +
             near.map(n => '<button type="button" class="cmd-pill" data-pick-dest="' + esc(n.d.id) + '">' + esc(n.d.name) + ' · ' + n.km + 'km</button>').join('') +
             '</div></div>';
         }
@@ -175,14 +183,14 @@
         const p = project(lat, 100);
         return '<line x1="22" y1="' + p.y + '" x2="698" y2="' + p.y + '" stroke="var(--line)" stroke-width="0.7" stroke-dasharray="3 4"/>';
       }).join('');
-      /* B24：选中目的地的 300km 地理雷达圈 + 邻近连线 */
+      /* B24/B35：选中目的地的动态地理雷达圈（150/300/600km）+ 邻近连线 */
       let radarSvg = '';
       const nearIds = new Set();
       if (activeDest && CTA.plannerGeo) {
         const ap = project(activeDest.location.lat, activeDest.location.lng);
-        const rx = Math.round(((300 / (111 * Math.max(0.35, Math.cos(activeDest.location.lat * Math.PI / 180)))) / 62) * 632 * 10) / 10;
-        const ry = Math.round(((300 / 111) / 36) * 400 * 10) / 10;
-        const nearPts = index.filter(x => x.id !== activeDest.id && (CTA.plannerGeo.haversineKm(activeDest.location, x.location) || 99999) <= 300);
+        const rx = Math.round(((radarKm / (111 * Math.max(0.35, Math.cos(activeDest.location.lat * Math.PI / 180)))) / 62) * 632 * 10) / 10;
+        const ry = Math.round(((radarKm / 111) / 36) * 400 * 10) / 10;
+        const nearPts = index.filter(x => x.id !== activeDest.id && (CTA.plannerGeo.haversineKm(activeDest.location, x.location) || 99999) <= radarKm);
         nearPts.forEach(n => nearIds.add(n.id));
         const links = nearPts.map(n => {
           const np = project(n.location.lat, n.location.lng);
@@ -235,8 +243,38 @@
       window.removeEventListener('hashchange', cleanupVis);
     });
     el.addEventListener('click', e => {
+      const rBtn = e.target.closest('[data-radar-km]');
+      if (rBtn) {
+        radarKm = parseInt(rBtn.getAttribute('data-radar-km'), 10) || 300;
+        el.querySelectorAll('[data-radar-km]').forEach(b => {
+          const on = parseInt(b.getAttribute('data-radar-km'), 10) === radarKm;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        renderMap();
+        return;
+      }
+      if (e.target.closest('[data-map-random]')) {
+        const pool = filteredList();
+        const src = pool.length ? pool : index;
+        if (src.length) {
+          const others = src.filter(x => x.id !== activeId);
+          const pick = (others.length ? others : src)[Math.floor(Math.random() * (others.length ? others.length : src.length))];
+          activeId = pick.id;
+          renderMap();
+        }
+        return;
+      }
       const pin = e.target.closest('[data-pick-dest]');
       if (!pin) return;
+      activeId = pin.getAttribute('data-pick-dest');
+      renderMap();
+    });
+    svgHost.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const pin = e.target.closest && e.target.closest('[data-pick-dest]');
+      if (!pin) return;
+      e.preventDefault();
       activeId = pin.getAttribute('data-pick-dest');
       renderMap();
     });

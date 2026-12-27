@@ -1301,3 +1301,8 @@ button,a,input,select{touch-action:manipulation}
 .qs-cmd-pill:hover{border-color:var(--brand);color:var(--brand);background:var(--surface)}
 .qs-item.is-active{background:rgba(31,92,77,.10);outline:1px solid rgba(31,92,77,.35)}
 [data-theme="dark"] .qs-item.is-active{background:rgba(78,181,153,.18);outline-color:rgba(78,181,153,.45)}
+
+/* ================= B35 地图页雷达半径切换 + 随机漫游底栏 ================= */
+.map-canvas-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
+.map-canvas-foot .atlas-map-tip{margin:0}
+.map-radar-tools{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
