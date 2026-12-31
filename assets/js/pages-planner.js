@@ -349,6 +349,29 @@
       lines.push('END:VCALENDAR');
       return lines.join('\r\n');
     }
+    /* B39：导出结构化 Markdown (.md) 旅行攻略，自动融合每站个人旅行备忘，适配 Notion / Obsidian / Typora */
+    function buildPlanMarkdown(plan, totalKm) {
+      const days = plan.itinerary || [];
+      const lines = [
+        '# 中国旅行行程单（' + days.length + ' 天 · 自 ' + (plan.startDate || '') + '）',
+        '',
+        '> 由「中国旅行图鉴 China Travel Atlas」生成' + (totalKm > 0 ? ' · 路线直线总跨度约 ' + Math.round(totalKm) + ' km' : ''),
+        '',
+        '## 逐日行程',
+        '',
+      ];
+      days.forEach((day, i) => {
+        const entry = index.find(x => x.id === day.destinationId);
+        const loc = entry ? (entry.province + (entry.city && entry.city !== entry.province ? ' · ' + entry.city : '')) : '';
+        const memo = (CTA.store && typeof CTA.store.getNote === 'function') ? CTA.store.getNote(day.destinationId) : '';
+        lines.push('### DAY ' + String(i + 1).padStart(2, '0') + '（' + (day.date || '') + '）— ' + day.destinationName + (loc ? ' `' + loc + '`' : ''));
+        if (entry && entry.summary) lines.push('- **简介**：' + entry.summary);
+        if (day.activities && day.activities.length) lines.push('- **推荐活动**：' + day.activities.join('、'));
+        if (memo) lines.push('- **我的备忘**：' + memo);
+        lines.push('');
+      });
+      return lines.join('\n');
+    }
     function downloadTextFile(filename, text, mime) {
       try {
         const blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
@@ -493,6 +516,7 @@
           '<button type="button" class="btn-ghost" data-act="share-plan-url">分享行程链接</button>' +
           '<button type="button" class="btn-ghost plan-copy-btn" data-act="copy-plan">复制行程文本</button>' +
           '<button type="button" class="btn-ghost" data-act="export-ics">导出日历 (.ics)</button>' +
+          '<button type="button" class="btn-ghost" data-act="export-md">导出攻略 (.md)</button>' +
           '<button type="button" class="btn-ghost" data-act="print-plan">打印行程</button>' +
           '<button type="button" class="btn-ghost plan-clear-btn" data-act="clear-draft">清空草案</button></div>' : '') + '</div>';
       /* C2-A：计划短于所选天数时说明原因（候选池与已指定目的地的建议天数之和不足，不超 max 凑数）。 */
@@ -637,6 +661,17 @@
           );
         } else {
           CTA.ui.toast('当前浏览器不支持一键复制');
+        }
+        return;
+      }
+      if (act === 'export-md') {
+        const analysis = CTA.plannerGeo ? CTA.plannerGeo.analyzeItinerary(currentPlan.itinerary || [], coordMap) : { totalKm: 0 };
+        const md = buildPlanMarkdown(currentPlan, analysis.totalKm || 0);
+        const fname = 'china-travel-plan-' + (currentPlan.startDate || 'trip') + '.md';
+        if (downloadTextFile(fname, md, 'text/markdown;charset=utf-8')) {
+          CTA.ui.toast('已导出 Markdown 攻略（含个人备忘）');
+        } else {
+          CTA.ui.toast('当前环境不支持文件下载');
         }
         return;
       }

@@ -119,6 +119,7 @@
       if (!items.length) return '';
       return '<div class="active-filters" aria-label="当前筛选条件"><span class="active-filters-label">当前筛选：</span>' +
         items.map(it => '<button type="button" class="filter-chip" data-clear-key="' + it.key + '" aria-label="清除筛选：' + esc(it.label) + '">' + esc(it.label) + ' ✕</button>').join('') +
+        (hasResults ? '<button type="button" class="filter-chip" data-share-filter>分享此筛选</button>' : '') +
         /* 无结果时空态已有“清除全部筛选”按钮，此处不再重复，避免同一屏出现两个相同操作。 */
         (hasResults ? '<button type="button" class="filter-chip filter-chip-clear" data-clear-filters>清除全部</button>' : '') + '</div>';
     }
@@ -461,6 +462,17 @@
         const allSec = document.getElementById('disc-sec-all');
         const grid = allSec ? allSec.querySelector('.card-grid') : results.querySelector('.card-grid');
         if (grid) grid.classList.toggle('is-compact', viewMode === 'list');
+        return;
+      }
+      if (e.target.closest('[data-share-filter]')) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(location.href).then(
+            () => CTA.ui.toast('已复制筛选链接，好友打开即可查看同款目的地列表'),
+            () => CTA.ui.toast('复制失败，请手动复制地址栏链接')
+          );
+        } else {
+          CTA.ui.toast('当前浏览器不支持一键复制');
+        }
         return;
       }
       const single = e.target.closest('[data-clear-key]');
