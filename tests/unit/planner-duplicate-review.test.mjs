@@ -6,8 +6,8 @@ const require = createRequire(import.meta.url);
 const planner = require('../../assets/js/services/planner-service.js');
 const geo = require('../../assets/js/services/planner-geo.js');
 
-/* 真实索引数据（与产品同源）。 */
-const index = JSON.parse(readFileSync(new URL('../../data/destinations-index.json', import.meta.url), 'utf8'));
+/* 42 处历史基线快照（供确定性 ID 断言；实时 115 处不变量由 b27-passport-and-100.test.mjs 校验）。 */
+const index = JSON.parse(readFileSync(new URL('../fixtures/index-42-baseline.json', import.meta.url), 'utf8'));
 const byId = {};
 index.forEach(d => { byId[d.id] = d; });
 const coordMap = {};
