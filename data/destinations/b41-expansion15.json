@@ -1,0 +1,983 @@
+[
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "badaling-great-wall",
+    "name": "八达岭长城",
+    "province": "北京市",
+    "city": "北京市",
+    "district": "延庆区",
+    "adcode": "110119",
+    "location": {
+      "lat": 40.3597,
+      "lng": 116.02,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "mountains",
+      "family",
+      "photography"
+    ],
+    "summary": "明长城最具代表性的雄关地段，地势险要、城墙高大宽阔，北八楼“好汉坡”视野开阔，是中外游客登临万里长城的首选地标。",
+    "highlights": [
+      "登北八楼好汉坡俯瞰燕山群峰蜿蜒城垣",
+      "南线相对清幽的敌楼与古关城遗址",
+      "配套长城博物馆与便捷缆车滑车"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "长城登高徒步",
+      "敌楼风光摄影",
+      "参观中国长城博物馆"
+    ],
+    "transportNotes": "北京北站或清河站乘京张高铁约30分钟直达八达岭长城站，出站步行即达景区。",
+    "seasonNotes": "4月杏花满山、10月红叶漫谷最为惊艳；冬季晴日雪后长城银装素裹但山风凛冽。",
+    "source": {
+      "name": "维基百科：八达岭长城",
+      "url": "https://zh.wikipedia.org/wiki/%E5%85%AB%E8%BE%BE%E5%B2%AD%E9%95%BF%E5%9F%8E",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/badaling-great-wall-1.jpg",
+        "thumb": "assets/img/thumb/badaling-great-wall-1.jpg",
+        "alt": "北京八达岭明长城蜿蜒于燕山山脊之上",
+        "credit": "Taisyo / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Badaling_20120315-1.JPG"
+      },
+      {
+        "src": "assets/img/full/badaling-great-wall-2.jpg",
+        "thumb": "assets/img/thumb/badaling-great-wall-2.jpg",
+        "alt": "八达岭长城雄关敌楼与晴空山色",
+        "credit": "Taisyo / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Badaling_20120315-2.JPG"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "lama-temple",
+    "name": "雍和宫",
+    "province": "北京市",
+    "city": "北京市",
+    "district": "东城区",
+    "adcode": "110101",
+    "location": {
+      "lat": 39.9472,
+      "lng": 116.4172,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "photography"
+    ],
+    "summary": "由清代雍亲王府改建而成的皇家藏传佛教寺院，红墙黄瓦、五进大殿层层递进，万福阁白檀木弥勒大佛举世闻名。",
+    "highlights": [
+      "汉满蒙藏多民族建筑风格融合的皇家古刹",
+      "万福阁高十八米整棵白檀木雕弥勒像",
+      "深秋银杏大道与毗邻的国子监五道营胡同"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "皇家古刹建筑参观",
+      "秋日银杏红墙摄影",
+      "顺游国子监与五道营胡同"
+    ],
+    "transportNotes": "北京地铁2号线、5号线雍和宫站F口出站步行约3分钟即达。",
+    "seasonNotes": "深秋10月底至11月初银杏金黄映衬红墙黄瓦最为出片，建议早间入园更清净。",
+    "source": {
+      "name": "维基百科：雍和宫",
+      "url": "https://zh.wikipedia.org/wiki/%E9%9B%8D%E5%92%8C%E5%AE%AB",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/lama-temple-1.jpg",
+        "thumb": "assets/img/thumb/lama-temple-1.jpg",
+        "alt": "北京雍和宫红墙黄瓦皇家藏传佛教殿宇",
+        "credit": "Rewindat(Pan Xuan) / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20130915-Beijing-Yonghegong_Lama_Temple-Statue_of_Tsong-kha-pa.JPG"
+      },
+      {
+        "src": "assets/img/full/lama-temple-2.jpg",
+        "thumb": "assets/img/thumb/lama-temple-2.jpg",
+        "alt": "雍和宫牌楼与古建院落景观",
+        "credit": "Jan Bockaert / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015-01-14_Yonghe_Temple.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "lingering-garden",
+    "name": "苏州留园",
+    "province": "江苏省",
+    "city": "苏州市",
+    "district": "姑苏区",
+    "adcode": "320508",
+    "location": {
+      "lat": 31.3153,
+      "lng": 120.5922,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "nature",
+      "photography"
+    ],
+    "summary": "中国四大名园之一与世界文化遗产，以精妙的空间曲折变化著称，冠云峰太湖石、楠木殿与曲廊花窗尽显江南造园绝技。",
+    "highlights": [
+      "江南三大名石之首“冠云峰”太湖石",
+      "移步换景的曲折粉墙花窗与长廊",
+      "中、东、西、北四区各具山池与田园意趣"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "江南私家园林建筑赏析",
+      "花窗借景与假山摄影",
+      "顺游山塘街古运河"
+    ],
+    "transportNotes": "苏州地铁2号线石路站下车步行或换乘公交约10分钟可达留园路景区入口。",
+    "seasonNotes": "春季玉兰海棠与深秋红枫最为雅致，细雨天游园更能体会江南园林意境。",
+    "source": {
+      "name": "维基百科：留园",
+      "url": "https://zh.wikipedia.org/wiki/%E7%95%99%E5%9B%AD",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/lingering-garden-1.jpg",
+        "thumb": "assets/img/thumb/lingering-garden-1.jpg",
+        "alt": "苏州留园古典园林水池亭台与曲廊花窗",
+        "credit": "Windmemories / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240203_Lingering_Garden_01.jpg"
+      },
+      {
+        "src": "assets/img/full/lingering-garden-2.jpg",
+        "thumb": "assets/img/thumb/lingering-garden-2.jpg",
+        "alt": "留园冠云峰太湖石与明清庭院景观",
+        "credit": "Windmemories / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240203_Lingering_Garden_02.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "tiger-hill-suzhou",
+    "name": "苏州虎丘",
+    "province": "江苏省",
+    "city": "苏州市",
+    "district": "姑苏区",
+    "adcode": "320508",
+    "location": {
+      "lat": 31.3375,
+      "lng": 120.5764,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "nature",
+      "family",
+      "photography"
+    ],
+    "summary": "素有“吴中第一名胜”之誉的千年古迹，山巅北宋云岩寺塔微微倾斜矗立千年，剑池悬崖石刻承载吴王阖闾传说。",
+    "highlights": [
+      "距今千年的北宋八角七层云岩寺斜塔",
+      "峭壁如削的剑池与“虎丘剑池”石刻",
+      "万景山庄苏派盆景与秋日金黄银杏"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "登虎丘山瞻仰千年斜塔",
+      "探访剑池与憨憨泉古迹",
+      "赏苏派盆景与花会"
+    ],
+    "transportNotes": "苏州地铁6号线虎丘站出站步行即可抵达南门景区入口。",
+    "seasonNotes": "春季花朝节百花争艳、秋季银杏与庙会热闹非凡，半天即可轻松游览。",
+    "source": {
+      "name": "维基百科：虎丘",
+      "url": "https://zh.wikipedia.org/wiki/%E8%99%8E%E4%B8%98",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/tiger-hill-suzhou-1.jpg",
+        "thumb": "assets/img/thumb/tiger-hill-suzhou-1.jpg",
+        "alt": "苏州虎丘山巅千年北宋云岩寺斜塔",
+        "credit": "Wikimedia Commons Contributor / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Routes_du_Kiang-Nan_-_btv1b52505950j_(09_of_46).jpg"
+      },
+      {
+        "src": "assets/img/full/tiger-hill-suzhou-2.jpg",
+        "thumb": "assets/img/thumb/tiger-hill-suzhou-2.jpg",
+        "alt": "虎丘剑池峭壁石刻与江南古园林",
+        "credit": "Wikimedia Commons Contributor / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Routes_du_Kiang-Nan_-_btv1b52505950j_(10_of_46).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "tongli-water-town",
+    "name": "同里古镇",
+    "province": "江苏省",
+    "city": "苏州市",
+    "district": "吴江区",
+    "adcode": "320509",
+    "location": {
+      "lat": 31.1583,
+      "lng": 120.7222,
+      "coordSystem": "WGS-84"
+    },
+    "type": "rural",
+    "themes": [
+      "ancient-town",
+      "historic",
+      "photography"
+    ],
+    "summary": "“醇正水乡，旧时江南”的代表，十五条小河将古镇分割为七座小岛，四十九座古桥相连，世界文化遗产退思园藏于其间。",
+    "highlights": [
+      "世界文化遗产清代贴水名园退思园",
+      "太平、吉利、长庆三桥交汇水乡格局",
+      "穿心弄、明清老街与摇橹船慢时光"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "退思园古典园林参观",
+      "走三桥乘摇橹船",
+      "水乡清晨静谧漫步"
+    ],
+    "transportNotes": "苏州地铁4号线同里站下车，换乘智轨电车或旅游接驳巴士约15分钟直达古镇。",
+    "seasonNotes": "春秋不冷不热，建议清晨或傍晚在河岸茶馆小坐感受原生态水乡烟火气。",
+    "source": {
+      "name": "维基百科：同里镇",
+      "url": "https://zh.wikipedia.org/wiki/%E5%90%8C%E9%87%8C%E9%95%87",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/tongli-water-town-1.jpg",
+        "thumb": "assets/img/thumb/tongli-water-town-1.jpg",
+        "alt": "江苏苏州同里古镇小桥流水与白墙黛瓦",
+        "credit": "Jakub Hałun / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20090920_Tongli_5729.jpg"
+      },
+      {
+        "src": "assets/img/full/tongli-water-town-2.jpg",
+        "thumb": "assets/img/thumb/tongli-water-town-2.jpg",
+        "alt": "同里退思园水亭倒影与江南古石桥",
+        "credit": "Jakub Hałun / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20090920_Tongli_freight_bike_5760.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "xidi-village",
+    "name": "西递古村落",
+    "province": "安徽省",
+    "city": "黄山市",
+    "district": "黟县",
+    "adcode": "341023",
+    "location": {
+      "lat": 29.9044,
+      "lng": 117.9889,
+      "coordSystem": "WGS-84"
+    },
+    "type": "rural",
+    "themes": [
+      "ancient-town",
+      "historic",
+      "photography"
+    ],
+    "summary": "皖南古村落世界文化遗产，始建于北宋，完整保存百余幢明清徽派古民居，胡文光刺史牌楼与精美木雕砖雕堪称“明清民居博物馆”。",
+    "highlights": [
+      "村口巍峨精美的明代胡文光刺史石牌楼",
+      "敬爱堂、履福堂等徽派木雕石雕砖雕三绝",
+      "观景台俯瞰层层马头墙与田园远山"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "徽派明清古民居深度参观",
+      "观景台全景与田园摄影",
+      "与宏村串联徽州古村游"
+    ],
+    "transportNotes": "乘高铁至黟县东站或黄山北站，转乘旅游班车或打车约20–50分钟抵达西递村口。",
+    "seasonNotes": "3–4月村外油菜花海金黄绚烂，10–11月秋色层叠，可与15公里外的宏村同日游览。",
+    "source": {
+      "name": "维基百科：西递村",
+      "url": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E9%80%92%E6%9D%91",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/xidi-village-1.jpg",
+        "thumb": "assets/img/thumb/xidi-village-1.jpg",
+        "alt": "安徽西递古村落明代胡文光牌楼与徽派马头墙",
+        "credit": "Diego Tirira from Quito, Ecuador / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CN_Xidi_0806_(100)_(17213094762).jpg"
+      },
+      {
+        "src": "assets/img/full/xidi-village-2.jpg",
+        "thumb": "assets/img/thumb/xidi-village-2.jpg",
+        "alt": "西递明清青石板古巷与白墙黛瓦民居",
+        "credit": "Diego Tirira from Quito, Ecuador / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CN_Xidi_0806_(106)_(17213093362).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "mount-heng-hunan",
+    "name": "南岳衡山",
+    "province": "湖南省",
+    "city": "衡阳市",
+    "district": "南岳区",
+    "adcode": "430412",
+    "location": {
+      "lat": 27.295,
+      "lng": 112.6906,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "nature",
+      "hiking",
+      "historic"
+    ],
+    "summary": "中华五岳之南岳，以“五岳独秀”著称，七十二峰苍翠连绵，祝融峰观日出云海、南岳大庙古建群与冬日南方雾凇闻名遐迩。",
+    "highlights": [
+      "登海拔1300米祝融峰观云海日出",
+      "山麓宏伟的江南古建群南岳大庙",
+      "藏经殿古林与冬季南方罕见的雾凇奇观"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "祝融峰登山徒步",
+      "南岳大庙历史建筑游览",
+      "冬季赏雾凇冰挂"
+    ],
+    "transportNotes": "乘京广高铁至衡山西站，出站换乘景区直通车约20分钟即达南岳游客中心。",
+    "seasonNotes": "春秋山色明丽宜登山，冬季寒潮过后山顶常现晶莹雾凇，是华南赏雪热门去处。",
+    "source": {
+      "name": "维基百科：衡山",
+      "url": "https://zh.wikipedia.org/wiki/%E8%A1%A1%E5%B1%B1",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/mount-heng-hunan-1.jpg",
+        "thumb": "assets/img/thumb/mount-heng-hunan-1.jpg",
+        "alt": "湖南南岳衡山祝融峰古殿与云海群峰",
+        "credit": "Huangdan2060 / Wikimedia Commons（本站已缩放）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_cement_road_on_Mount_Heng_(Hunan).jpg"
+      },
+      {
+        "src": "assets/img/full/mount-heng-hunan-2.jpg",
+        "thumb": "assets/img/thumb/mount-heng-hunan-2.jpg",
+        "alt": "衡山南岳大庙古建与苍翠山林景观",
+        "credit": "marroyo12 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cairn_at_the_Peak_(37436667606).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "juzizhou-changsha",
+    "name": "长沙橘子洲",
+    "province": "湖南省",
+    "city": "长沙市",
+    "district": "岳麓区",
+    "adcode": "430104",
+    "location": {
+      "lat": 28.1872,
+      "lng": 112.9628,
+      "coordSystem": "WGS-84"
+    },
+    "type": "urban",
+    "themes": [
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "湘江江心绵延五公里的冲积绿洲，与岳麓山隔江相望，洲头青年毛泽东艺术雕塑、橘园绿道与湘江两岸天际线交相辉映。",
+    "highlights": [
+      "洲头气势恢宏的青年毛泽东艺术雕塑",
+      "绵延数公里的湘江亲水步道与柑橘林",
+      "远眺岳麓山与湘江两岸城市夜景"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "洲头雕塑瞻仰打卡",
+      "江心绿洲骑行或小火车漫游",
+      "傍晚湘江日落与夜景摄影"
+    ],
+    "transportNotes": "长沙地铁2号线橘子洲站出站直达景区中心，需提前预约入园时段。",
+    "seasonNotes": "春秋江风和煦、气温舒适，可与对岸岳麓山、岳麓书院安排为同一日行程。",
+    "source": {
+      "name": "维基百科：橘子洲",
+      "url": "https://zh.wikipedia.org/wiki/%E6%A9%98%E5%AD%90%E6%B4%B2",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/juzizhou-changsha-1.jpg",
+        "thumb": "assets/img/thumb/juzizhou-changsha-1.jpg",
+        "alt": "湖南长沙湘江江心橘子洲绿洲与城市天际线",
+        "credit": "Windmemories / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20230127_Cha_Yan_Yue_Se_at_Juzizhou.jpg"
+      },
+      {
+        "src": "assets/img/full/juzizhou-changsha-2.jpg",
+        "thumb": "assets/img/thumb/juzizhou-changsha-2.jpg",
+        "alt": "橘子洲头青年毛泽东艺术雕塑与江岸风光",
+        "credit": "Windmemories / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20230127_KFC_at_Juzizhou.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "huaqing-palace",
+    "name": "华清宫",
+    "province": "陕西省",
+    "city": "西安市",
+    "district": "临潼区",
+    "adcode": "610115",
+    "location": {
+      "lat": 34.3642,
+      "lng": 109.2122,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "背倚骊山、面向渭水的唐代皇家温泉离宫遗址，海棠汤与莲花汤御池遗存、飞霜殿园林与西安事变旧址五间厅在此交汇。",
+    "highlights": [
+      "唐代皇家海棠汤、莲花汤等御用温泉池遗址",
+      "骊山脚下亭台水榭与西安事变五间厅旧址",
+      "入夜实景历史舞剧与唐风宫阙灯光"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "唐代御汤遗址参观",
+      "骊山兵谏亭登高远眺",
+      "与兵马俑串联临潼一日游"
+    ],
+    "transportNotes": "西安地铁9号线华清池站出站步行约5分钟即达，距兵马俑仅约8公里。",
+    "seasonNotes": "春秋气候宜人、骊山晚照动人，非常适合与秦始皇帝陵博物院同日顺游。",
+    "source": {
+      "name": "维基百科：华清池",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%8E%E6%B8%85%E6%B1%A0",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/huaqing-palace-1.jpg",
+        "thumb": "assets/img/thumb/huaqing-palace-1.jpg",
+        "alt": "陕西西安临潼骊山脚下的唐风华清宫园林",
+        "credit": "《人民画报》 / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1962-02_1962%E5%B9%B4_%E9%AA%8A%E5%B1%B1%E4%B9%9D%E9%BE%99%E6%B1%A4.jpg"
+      },
+      {
+        "src": "assets/img/full/huaqing-palace-2.jpg",
+        "thumb": "assets/img/thumb/huaqing-palace-2.jpg",
+        "alt": "华清宫九龙湖飞霜殿古建筑群倒影",
+        "credit": "源義信 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023-10-08_Changsheng_Hall,_Huaqing_Palace_%E8%8F%AF%E6%B8%85%E5%AE%AE%E9%95%B7%E7%94%9F%E6%AE%BF.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "xian-city-wall",
+    "name": "西安城墙",
+    "province": "陕西省",
+    "city": "西安市",
+    "district": "碑林区",
+    "adcode": "610103",
+    "location": {
+      "lat": 34.2519,
+      "lng": 108.9472,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "中国现存规模最大、保存最完整的古代城垣建筑，周长近十四公里，永宁门瓮城、箭楼与城墙环城骑行构成西安标志性体验。",
+    "highlights": [
+      "在十四公里明代城墙顶部环城骑行",
+      "永宁门（南门）宏伟瓮城与古礼迎宾氛围",
+      "傍晚城墙落日与古今交融的长安夜景"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "明城墙环城骑行",
+      "永宁门登城赏古都日落",
+      "城墙灯火夜景摄影"
+    ],
+    "transportNotes": "西安地铁2号线永宁门站出站即达南门登城口，东西北各主要城门均可登城。",
+    "seasonNotes": "春秋傍晚17点后登城最为舒适，既可看落日余晖又可赏华灯初上；夏季正午暴晒注意防暑。",
+    "source": {
+      "name": "维基百科：西安城墙",
+      "url": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%AE%89%E5%9F%8E%E5%A2%99",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/xian-city-wall-1.jpg",
+        "thumb": "assets/img/thumb/xian-city-wall-1.jpg",
+        "alt": "陕西西安永宁门明代城墙城楼与护城河",
+        "credit": "Jean-Baptiste Du Halde / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Du_Halde_-_Description_de_la_Chine_-_Villes_de_Si_ngan_fou_et_Tchouang_lan.jpg"
+      },
+      {
+        "src": "assets/img/full/xian-city-wall-2.jpg",
+        "thumb": "assets/img/thumb/xian-city-wall-2.jpg",
+        "alt": "西安城墙宽阔砖石城垣与古都风貌",
+        "credit": "Albert Herrmann &amp; Georg Westermann / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lo-yang_and_Ch%27ang-an_Ancient_and_Modern_(VI).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "wuhou-shrine",
+    "name": "成都武侯祠",
+    "province": "四川省",
+    "city": "成都市",
+    "district": "武侯区",
+    "adcode": "510107",
+    "location": {
+      "lat": 30.6467,
+      "lng": 104.0483,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "中国唯一一座君臣合祀的祠庙与三国文化圣地，汉昭烈庙、惠陵、诸葛亮殿与红墙夹道翠竹共同沉淀千年蜀汉风骨。",
+    "highlights": [
+      "唐代“三绝碑”与刘备、诸葛亮历代彩塑群",
+      "光影斑驳的经典红墙翠竹夹道",
+      "毗邻惠陵与三国历史文化展陈"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "三国文化古迹深度游览",
+      "红墙竹影古典摄影",
+      "顺游紧邻的锦里古街"
+    ],
+    "transportNotes": "成都地铁3号线、5号线高升桥站下车步行约8分钟可达武侯祠大街正门。",
+    "seasonNotes": "四季皆宜，上午光线斜穿红墙竹林最为静谧出片，可与锦里安排半日联游。",
+    "source": {
+      "name": "维基百科：成都武侯祠",
+      "url": "https://zh.wikipedia.org/wiki/%E6%88%90%E9%83%BD%E6%AD%A6%E4%BE%AF%E7%A5%A0",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/wuhou-shrine-1.jpg",
+        "thumb": "assets/img/thumb/wuhou-shrine-1.jpg",
+        "alt": "四川成都武侯祠红墙竹影与三国古建院落",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:35217-Chengdu_(49060136061).jpg"
+      },
+      {
+        "src": "assets/img/full/wuhou-shrine-2.jpg",
+        "thumb": "assets/img/thumb/wuhou-shrine-2.jpg",
+        "alt": "成都武侯祠汉昭烈庙殿宇与古柏景观",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:35910-Chengdu_(49068217391).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "jinli-ancient-street",
+    "name": "成都锦里古街",
+    "province": "四川省",
+    "city": "成都市",
+    "district": "武侯区",
+    "adcode": "510107",
+    "location": {
+      "lat": 30.6458,
+      "lng": 104.0503,
+      "coordSystem": "WGS-84"
+    },
+    "type": "urban",
+    "themes": [
+      "ancient-town",
+      "family",
+      "photography"
+    ],
+    "summary": "紧邻武侯祠的川西民居风格历史文化街区，青瓦木楼、大红灯笼、戏台茶馆与非遗手作交织出浓郁的成都慢生活烟火气。",
+    "highlights": [
+      "夜幕下大红灯笼高挂的川西木构长街",
+      "古戏台川剧变脸、盖碗茶与非遗糖画皮影",
+      "与武侯祠一墙之隔的“西蜀第一街”风情"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "川西古街灯火夜游",
+      "茶馆品盖碗茶看戏",
+      "蜀中民俗风情摄影"
+    ],
+    "transportNotes": "紧邻武侯祠东侧，乘成都地铁3号线或5号线高升桥站步行约8分钟即达。",
+    "seasonNotes": "傍晚亮灯后氛围最为迷人，适合逛完武侯祠后顺路漫步赏夜景。",
+    "source": {
+      "name": "维基百科：锦里",
+      "url": "https://zh.wikipedia.org/wiki/%E9%94%A6%E9%87%8C",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/jinli-ancient-street-1.jpg",
+        "thumb": "assets/img/thumb/jinli-ancient-street-1.jpg",
+        "alt": "四川成都锦里古街大红灯笼与川西青瓦建筑",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:35218-Chengdu_(49059625278).jpg"
+      },
+      {
+        "src": "assets/img/full/jinli-ancient-street-2.jpg",
+        "thumb": "assets/img/thumb/jinli-ancient-street-2.jpg",
+        "alt": "锦里古街石板小巷与戏台水景",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:35236-Chengdu_(49060129916).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "dazu-rock-carvings",
+    "name": "大足石刻",
+    "province": "重庆市",
+    "city": "重庆市",
+    "district": "大足区",
+    "adcode": "500111",
+    "location": {
+      "lat": 29.7481,
+      "lng": 105.7928,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "photography"
+    ],
+    "summary": "唐末至两宋时期的世界文化遗产摩崖造像群，以宝顶山千手观音、释迦涅槃圣迹图与六道轮回图闻名，代表中国晚期石窟艺术巅峰。",
+    "highlights": [
+      "宝顶山金碧辉煌的南宋千手观音摩崖造像",
+      "长达三十一米的释迦涅槃卧佛圣迹图",
+      "融合儒释道伦理与市井生活的宋代雕刻艺术"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "宝顶山石窟艺术深度研学",
+      "参观大足石刻博物馆",
+      "北山石刻古朴造像探访"
+    ],
+    "transportNotes": "重庆西站或成都东站乘成渝高铁至大足南站，换乘旅游专线巴士约45分钟抵达宝顶山景区。",
+    "seasonNotes": "春秋凉爽最宜户外细品石刻细节，建议搭配讲解或语音导览更能读懂造像背后的故事。",
+    "source": {
+      "name": "维基百科：大足石刻",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E8%B6%B3%E7%9F%B3%E5%88%BB",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/dazu-rock-carvings-1.jpg",
+        "thumb": "assets/img/thumb/dazu-rock-carvings-1.jpg",
+        "alt": "重庆大足石刻宝顶山南宋摩崖造像群",
+        "credit": "Gwydion M. Williams from Coventry, Great Britain / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dazu_Six_Heretical_Teachers.jpg"
+      },
+      {
+        "src": "assets/img/full/dazu-rock-carvings-2.jpg",
+        "thumb": "assets/img/thumb/dazu-rock-carvings-2.jpg",
+        "alt": "大足石刻千手观音与石窟雕刻艺术景观",
+        "credit": "User:Gisling / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dazu_Stone_Carving.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "jokhang-temple",
+    "name": "大昭寺",
+    "province": "西藏自治区",
+    "city": "拉萨市",
+    "district": "城关区",
+    "adcode": "540102",
+    "location": {
+      "lat": 29.6531,
+      "lng": 91.1322,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "ancient-town",
+      "photography"
+    ],
+    "summary": "始建于公元七世纪吐蕃时期的世界文化遗产，环绕寺院的八廓街转经道人流不息，金顶与日光映照出拉萨最深厚的人文心脏。",
+    "highlights": [
+      "一千三百余年历史的吐蕃藏式金顶殿宇",
+      "环绕大昭寺的八廓街古老转经道与广场",
+      "登金顶平台远眺布达拉宫红白宫墙"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "大昭寺古建与唐蕃会盟碑参观",
+      "沿八廓街顺时针慢行感受人文",
+      "大昭寺广场光影摄影"
+    ],
+    "transportNotes": "位于拉萨老城区中心八廓街内，距布达拉宫步行约20分钟，市内打车或公交均十分便捷。",
+    "seasonNotes": "拉萨全年日照充足，冬日暖阳下朝圣氛围尤为浓厚；请尊重当地宗教礼仪，殿内切勿拍照。",
+    "source": {
+      "name": "维基百科：大昭寺",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E6%98%AD%E5%AF%BA",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/jokhang-temple-1.jpg",
+        "thumb": "assets/img/thumb/jokhang-temple-1.jpg",
+        "alt": "西藏拉萨大昭寺广场与鎏金宝顶建筑",
+        "credit": "Yasunori Koide / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_Jokhang_Temple_Tibet.jpg"
+      },
+      {
+        "src": "assets/img/full/jokhang-temple-2.jpg",
+        "thumb": "assets/img/thumb/jokhang-temple-2.jpg",
+        "alt": "大昭寺金顶远眺布达拉宫与拉萨老城",
+        "credit": "Windmemories / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20140505_Halo_over_the_Jokhang.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "qufu-temple-of-confucius",
+    "name": "曲阜三孔（孔庙·孔府·孔林）",
+    "province": "山东省",
+    "city": "济宁市",
+    "district": "曲阜市",
+    "adcode": "370881",
+    "location": {
+      "lat": 35.5978,
+      "lng": 116.9853,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "中国儒家文化发源地与世界文化遗产，孔庙大成殿深浮雕龙柱、孔府衍圣公府邸与古柏参天的孔林共同构成两千五百年文脉画卷。",
+    "highlights": [
+      "孔庙大成殿十根深浮雕盘龙石柱与杏坛",
+      "历代衍圣公居住的“天下第一家”孔府",
+      "古木参天、碑碣林立的孔氏家族墓地孔林"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "三孔世界遗产文化巡礼",
+      "观万仞宫墙开城仪式",
+      "古柏碑林与明清官式建筑摄影"
+    ],
+    "transportNotes": "乘京沪高铁至曲阜东站，出站乘K01路公交或打车约25分钟直达明故城南门。",
+    "seasonNotes": "春秋天朗气清最为舒适，可与距曲阜高铁仅20分钟的泰山串联成齐鲁文化山水线。",
+    "source": {
+      "name": "维基百科：曲阜孔庙、孔林和孔府",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9B%B2%E9%98%9C%E5%AD%94%E5%BA%99%E3%80%81%E5%AD%94%E6%9E%97%E5%92%8C%E5%AD%94%E5%BA%9C",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/qufu-temple-of-confucius-1.jpg",
+        "thumb": "assets/img/thumb/qufu-temple-of-confucius-1.jpg",
+        "alt": "山东曲阜孔庙大成殿红墙黄瓦与深浮雕龙柱",
+        "credit": "Ngguls / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260502_%22Happy_Learning_and_Sprouts_of_Spring%22_performance_at_Zemu_Square,_Luyuan_Village_Scenic_Area,_Qufu_City,_Shandong_02.jpg"
+      },
+      {
+        "src": "assets/img/full/qufu-temple-of-confucius-2.jpg",
+        "thumb": "assets/img/thumb/qufu-temple-of-confucius-2.jpg",
+        "alt": "曲阜三孔古柏碑亭与明清宫殿式古建群",
+        "credit": "Ngguls / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260502_%22Happy_Learning_and_Sprouts_of_Spring%22_performance_at_Zemu_Square,_Luyuan_Village_Scenic_Area,_Qufu_City,_Shandong.jpg"
+      }
+    ]
+  }
+]

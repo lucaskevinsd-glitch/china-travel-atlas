@@ -92,6 +92,67 @@
   }
  },
  {
+  "id": "xidi-village",
+  "name": "西递古村落",
+  "province": "安徽省",
+  "city": "黄山市",
+  "district": "黟县",
+  "type": "rural",
+  "themes": [
+   "ancient-town",
+   "historic",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "皖南古村落世界文化遗产，始建于北宋，完整保存百余幢明清徽派古民居，胡文光刺史牌楼与精美木雕砖雕堪称“明清民居博物馆”。",
+  "coverThumb": "assets/img/thumb/xidi-village-1.jpg",
+  "coverFull": "assets/img/full/xidi-village-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 29.9044,
+   "lng": 117.9889,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "badaling-great-wall",
+  "name": "八达岭长城",
+  "province": "北京市",
+  "city": "北京市",
+  "district": "延庆区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "mountains",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "明长城最具代表性的雄关地段，地势险要、城墙高大宽阔，北八楼“好汉坡”视野开阔，是中外游客登临万里长城的首选地标。",
+  "coverThumb": "assets/img/thumb/badaling-great-wall-1.jpg",
+  "coverFull": "assets/img/full/badaling-great-wall-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 40.3597,
+   "lng": 116.02,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "forbidden-city",
   "name": "故宫博物院",
   "province": "北京市",
@@ -211,6 +272,36 @@
   }
  },
  {
+  "id": "lama-temple",
+  "name": "雍和宫",
+  "province": "北京市",
+  "city": "北京市",
+  "district": "东城区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "由清代雍亲王府改建而成的皇家藏传佛教寺院，红墙黄瓦、五进大殿层层递进，万福阁白檀木弥勒大佛举世闻名。",
+  "coverThumb": "assets/img/thumb/lama-temple-1.jpg",
+  "coverFull": "assets/img/full/lama-temple-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 39.9472,
+   "lng": 116.4172,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "old-summer-palace",
   "name": "圆明园遗址公园",
   "province": "北京市",
@@ -239,6 +330,35 @@
   "location": {
    "lat": 40.0081,
    "lng": 116.2981,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "dazu-rock-carvings",
+  "name": "大足石刻",
+  "province": "重庆市",
+  "city": "重庆市",
+  "district": "大足区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "唐末至两宋时期的世界文化遗产摩崖造像群，以宝顶山千手观音、释迦涅槃圣迹图与六道轮回图闻名，代表中国晚期石窟艺术巅峰。",
+  "coverThumb": "assets/img/thumb/dazu-rock-carvings-1.jpg",
+  "coverFull": "assets/img/full/dazu-rock-carvings-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 29.7481,
+   "lng": 105.7928,
    "coordSystem": "WGS-84"
   }
  },
@@ -1331,6 +1451,38 @@
   }
  },
  {
+  "id": "mount-heng-hunan",
+  "name": "南岳衡山",
+  "province": "湖南省",
+  "city": "衡阳市",
+  "district": "南岳区",
+  "type": "mountain",
+  "themes": [
+   "mountains",
+   "nature",
+   "hiking",
+   "historic"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "中华五岳之南岳，以“五岳独秀”著称，七十二峰苍翠连绵，祝融峰观日出云海、南岳大庙古建群与冬日南方雾凇闻名遐迩。",
+  "coverThumb": "assets/img/thumb/mount-heng-hunan-1.jpg",
+  "coverFull": "assets/img/full/mount-heng-hunan-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 27.295,
+   "lng": 112.6906,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "tianmen-mountain",
   "name": "天门山",
   "province": "湖南省",
@@ -1426,6 +1578,36 @@
   }
  },
  {
+  "id": "juzizhou-changsha",
+  "name": "长沙橘子洲",
+  "province": "湖南省",
+  "city": "长沙市",
+  "district": "岳麓区",
+  "type": "urban",
+  "themes": [
+   "historic",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "湘江江心绵延五公里的冲积绿洲，与岳麓山隔江相望，洲头青年毛泽东艺术雕塑、橘园绿道与湘江两岸天际线交相辉映。",
+  "coverThumb": "assets/img/thumb/juzizhou-changsha-1.jpg",
+  "coverFull": "assets/img/full/juzizhou-changsha-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 28.1872,
+   "lng": 112.9628,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "jilin-rime",
   "name": "吉林雾凇岛",
   "province": "吉林省",
@@ -1516,6 +1698,67 @@
   }
  },
  {
+  "id": "tiger-hill-suzhou",
+  "name": "苏州虎丘",
+  "province": "江苏省",
+  "city": "苏州市",
+  "district": "姑苏区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "nature",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "素有“吴中第一名胜”之誉的千年古迹，山巅北宋云岩寺塔微微倾斜矗立千年，剑池悬崖石刻承载吴王阖闾传说。",
+  "coverThumb": "assets/img/thumb/tiger-hill-suzhou-1.jpg",
+  "coverFull": "assets/img/full/tiger-hill-suzhou-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 31.3375,
+   "lng": 120.5764,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "lingering-garden",
+  "name": "苏州留园",
+  "province": "江苏省",
+  "city": "苏州市",
+  "district": "姑苏区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "nature",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "中国四大名园之一与世界文化遗产，以精妙的空间曲折变化著称，冠云峰太湖石、楠木殿与曲廊花窗尽显江南造园绝技。",
+  "coverThumb": "assets/img/thumb/lingering-garden-1.jpg",
+  "coverFull": "assets/img/full/lingering-garden-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 31.3153,
+   "lng": 120.5922,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "suzhou-humble-garden",
   "name": "苏州拙政园",
   "province": "江苏省",
@@ -1542,6 +1785,36 @@
   "location": {
    "lat": 31.3261,
    "lng": 120.6239,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "tongli-water-town",
+  "name": "同里古镇",
+  "province": "江苏省",
+  "city": "苏州市",
+  "district": "吴江区",
+  "type": "rural",
+  "themes": [
+   "ancient-town",
+   "historic",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "“醇正水乡，旧时江南”的代表，十五条小河将古镇分割为七座小岛，四十九座古桥相连，世界文化遗产退思园藏于其间。",
+  "coverThumb": "assets/img/thumb/tongli-water-town-1.jpg",
+  "coverFull": "assets/img/full/tongli-water-town-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 31.1583,
+   "lng": 120.7222,
    "coordSystem": "WGS-84"
   }
  },
@@ -2123,6 +2396,36 @@
   }
  },
  {
+  "id": "qufu-temple-of-confucius",
+  "name": "曲阜三孔（孔庙·孔府·孔林）",
+  "province": "山东省",
+  "city": "济宁市",
+  "district": "曲阜市",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "中国儒家文化发源地与世界文化遗产，孔庙大成殿深浮雕龙柱、孔府衍圣公府邸与古柏参天的孔林共同构成两千五百年文脉画卷。",
+  "coverThumb": "assets/img/thumb/qufu-temple-of-confucius-1.jpg",
+  "coverFull": "assets/img/full/qufu-temple-of-confucius-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 35.5978,
+   "lng": 116.9853,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "mount-tai",
   "name": "泰山",
   "province": "山东省",
@@ -2333,6 +2636,36 @@
   }
  },
  {
+  "id": "huaqing-palace",
+  "name": "华清宫",
+  "province": "陕西省",
+  "city": "西安市",
+  "district": "临潼区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "背倚骊山、面向渭水的唐代皇家温泉离宫遗址，海棠汤与莲花汤御池遗存、飞霜殿园林与西安事变旧址五间厅在此交汇。",
+  "coverThumb": "assets/img/thumb/huaqing-palace-1.jpg",
+  "coverFull": "assets/img/full/huaqing-palace-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 34.3642,
+   "lng": 109.2122,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "mount-hua",
   "name": "华山",
   "province": "陕西省",
@@ -2388,6 +2721,36 @@
   "location": {
    "lat": 34.3874,
    "lng": 109.2777,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "xian-city-wall",
+  "name": "西安城墙",
+  "province": "陕西省",
+  "city": "西安市",
+  "district": "碑林区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "中国现存规模最大、保存最完整的古代城垣建筑，周长近十四公里，永宁门瓮城、箭楼与城墙环城骑行构成西安标志性体验。",
+  "coverThumb": "assets/img/thumb/xian-city-wall-1.jpg",
+  "coverFull": "assets/img/full/xian-city-wall-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 34.2519,
+   "lng": 108.9472,
    "coordSystem": "WGS-84"
   }
  },
@@ -2476,6 +2839,68 @@
   "location": {
    "lat": 30.7432278,
    "lng": 104.1329312,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "jinli-ancient-street",
+  "name": "成都锦里古街",
+  "province": "四川省",
+  "city": "成都市",
+  "district": "武侯区",
+  "type": "urban",
+  "themes": [
+   "ancient-town",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "紧邻武侯祠的川西民居风格历史文化街区，青瓦木楼、大红灯笼、戏台茶馆与非遗手作交织出浓郁的成都慢生活烟火气。",
+  "coverThumb": "assets/img/thumb/jinli-ancient-street-1.jpg",
+  "coverFull": "assets/img/full/jinli-ancient-street-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 30.6458,
+   "lng": 104.0503,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "wuhou-shrine",
+  "name": "成都武侯祠",
+  "province": "四川省",
+  "city": "成都市",
+  "district": "武侯区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "中国唯一一座君臣合祀的祠庙与三国文化圣地，汉昭烈庙、惠陵、诸葛亮殿与红墙夹道翠竹共同沉淀千年蜀汉风骨。",
+  "coverThumb": "assets/img/thumb/wuhou-shrine-1.jpg",
+  "coverFull": "assets/img/full/wuhou-shrine-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 30.6467,
+   "lng": 104.0483,
    "coordSystem": "WGS-84"
   }
  },
@@ -2748,6 +3173,37 @@
   "location": {
    "lat": 29.6575676,
    "lng": 91.1170188,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "jokhang-temple",
+  "name": "大昭寺",
+  "province": "西藏自治区",
+  "city": "拉萨市",
+  "district": "城关区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "ancient-town",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "始建于公元七世纪吐蕃时期的世界文化遗产，环绕寺院的八廓街转经道人流不息，金顶与日光映照出拉萨最深厚的人文心脏。",
+  "coverThumb": "assets/img/thumb/jokhang-temple-1.jpg",
+  "coverFull": "assets/img/full/jokhang-temple-1.jpg",
+  "shard": "b41-expansion15",
+  "location": {
+   "lat": 29.6531,
+   "lng": 91.1322,
    "coordSystem": "WGS-84"
   }
  },
