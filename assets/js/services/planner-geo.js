@@ -274,7 +274,51 @@
     return out;
   }
 
-  var api = { GEO: GEO, haversineKm: haversineKm, coordOf: coordOf, analyzeItinerary: analyzeItinerary, suggestOrder: suggestOrder, applyOrder: applyOrder, orderByGeography: orderByGeography };
+  /* B44：按第 1 站为起点，对指定目的地 ID 序列做最近邻直线距离顺路重排（不丢失任何 ID，缺坐标项排末尾）。 */
+  function optimizePinOrder(ids, coordMap) {
+    var list = Array.isArray(ids) ? ids.slice() : [];
+    if (list.length < 3) return { order: list, beforeKm: 0, afterKm: 0, savedKm: 0, changed: false };
+    function pathKm(arr) {
+      var s = 0;
+      for (var i = 0; i + 1 < arr.length; i++) {
+        var k = haversineKm(coordOfId(coordMap, arr[i]), coordOfId(coordMap, arr[i + 1]));
+        if (k != null) s += k;
+      }
+      return s;
+    }
+    var beforeKm = pathKm(list);
+    var first = list[0];
+    var firstCoord = coordOfId(coordMap, first);
+    if (!firstCoord) return { order: list, beforeKm: Math.round(beforeKm), afterKm: Math.round(beforeKm), savedKm: 0, changed: false };
+    var withCoord = [], withoutCoord = [];
+    for (var j = 1; j < list.length; j++) {
+      (coordOfId(coordMap, list[j]) ? withCoord : withoutCoord).push(list[j]);
+    }
+    var out = [first];
+    var rest = withCoord.slice();
+    while (rest.length) {
+      var lastC = coordOfId(coordMap, out[out.length - 1]);
+      var bi = 0, bk = Infinity;
+      for (var m = 0; m < rest.length; m++) {
+        var km = haversineKm(lastC, coordOfId(coordMap, rest[m]));
+        if (km != null && km < bk) { bk = km; bi = m; }
+      }
+      out.push(rest[bi]);
+      rest.splice(bi, 1);
+    }
+    out = out.concat(withoutCoord);
+    var afterKm = pathKm(out);
+    var changed = out.some(function (id, idx) { return id !== list[idx]; });
+    return {
+      order: out,
+      beforeKm: Math.round(beforeKm),
+      afterKm: Math.round(afterKm),
+      savedKm: Math.max(0, Math.round(beforeKm - afterKm)),
+      changed: changed,
+    };
+  }
+
+  var api = { GEO: GEO, haversineKm: haversineKm, coordOf: coordOf, analyzeItinerary: analyzeItinerary, suggestOrder: suggestOrder, applyOrder: applyOrder, orderByGeography: orderByGeography, optimizePinOrder: optimizePinOrder };
   if (typeof window !== 'undefined') { window.CTA = window.CTA || {}; CTA.plannerGeo = api; }
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

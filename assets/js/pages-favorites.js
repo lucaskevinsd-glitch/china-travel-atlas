@@ -81,17 +81,42 @@
         '<button type="button" role="tab" class="fav-tab' + (activeTab === 'visited' ? ' active' : '') + '" aria-selected="' + (activeTab === 'visited') + '" data-tab="visited">✓ 我去过的地方 (' + visList.length + ')</button>';
 
       if (activeTab === 'visited') {
+        /* B44：31 省点亮全景清单（无论是否已点亮足迹，均清晰展示各省探索进度，点击直达该省发现页） */
+        const provMap = new Map();
+        index.forEach(d => {
+          const item = provMap.get(d.province) || { name: d.province, total: 0, visited: 0 };
+          item.total += 1;
+          if (visitedIds.indexOf(d.id) !== -1) item.visited += 1;
+          provMap.set(d.province, item);
+        });
+        const provStats = Array.from(provMap.values()).sort((a, b) =>
+          (b.visited > 0 ? 1 : 0) - (a.visited > 0 ? 1 : 0) ||
+          b.visited - a.visited ||
+          b.total - a.total ||
+          a.name.localeCompare(b.name, 'zh-Hans-CN')
+        );
+        const provGridHtml =
+          '<section class="prov-grid-card" aria-label="31 省点亮全景清单">' +
+          '<div class="prov-grid-head"><div><p class="kicker">PROVINCE CHECKLIST · 31 省点亮全景</p>' +
+          '<h3>全国 ' + totalProvs + ' 省级地区探索进度</h3></div>' +
+          '<span class="prov-grid-meta">已点亮 <b>' + visProvs.length + '</b> / ' + totalProvs + ' 省 · 点击省名查看该省全部目的地</span></div>' +
+          '<div class="prov-checklist">' + provStats.map(p => {
+            const cls = 'prov-pill' + (p.visited > 0 ? ' is-lit' : '') + (p.visited >= p.total ? ' is-complete' : '');
+            return '<a class="' + cls + '" href="#/discover?province=' + encodeURIComponent(p.name) + '">' +
+              '<span class="prov-pill-name">' + (p.visited > 0 ? '★ ' : '') + esc(p.name) + '</span>' +
+              '<span class="prov-pill-cnt">' + p.visited + ' / ' + p.total + '</span></a>';
+          }).join('') + '</div></section>';
+
         if (!visList.length) {
           body.innerHTML =
             '<div class="empty-state fav-empty-state">' +
             '<p class="empty-title">还没有点亮任何旅行足迹</p>' +
             '<p class="empty-hint">在图鉴地图或目的地详情页点击「○ 标记去过」，即可用金色印记点亮你的中国旅行护照。</p>' +
             '<div class="empty-actions"><a class="btn" href="#/map">打开图鉴地图点亮足迹</a>' +
-            '<a class="btn-ghost" href="#/discover">浏览全部 ' + index.length + ' 处目的地</a></div></div>';
+            '<a class="btn-ghost" href="#/discover">浏览全部 ' + index.length + ' 处目的地</a></div></div>' +
+            provGridHtml;
           return;
         }
-        const provBadges = '<div class="passport-provs" aria-label="已点亮省份"><span class="muted">已点亮省份（' + visProvs.length + '）：</span>' +
-          visProvs.map(p => '<a class="chip link-chip" href="#/discover?province=' + encodeURIComponent(p) + '">' + esc(p) + '</a>').join('') + '</div>';
         /* B38：中国旅行护照成就勋章（完全基于真实已去过目的地统计） */
         const mtnCnt = visList.filter(d => (d.themes || []).indexOf('mountains') !== -1).length;
         const townCnt = visList.filter(d => (d.themes || []).indexOf('ancient-town') !== -1).length;
@@ -113,7 +138,7 @@
         body.innerHTML =
           miniAtlasHtml(visList, { kicker: 'PASSPORT · 金色足迹地图', title: '我去过的 ' + visList.length + ' 处中国风景', gold: true }) +
           medalsHtml +
-          provBadges +
+          provGridHtml +
           '<div class="card-grid">' + visList.map(d => CTA.ui.destCard(d, { no: index.findIndex(x => x.id === d.id) + 1 })).join('') + '</div>';
         return;
       }

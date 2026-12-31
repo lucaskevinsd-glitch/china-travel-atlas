@@ -1341,3 +1341,23 @@ button,a,input,select{touch-action:manipulation}
 .map-route-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
 .map-route-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .map-route-acts .btn,.map-route-acts .btn-ghost{min-height:34px;padding:5px 12px;font-size:13px;display:inline-flex;align-items:center;text-decoration:none}
+
+/* ================= B44 31 省点亮全景清单 + 规划器一键顺路排序 ================= */
+.prov-grid-card{margin:18px 0 22px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.prov-grid-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.prov-grid-head h3{margin:2px 0 0;font-family:var(--font-display);font-size:20px}
+.prov-grid-meta{font-size:13px;color:var(--ink-soft)}
+.prov-grid-meta b{color:var(--brand);font-variant-numeric:tabular-nums}
+.prov-checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.prov-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink-soft);text-decoration:none;font-size:13px;transition:border-color var(--t-fast),background-color var(--t-fast),transform var(--t-fast)}
+.prov-pill:hover{border-color:var(--brand);color:var(--brand);background:var(--surface);transform:translateY(-1px)}
+.prov-pill-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prov-pill-cnt{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0}
+.prov-pill.is-lit{border-color:#D4A037;background:linear-gradient(135deg,var(--surface) 0%,rgba(212,160,55,.12) 100%);color:var(--ink)}
+.prov-pill.is-lit .prov-pill-name{color:#9A6E12}
+[data-theme="dark"] .prov-pill.is-lit .prov-pill-name{color:#F3CF76}
+.prov-pill.is-lit .prov-pill-cnt{color:#9A6E12}
+[data-theme="dark"] .prov-pill.is-lit .prov-pill-cnt{color:#F3CF76}
+.prov-pill.is-complete{border-width:1.5px;box-shadow:0 2px 8px rgba(212,160,55,.18)}
+#pin-sort-geo{border-color:var(--brand);color:var(--brand)}
+#pin-sort-geo:hover{background:var(--brand);color:var(--brand-ink)}

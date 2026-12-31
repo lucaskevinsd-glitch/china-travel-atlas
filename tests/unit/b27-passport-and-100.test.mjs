@@ -13,9 +13,9 @@ function loadStore(storageImpl) {
   return ctx.CTA.store;
 }
 
-test('B26/B27 正式索引不变量：>= 100 处正式目的地、覆盖全部 31 省且每省 >= 2、坐标与本地图齐全', () => {
+test('B26/B27/B42 正式索引不变量：>= 150 处正式目的地、覆盖全部 31 省且每省 >= 2、坐标与本地图齐全', () => {
   const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/destinations-index.json'), 'utf8'));
-  assert.ok(idx.length >= 100, '期望 >= 100 处，实际 ' + idx.length);
+  assert.ok(idx.length >= 150, '期望 >= 150 处，实际 ' + idx.length);
   const byProv = new Map();
   for (const d of idx) {
     assert.ok(d.id && d.name && d.province, '缺少基础字段: ' + d.id);
@@ -101,4 +101,28 @@ test('B33 目的地个人旅行备忘录：读写、清空及随备份合并导�
   assert.equal(store.getNote('jiuzhaigou'), '秋季看彩林');
   store.setNote('huangshan', '   ');
   assert.equal(store.getNote('huangshan'), '');
+});
+
+test('B44 指定目的地直线距离顺路排序：首站固定、最近邻重排减少折返、缺坐标项保留在末尾', () => {
+  const ctx = { window: {} };
+  ctx.window = ctx;
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/js/services/planner-geo.js'), 'utf8'), ctx);
+  const geo = ctx.CTA.plannerGeo;
+  const coords = {
+    beijing: { lat: 39.9, lng: 116.4 },
+    sanya: { lat: 18.25, lng: 109.5 },
+    tianjin: { lat: 39.13, lng: 117.2 },
+    guilin: { lat: 25.27, lng: 110.29 },
+  };
+  const r = geo.optimizePinOrder(['beijing', 'sanya', 'tianjin', 'guilin'], coords);
+  assert.equal(r.changed, true);
+  assert.deepEqual(Array.from(r.order), ['beijing', 'tianjin', 'guilin', 'sanya']);
+  assert.ok(r.savedKm > 1000, '期望减少 > 1000km 折返，实际 ' + r.savedKm);
+
+  const rMissing = geo.optimizePinOrder(['beijing', 'unknown-id', 'sanya', 'tianjin'], coords);
+  assert.deepEqual(Array.from(rMissing.order), ['beijing', 'tianjin', 'sanya', 'unknown-id']);
+
+  const rShort = geo.optimizePinOrder(['beijing', 'sanya'], coords);
+  assert.equal(rShort.changed, false);
+  assert.deepEqual(Array.from(rShort.order), ['beijing', 'sanya']);
 });

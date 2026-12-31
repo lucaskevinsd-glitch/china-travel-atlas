@@ -19,6 +19,7 @@
       '<div class="pin-picker-head"><div><h3>指定目的地</h3>' +
       '<p class="muted pin-picker-sub">可指定多个必去目的地，按所列顺序优先安排；其余天数按主题与季节自动补全。</p></div>' +
       '<div class="pin-picker-tools">' +
+      '<button type="button" data-act="sort-pins-geo" id="pin-sort-geo" hidden title="以第 1 站为起点，按 Haversine 直线距离最近邻重排">按直线距离顺路排序</button>' +
       '<button type="button" data-act="import-favs" id="pin-import-favs" hidden>从收藏导入</button>' +
       '<button type="button" data-act="clear-pins" id="pin-clear-all" disabled>全部取消</button>' +
       '</div></div>' +
@@ -203,6 +204,8 @@
       el.querySelector('#pin-count').textContent = text;
       const clearBtn = el.querySelector('#pin-clear-all');
       if (clearBtn) clearBtn.disabled = n === 0 && invalidDestIds.length === 0;
+      const sortBtn = el.querySelector('#pin-sort-geo');
+      if (sortBtn) sortBtn.hidden = n < 3 || !CTA.plannerGeo || typeof CTA.plannerGeo.optimizePinOrder !== 'function';
       const importBtn = el.querySelector('#pin-import-favs');
       if (importBtn && CTA.store && typeof CTA.store.getFavorites === 'function') {
         const favs = CTA.store.getFavorites().filter(id => index.some(d => d.id === id) && pinnedIds.indexOf(id) === -1);
@@ -274,6 +277,18 @@
             renderPinUI();
             renderSearchResults(el.querySelector('#pin-search').value);
             CTA.ui.toast('已导入 ' + favs.length + ' 个收藏目的地');
+          }
+        }
+      } else if (act === 'sort-pins-geo') {
+        if (pinnedIds.length >= 3 && CTA.plannerGeo && typeof CTA.plannerGeo.optimizePinOrder === 'function') {
+          const res = CTA.plannerGeo.optimizePinOrder(pinnedIds, coordMap);
+          if (res.changed && res.savedKm > 0) {
+            pinnedIds = res.order;
+            invalidDestIds = [];
+            renderPinUI();
+            CTA.ui.toast('已按直线距离顺路重排（约减少 ' + res.savedKm + ' 公里跨度）');
+          } else {
+            CTA.ui.toast('当前指定顺序已基本顺路，无需调整');
           }
         }
       } else if (act === 'clear-pins') {
