@@ -1,0 +1,1314 @@
+[
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "ming-tombs",
+    "name": "明十三陵",
+    "province": "北京市",
+    "city": "北京市",
+    "district": "昌平区",
+    "adcode": "110114",
+    "location": {
+      "lat": 40.2564,
+      "lng": 116.2242,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "photography"
+    ],
+    "summary": "明代十三位皇帝的陵寝建筑群与世界文化遗产，依燕山天寿山麓而建，神道石像生、长陵祾恩殿与定陵地宫气势恢宏。",
+    "highlights": [
+      "总神道石人石兽雕像与大红门古道",
+      "长陵全金丝楠木柱构筑的祾恩殿",
+      "定陵地下玄宫与明代皇家陵寝规制"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "明十三陵神道漫步",
+      "长陵与定陵遗址参观",
+      "皇家建筑与秋色摄影"
+    ],
+    "transportNotes": "北京地铁昌平线昌平西山口站出站换乘872路等公交约15分钟即达各陵区。",
+    "seasonNotes": "深秋10月下旬至11月初神道两旁银杏与红叶交织最为壮观。",
+    "source": {
+      "name": "维基百科：明十三陵",
+      "url": "https://zh.wikipedia.org/wiki/%E6%98%8E%E5%8D%81%E4%B8%89%E9%99%B5",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/ming-tombs-1.jpg",
+        "thumb": "assets/img/thumb/ming-tombs-1.jpg",
+        "alt": "北京明十三陵总神道石像生与古松柏",
+        "credit": "Hummel, Arthur W. (Arthur William) / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Ming_shi_san_ling_tu)._LOC_gm71005061.jpg"
+      },
+      {
+        "src": "assets/img/full/ming-tombs-2.jpg",
+        "thumb": "assets/img/thumb/ming-tombs-2.jpg",
+        "alt": "明十三陵长陵祾恩殿红墙黄瓦古建",
+        "credit": "Harold Stephen Bucklin / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brick_arches_of_principal_tomb,_by_Harold_Stephen_Bucklin,_c._1923-1924,_from_the_Digital_Commonwealth_-_commonwealth_1j92jz881.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "beihai-park",
+    "name": "北海公园",
+    "province": "北京市",
+    "city": "北京市",
+    "district": "西城区",
+    "adcode": "110102",
+    "location": {
+      "lat": 39.9256,
+      "lng": 116.3886,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "nature",
+      "family",
+      "photography"
+    ],
+    "summary": "中国现存最古老、保存最完整的皇家园林之一，琼华岛藏式白塔、太液池碧波泛舟与琉璃九龙壁共同构成京城经典画卷。",
+    "highlights": [
+      "琼华岛标志性藏式白塔与永安寺",
+      "太液池泛舟荡桨与五龙亭水景",
+      "清代双面琉璃九龙壁与静心斋园中园"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "太液池泛舟赏白塔",
+      "九龙壁与静心斋漫步",
+      "景山与北海中轴线联游"
+    ],
+    "transportNotes": "北京地铁6号线北海北站B口出站步行约3分钟即达北门。",
+    "seasonNotes": "春日桃花映白塔、夏日荷花满湖、秋日菊展银杏均极富京味。",
+    "source": {
+      "name": "维基百科：北海公园",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8C%97%E6%B5%B7%E5%85%AC%E5%9B%AD",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/beihai-park-1.jpg",
+        "thumb": "assets/img/thumb/beihai-park-1.jpg",
+        "alt": "北京北海公园琼华岛白塔与太液池碧波",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:65426-Beijing-Bheihai-Park_(28098012523).jpg"
+      },
+      {
+        "src": "assets/img/full/beihai-park-2.jpg",
+        "thumb": "assets/img/thumb/beihai-park-2.jpg",
+        "alt": "北海公园五龙亭水岸与皇家园林建筑",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:65432-Beijing-Bheihai-Park_(28681091776).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "zhujiajiao",
+    "name": "朱家角古镇",
+    "province": "上海市",
+    "city": "上海市",
+    "district": "青浦区",
+    "adcode": "310118",
+    "location": {
+      "lat": 31.1108,
+      "lng": 121.0539,
+      "coordSystem": "WGS-84"
+    },
+    "type": "rural",
+    "themes": [
+      "ancient-town",
+      "family",
+      "photography"
+    ],
+    "summary": "上海保存最完整的江南水乡古镇，明代五孔放生桥横跨漕港河，北大街明清商铺、课植园与手摇船勾勒近郊慢生活。",
+    "highlights": [
+      "明代五孔石拱放生桥俯瞰河道船影",
+      "清代大清邮局旧址与课植园园林",
+      "临水北大街茶馆与手摇船穿桥体验"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "放生桥与水乡老街漫步",
+      "乘手摇船游览古河道",
+      "近郊周末半日休闲游"
+    ],
+    "transportNotes": "上海地铁17号线朱家角站1号口出站步行约15分钟或换乘短驳车直达古镇入口。",
+    "seasonNotes": "春秋微风和煦最宜逛水乡，工作日前往能避开周末客流高峰。",
+    "source": {
+      "name": "维基百科：朱家角镇",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9C%B1%E5%AE%B6%E8%A7%92%E9%95%87",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/zhujiajiao-1.jpg",
+        "thumb": "assets/img/thumb/zhujiajiao-1.jpg",
+        "alt": "上海朱家角古镇明代五孔放生桥与水乡河道",
+        "credit": "Chensiyuan / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_zhujiajiao_2023_aerial.jpg"
+      },
+      {
+        "src": "assets/img/full/zhujiajiao-2.jpg",
+        "thumb": "assets/img/thumb/zhujiajiao-2.jpg",
+        "alt": "朱家角白墙黛瓦临水街巷与摇橹船",
+        "credit": "Chensiyuan / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_zhujiajiao_ancient_water_town_2023.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "oriental-pearl-tower",
+    "name": "上海东方明珠与陆家嘴",
+    "province": "上海市",
+    "city": "上海市",
+    "district": "浦东新区",
+    "adcode": "310115",
+    "location": {
+      "lat": 31.2397,
+      "lng": 121.4997,
+      "coordSystem": "WGS-84"
+    },
+    "type": "urban",
+    "themes": [
+      "family",
+      "photography"
+    ],
+    "summary": "黄浦江东岸陆家嘴天际线标志性高塔，大小球体串联成“大珠小珠落玉盘”意象，全透明悬空观光廊俯瞰魔都全景。",
+    "highlights": [
+      "259米全透明悬空观光廊俯瞰黄浦江两岸",
+      "陆家嘴摩天大楼群与外滩万国建筑隔江对望",
+      "底层上海城市历史发展陈列馆"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "登高俯瞰上海天际线",
+      "陆家嘴滨江大道漫步",
+      "蓝调时刻城市夜景摄影"
+    ],
+    "transportNotes": "上海地铁2号线、14号线陆家嘴站1号口出站步行约3分钟即达塔底广场。",
+    "seasonNotes": "秋冬季节空气通透度高，傍晚登塔可同时欣赏黄浦江日落与璀璨夜景。",
+    "source": {
+      "name": "维基百科：东方明珠广播电视塔",
+      "url": "https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%96%B9%E6%98%8E%E7%8F%A0%E5%B9%BF%E6%92%AD%E7%94%B5%E8%A7%86%E5%A1%94",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/oriental-pearl-tower-1.jpg",
+        "thumb": "assets/img/thumb/oriental-pearl-tower-1.jpg",
+        "alt": "上海陆家嘴东方明珠电视塔与现代摩天大楼群",
+        "credit": "Dan Lundberg / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1996_-254-13_Shanghai_view_from_The_Bund_(40549601123).jpg"
+      },
+      {
+        "src": "assets/img/full/oriental-pearl-tower-2.jpg",
+        "thumb": "assets/img/thumb/oriental-pearl-tower-2.jpg",
+        "alt": "黄浦江畔东方明珠璀璨夜景天际线",
+        "credit": "Dan Lundberg / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1996_-254-19_Shanghai_view_from_The_Bund_(40549600463).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "ming-xiaoling-mausoleum",
+    "name": "南京明孝陵",
+    "province": "江苏省",
+    "city": "南京市",
+    "district": "玄武区",
+    "adcode": "320102",
+    "location": {
+      "lat": 32.0583,
+      "lng": 118.8439,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "nature",
+      "photography"
+    ],
+    "summary": "明太祖朱元璋陵寝与世界文化遗产，开创明清皇陵规制先河，六百米石象路在深秋化作金陵最负盛名的彩叶画廊。",
+    "highlights": [
+      "神道石象路六种巨型石兽与深秋五彩林荫",
+      "明楼方城明代红墙与梅花山万株梅林",
+      "钟山风景区苍翠林海与古迹群"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "石象路四季风光摄影",
+      "明代皇陵遗址徒步参观",
+      "早春梅花山赏梅"
+    ],
+    "transportNotes": "南京地铁2号线苜蓿园站1号口出站步行约5分钟即达明孝陵3号门。",
+    "seasonNotes": "2–3月梅花山梅花盛开，11月中下旬石象路乌桕、银杏、枫香五彩斑斓最为绝美。",
+    "source": {
+      "name": "维基百科：明孝陵",
+      "url": "https://zh.wikipedia.org/wiki/%E6%98%8E%E5%AD%9D%E9%99%B5",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/ming-xiaoling-mausoleum-1.jpg",
+        "thumb": "assets/img/thumb/ming-xiaoling-mausoleum-1.jpg",
+        "alt": "南京明孝陵神道石象路古石兽与秋日彩林",
+        "credit": "Unknown authorUnknown author / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1912Jimingxiaoling_(cropped).jpg"
+      },
+      {
+        "src": "assets/img/full/ming-xiaoling-mausoleum-2.jpg",
+        "thumb": "assets/img/thumb/ming-xiaoling-mausoleum-2.jpg",
+        "alt": "明孝陵方城明楼红墙与钟山古木",
+        "credit": "Unknown authorUnknown author / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1912Jimingxiaoling.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "xuanwu-lake",
+    "name": "南京玄武湖",
+    "province": "江苏省",
+    "city": "南京市",
+    "district": "玄武区",
+    "adcode": "320102",
+    "location": {
+      "lat": 32.0717,
+      "lng": 118.7961,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "family",
+      "photography"
+    ],
+    "summary": "中国最大的皇家园林湖泊，环洲、樱洲、菱洲、梁洲、翠洲五洲相连，东枕紫金山、西依明城墙，尽览山水城林金陵风韵。",
+    "highlights": [
+      "明城墙台城段俯瞰玄武湖与鸡鸣寺全景",
+      "春季樱洲盛放樱花与夏日十里荷花",
+      "环湖绿道慢跑骑行与落日湖光"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "环湖五洲漫步或泛舟",
+      "登明城墙远眺湖山城林",
+      "春季赏樱与落日摄影"
+    ],
+    "transportNotes": "南京地铁1号线玄武门站、3/4号线鸡鸣寺站出站步行数分钟均可入园。",
+    "seasonNotes": "3月下旬樱花如云、夏季荷花摇曳、秋日水杉红黄相间，免费开放极适合慢游。",
+    "source": {
+      "name": "维基百科：玄武湖",
+      "url": "https://zh.wikipedia.org/wiki/%E7%8E%84%E6%AD%A6%E6%B9%96",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/xuanwu-lake-1.jpg",
+        "thumb": "assets/img/thumb/xuanwu-lake-1.jpg",
+        "alt": "南京玄武湖碧波与紫金山明城墙天际线",
+        "credit": "fish4fish / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20120730%E5%8D%97%E4%BA%AC%E7%8E%84%E6%AD%A6%E6%B9%96%E5%8D%97%E5%B2%B8%E7%9B%9B%E5%A4%8F%E8%8D%B7%E5%A1%98%E5%85%A8%E6%99%AF360_-_panoramio.jpg"
+      },
+      {
+        "src": "assets/img/full/xuanwu-lake-2.jpg",
+        "thumb": "assets/img/thumb/xuanwu-lake-2.jpg",
+        "alt": "玄武湖五洲长堤垂柳与游船风光",
+        "credit": "fish4fish / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20120731%E5%8D%97%E4%BA%AC%E7%8E%84%E6%AD%A6%E6%B9%96%E4%B8%9C%E5%B2%B8%E5%A4%AA%E9%98%B3%E5%AE%AB%E6%97%81%E8%A7%82%E8%90%BD%E6%97%A5%E5%85%A8%E6%99%AF360_-_panoramio.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "leifeng-pagoda",
+    "name": "杭州雷峰塔",
+    "province": "浙江省",
+    "city": "杭州市",
+    "district": "西湖区",
+    "adcode": "330106",
+    "location": {
+      "lat": 30.2311,
+      "lng": 120.1489,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "photography",
+      "family"
+    ],
+    "summary": "矗立西湖南岸夕照山巅的名塔，“雷峰夕照”位列西湖十景，塔基完整保护吴越国砖塔遗址，登顶可360度饱览西湖全景。",
+    "highlights": [
+      "登顶层俯瞰苏堤、三潭印月与西湖全景",
+      "塔底玻璃保护罩内的千年吴越国地宫遗址",
+      "夕阳西下时“雷峰夕照”金辉倒影"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "登塔360度全景俯瞰西湖",
+      "参观吴越古塔遗址与木雕壁画",
+      "傍晚拍摄雷峰夕照"
+    ],
+    "transportNotes": "乘杭州4路、31路、1314路公交至净寺站下车即达南山路景区入口。",
+    "seasonNotes": "晴朗傍晚日落前1小时登塔视野与光影最佳，可顺路游览对面净慈寺与苏堤南口。",
+    "source": {
+      "name": "维基百科：雷峰塔",
+      "url": "https://zh.wikipedia.org/wiki/%E9%9B%B7%E5%B3%B0%E5%A1%94",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/leifeng-pagoda-1.jpg",
+        "thumb": "assets/img/thumb/leifeng-pagoda-1.jpg",
+        "alt": "杭州西湖南岸夕照山巅的五层飞檐雷峰塔",
+        "credit": "张元柏 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009_%E6%9D%AD%E5%B7%9E_%E8%A5%BF%E6%B9%96_-_panoramio_(1).jpg"
+      },
+      {
+        "src": "assets/img/full/leifeng-pagoda-2.jpg",
+        "thumb": "assets/img/thumb/leifeng-pagoda-2.jpg",
+        "alt": "雷峰塔与西湖碧波远山夕照风光",
+        "credit": "Jakub Hałun / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20090524_Hangzhou_7501.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "nanxun-ancient-town",
+    "name": "南浔古镇",
+    "province": "浙江省",
+    "city": "湖州市",
+    "district": "南浔区",
+    "adcode": "330503",
+    "location": {
+      "lat": 30.8753,
+      "lng": 120.4278,
+      "coordSystem": "WGS-84"
+    },
+    "type": "rural",
+    "themes": [
+      "ancient-town",
+      "historic",
+      "photography"
+    ],
+    "summary": "江南六大古镇中文化底蕴深厚、中西建筑交融的一座，小莲庄荷池、嘉业堂藏书楼、张石铭旧宅与百间楼明清河岸静谧优雅。",
+    "highlights": [
+      "绵延四百米的明代沿河民居群百间楼",
+      "晚清巨富私家园林小莲庄与嘉业堂藏书楼",
+      "中西合璧的张石铭旧宅与刘氏梯号红房子"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "百间楼清晨水乡漫步",
+      "探访中西合璧古宅园林",
+      "乘水上巴士慢游古运河"
+    ],
+    "transportNotes": "乘高铁至湖州南浔站，出站打车或乘公交约15分钟即达古镇景区。",
+    "seasonNotes": "夏日小莲庄满池荷花飘香，春秋微风和煦；百间楼清晨晨雾倒影最为动人。",
+    "source": {
+      "name": "维基百科：南浔古镇",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%97%E6%B5%94%E5%8F%A4%E9%95%87",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/nanxun-ancient-town-1.jpg",
+        "thumb": "assets/img/thumb/nanxun-ancient-town-1.jpg",
+        "alt": "浙江湖州南浔古镇百间楼沿河明清民居倒影",
+        "credit": "lienyuan lee / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancient_Canal_of_Nanxun_%E5%8D%97%E6%BD%AF%E5%8F%A4%E9%81%8B%E6%B2%B3_-_panoramio.jpg"
+      },
+      {
+        "src": "assets/img/full/nanxun-ancient-town-2.jpg",
+        "thumb": "assets/img/thumb/nanxun-ancient-town-2.jpg",
+        "alt": "南浔小莲庄古典园林与江南石桥水巷",
+        "credit": "lienyuan lee / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baijianlou,_Nanxun_%E5%8D%97%E6%BD%AF%E7%99%BE%E9%96%93%E6%A8%93_-_panoramio.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "longhu-mountain",
+    "name": "江西龙虎山",
+    "province": "江西省",
+    "city": "鹰潭市",
+    "district": "贵溪市",
+    "adcode": "360681",
+    "location": {
+      "lat": 28.1167,
+      "lng": 116.9667,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "nature",
+      "historic",
+      "photography"
+    ],
+    "summary": "中国丹霞世界自然遗产与道教正一派祖庭，碧绿泸溪河蜿蜒于赤壁丹崖之间，千年崖墓悬棺奇观与竹筏漂流相映成趣。",
+    "highlights": [
+      "乘竹筏漂流泸溪河两岸赤壁丹霞峰林",
+      "绝壁洞穴中的两千六百年前古越悬棺",
+      "上清古镇嗣汉天师府与象鼻山高空栈道"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "泸溪河丹霞竹筏漂流",
+      "悬棺崖墓奇观观赏",
+      "高空丹霞栈道徒步"
+    ],
+    "transportNotes": "乘沪昆高铁至鹰潭北站，换乘K2路或景区旅游专线约40分钟直达游客中心。",
+    "seasonNotes": "春秋水位适中、气候干爽舒适，竹筏穿行红岩绿水间视野极佳。",
+    "source": {
+      "name": "维基百科：龙虎山",
+      "url": "https://zh.wikipedia.org/wiki/%E9%BE%99%E8%99%8E%E5%B1%B1",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/longhu-mountain-1.jpg",
+        "thumb": "assets/img/thumb/longhu-mountain-1.jpg",
+        "alt": "江西鹰潭龙虎山赤壁丹霞峰林与碧绿泸溪河",
+        "credit": "Yumeto / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240206_Cormorant_fishing_in_Longhushan.jpg"
+      },
+      {
+        "src": "assets/img/full/longhu-mountain-2.jpg",
+        "thumb": "assets/img/thumb/longhu-mountain-2.jpg",
+        "alt": "龙虎山丹霞象鼻山奇岩与悬崖栈道",
+        "credit": "Yumeto / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240206_Longhushan_(084545).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "baotu-spring",
+    "name": "济南趵突泉",
+    "province": "山东省",
+    "city": "济南市",
+    "district": "历下区",
+    "adcode": "370102",
+    "location": {
+      "lat": 36.6611,
+      "lng": 117.0156,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "济南七十二名泉之首与“天下第一泉”，三股清冽泉水昼夜喷涌如雪轮翻滚，泉畔观澜亭、漱玉泉与李清照纪念堂雅致清幽。",
+    "highlights": [
+      "三股澄澈泉眼奔涌翻腾的“趵突腾空”奇景",
+      "观澜亭、来鹤桥与垂柳锦鲤古典泉池",
+      "园内李清照纪念堂与漱玉泉古迹"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "观赏三股名泉喷涌",
+      "李清照纪念堂人文漫步",
+      "串联泉城广场与大明湖"
+    ],
+    "transportNotes": "位于济南市中心，距济南站约3公里，多条市内公交直达趵突泉东门或南门。",
+    "seasonNotes": "8至10月雨季过后地下水位最高、泉涌最为壮观；冬日清晨泉面常现云雾润蒸奇景。",
+    "source": {
+      "name": "维基百科：趵突泉",
+      "url": "https://zh.wikipedia.org/wiki/%E8%B6%B5%E7%AA%81%E6%B3%89",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/baotu-spring-1.jpg",
+        "thumb": "assets/img/thumb/baotu-spring-1.jpg",
+        "alt": "山东济南趵突泉三股清泉喷涌与观澜亭古建",
+        "credit": "Yumeto / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20230611_Baotu_Quan_(073347).jpg"
+      },
+      {
+        "src": "assets/img/full/baotu-spring-2.jpg",
+        "thumb": "assets/img/thumb/baotu-spring-2.jpg",
+        "alt": "趵突泉澄澈泉池垂柳与古典园林景致",
+        "credit": "Yumeto / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20230611_Baotu_Quan_(074838).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "daming-lake",
+    "name": "济南大明湖",
+    "province": "山东省",
+    "city": "济南市",
+    "district": "历下区",
+    "adcode": "370102",
+    "location": {
+      "lat": 36.6733,
+      "lng": 117.0264,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "historic",
+      "family",
+      "photography"
+    ],
+    "summary": "由济南众多天然泉水汇流而成的繁华都市名湖，“四面荷花三面柳，一城山色半城湖”，超然楼亮灯夜景与历下亭古韵流芳。",
+    "highlights": [
+      "湖心小岛历下亭与唐代杜甫名句遗风",
+      "夜幕下金色璀璨的江北第一楼超然楼",
+      "夏日满湖碧荷与湖畔老街曲水亭街"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "环湖赏荷乘画舫游湖",
+      "傍晚观超然楼亮灯仪式",
+      "顺游曲水亭街与芙蓉街"
+    ],
+    "transportNotes": "距趵突泉步行约20分钟，多条济南公交线路直达大明湖西南门或南门。",
+    "seasonNotes": "夏季7–8月荷花盛开最为经典，春秋气候宜人，适合傍晚漫步赏超然楼夜景。",
+    "source": {
+      "name": "维基百科：大明湖",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E6%98%8E%E6%B9%96",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/daming-lake-1.jpg",
+        "thumb": "assets/img/thumb/daming-lake-1.jpg",
+        "alt": "山东济南大明湖碧波垂柳与古典亭台楼阁",
+        "credit": "HMGiovanniV / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chaoran_Tower,_Daming_Lake,_Jinan_in_October_2019.jpg"
+      },
+      {
+        "src": "assets/img/full/daming-lake-2.jpg",
+        "thumb": "assets/img/thumb/daming-lake-2.jpg",
+        "alt": "大明湖超然楼飞檐古建与湖光倒影",
+        "credit": "Gmbsfd / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Daming_Lake_20171105-1.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "white-horse-temple",
+    "name": "洛阳白马寺",
+    "province": "河南省",
+    "city": "洛阳市",
+    "district": "洛龙区",
+    "adcode": "410311",
+    "location": {
+      "lat": 34.7236,
+      "lng": 112.5997,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "photography"
+    ],
+    "summary": "始建于东汉永平十一年的中国第一座官办佛教寺院，尊称“释源祖庭”，除传统汉传古刹外还汇聚印、泰、缅多国风格佛殿群。",
+    "highlights": [
+      "近两千年历史的东汉释源古刹与齐云塔",
+      "印度、泰国、缅甸国际佛殿苑异域建筑群",
+      "红墙古柏与静谧肃穆的千年禅院"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "千年祖庭古建巡礼",
+      "四国风格佛殿建筑摄影",
+      "与龙门石窟串联洛阳古都游"
+    ],
+    "transportNotes": "洛阳站或洛阳龙门站乘56路/58路公交或打车约30–40分钟直达白马寺广场。",
+    "seasonNotes": "4月洛阳牡丹花会期间与深秋银杏红墙时节最为雅致。",
+    "source": {
+      "name": "维基百科：白马寺",
+      "url": "https://zh.wikipedia.org/wiki/%E7%99%BD%E9%A9%AC%E5%AF%BA",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/white-horse-temple-1.jpg",
+        "thumb": "assets/img/thumb/white-horse-temple-1.jpg",
+        "alt": "河南洛阳东汉古刹白马寺山门与红墙古柏",
+        "credit": "Anandajoti / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:195_Establishing_the_White_Horse_Temple_in_Changan,_China.jpg"
+      },
+      {
+        "src": "assets/img/full/white-horse-temple-2.jpg",
+        "thumb": "assets/img/thumb/white-horse-temple-2.jpg",
+        "alt": "洛阳白马寺齐云塔与多国风格佛殿建筑",
+        "credit": "Gary Todd / Wikimedia Commons（本站已缩放）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011-06_White_Horse_Temple_01_-_Statue_Honoring_2_White_Horses_which_brought_Buddhist_Sutras_%26_2_Monks_from_India.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "yueyang-tower",
+    "name": "岳阳楼",
+    "province": "湖南省",
+    "city": "岳阳市",
+    "district": "岳阳楼区",
+    "adcode": "430602",
+    "location": {
+      "lat": 29.3831,
+      "lng": 113.0956,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "nature",
+      "photography"
+    ],
+    "summary": "矗立八百里洞庭湖畔的江南三大名楼之一，纯木盔顶结构举世罕见，因北宋范仲淹千古名篇《岳阳楼记》而名扬天下。",
+    "highlights": [
+      "独特如古代将军头盔的纯木如意斗拱盔顶",
+      "登楼俯瞰烟波浩渺的八百里洞庭湖与君山岛",
+      "历代名家《岳阳楼记》雕屏与汴河街古街"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "登岳阳楼远眺洞庭烟波",
+      "品读《岳阳楼记》历史展陈",
+      "乘船顺游湖心君山岛"
+    ],
+    "transportNotes": "乘京广高铁至岳阳东站，出站换乘游1路公交或打车约25分钟即达景区。",
+    "seasonNotes": "春秋湖面视野开阔、落日余晖洒满洞庭湖面极为壮阔。",
+    "source": {
+      "name": "维基百科：岳阳楼",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B2%B3%E9%98%B3%E6%A5%BC",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/yueyang-tower-1.jpg",
+        "thumb": "assets/img/thumb/yueyang-tower-1.jpg",
+        "alt": "湖南岳阳洞庭湖畔独特盔顶结构的岳阳楼",
+        "credit": "Wikimedia Commons Contributor / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:211905-1.jpg"
+      },
+      {
+        "src": "assets/img/full/yueyang-tower-2.jpg",
+        "thumb": "assets/img/thumb/yueyang-tower-2.jpg",
+        "alt": "登岳阳楼远眺八百里洞庭湖水天一色",
+        "credit": "Huangdan2060 / Wikimedia Commons（本站已缩放）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_scale_model_of_Yueyang_Tower_in_Yueyang,_Hunan,_China.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "east-lake-wuhan",
+    "name": "武汉东湖",
+    "province": "湖北省",
+    "city": "武汉市",
+    "district": "武昌区",
+    "adcode": "420106",
+    "location": {
+      "lat": 30.5567,
+      "lng": 114.405,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "family",
+      "photography"
+    ],
+    "summary": "水域辽阔的城中大湖与生态风景区，百余公里世界级东湖绿道串联听涛、磨山樱园、落雁湿地与楚天台，四季皆有盛景。",
+    "highlights": [
+      "春季绚烂如霞的东湖磨山樱花园",
+      "全长百余公里的世界级滨湖骑行绿道",
+      "落雁景区水上杉林与行吟阁人文风物"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "东湖绿道骑行漫游",
+      "春季磨山赏樱与磨山索道",
+      "落雁湿地水杉栈道摄影"
+    ],
+    "transportNotes": "武汉地铁8号线梨园站出站步行即达东湖绿道湖光序曲入口。",
+    "seasonNotes": "3月下旬樱花盛放、11月水杉红遍湿地最为惊艳，租辆单车沿湖骑行体验极佳。",
+    "source": {
+      "name": "维基百科：武汉东湖",
+      "url": "https://zh.wikipedia.org/wiki/%E6%AD%A6%E6%B1%89%E4%B8%9C%E6%B9%96",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/east-lake-wuhan-1.jpg",
+        "thumb": "assets/img/thumb/east-lake-wuhan-1.jpg",
+        "alt": "湖北武汉东湖辽阔碧波与磨山樱园亭台",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:61507-Wuhan_(49074188222).jpg"
+      },
+      {
+        "src": "assets/img/full/east-lake-wuhan-2.jpg",
+        "thumb": "assets/img/thumb/east-lake-wuhan-2.jpg",
+        "alt": "武汉东湖绿道湖岸垂柳与水上杉林风光",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:61510-Wuhan_(49074189402).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "elephant-trunk-hill",
+    "name": "桂林象鼻山",
+    "province": "广西壮族自治区",
+    "city": "桂林市",
+    "district": "象山区",
+    "adcode": "450304",
+    "location": {
+      "lat": 25.2683,
+      "lng": 110.2953,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "family",
+      "photography"
+    ],
+    "summary": "桂林城徽与漓江畔经典喀斯特地标，临江石山酷似巨象伸鼻饮水，象鼻与山体间的天然水月洞在江面映出“象山水月”奇观。",
+    "highlights": [
+      "酷似巨象临江饮水的天然喀斯特石山",
+      "水月洞半圆洞门与江水倒影合为满月",
+      "山巅明代普贤塔与宋代摩崖石刻"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "江岸观景台拍摄象鼻山全景",
+      "登象山探访普贤塔与水月洞",
+      "顺游两江四湖日月双塔"
+    ],
+    "transportNotes": "位于桂林市中心滨江路，距桂林站约2公里，步行或乘公交数分钟即达且免费预约入园。",
+    "seasonNotes": "4–10月漓江水量充沛倒影清晰，晴朗上午顺光拍摄象鼻山倒影效果最佳。",
+    "source": {
+      "name": "维基百科：象鼻山",
+      "url": "https://zh.wikipedia.org/wiki/%E8%B1%A1%E9%BC%BB%E5%B1%B1",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/elephant-trunk-hill-1.jpg",
+        "thumb": "assets/img/thumb/elephant-trunk-hill-1.jpg",
+        "alt": "广西桂林漓江畔酷似巨象饮水的象鼻山",
+        "credit": "vlk807 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%27Elephant_montain%27_-_panoramio.jpg"
+      },
+      {
+        "src": "assets/img/full/elephant-trunk-hill-2.jpg",
+        "thumb": "assets/img/thumb/elephant-trunk-hill-2.jpg",
+        "alt": "桂林象鼻山水月洞倒影与喀斯特峰林",
+        "credit": "S5A-0043 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:(CHN-Guangxi)_Elephant_Trunk_Hill_2024-11-25_-_1.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "longji-rice-terraces",
+    "name": "龙脊梯田",
+    "province": "广西壮族自治区",
+    "city": "桂林市",
+    "district": "龙胜各族自治县",
+    "adcode": "450328",
+    "location": {
+      "lat": 25.7647,
+      "lng": 110.1233,
+      "coordSystem": "WGS-84"
+    },
+    "type": "rural",
+    "themes": [
+      "nature",
+      "hiking",
+      "photography"
+    ],
+    "summary": "元明以来壮族与瑶族先民开垦的磅礴高山梯田群，层层田埂如链似带盘绕千米山坡，平安寨与金坑大寨四季幻化万千色彩。",
+    "highlights": [
+      "金坑大寨西山韶乐与千层天梯日出云海",
+      "平安寨“九龙五虎”与“七星伴月”经典机位",
+      "壮瑶吊脚木楼村寨与梯田山间徒步"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "梯田日出云海摄影",
+      "金坑大寨至平安寨徒步",
+      "入住吊脚楼体验壮瑶村寨"
+    ],
+    "transportNotes": "距桂林市区约90公里，可从桂林琴潭客运站乘直达旅游专线或包车约2小时抵达。",
+    "seasonNotes": "5–6月灌水镜面如银带、7–8月满山翠绿、9月底至10月中旬金黄稻浪最为壮美。",
+    "source": {
+      "name": "维基百科：龙胜梯田",
+      "url": "https://zh.wikipedia.org/wiki/%E9%BE%99%E8%83%9C%E6%A2%AF%E7%94%B0",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/longji-rice-terraces-1.jpg",
+        "thumb": "assets/img/thumb/longji-rice-terraces-1.jpg",
+        "alt": "广西桂林龙脊梯田层层盘绕高山的金色稻浪",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:87600-Longsheng_(49040282628).jpg"
+      },
+      {
+        "src": "assets/img/full/longji-rice-terraces-2.jpg",
+        "thumb": "assets/img/thumb/longji-rice-terraces-2.jpg",
+        "alt": "龙脊梯田灌水镜面与壮瑶吊脚楼村寨",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:87601-Longsheng_(44113475905).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "yangshuo-west-street",
+    "name": "阳朔西街与十里画廊",
+    "province": "广西壮族自治区",
+    "city": "桂林市",
+    "district": "阳朔县",
+    "adcode": "450321",
+    "location": {
+      "lat": 24.7778,
+      "lng": 110.4967,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "ancient-town",
+      "photography"
+    ],
+    "summary": "喀斯特奇峰环抱中的桂林山水精华所在，遇龙河竹筏漂流、十里画廊田园骑行与中西风情交融的百年西街令人流连忘返。",
+    "highlights": [
+      "遇龙河人工竹筏轻漂碧水峰林画卷",
+      "十里画廊骑行穿行稻田与月亮山奇峰",
+      "夜幕下灯火繁华的百年青石板西街"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 2,
+      "max": 3
+    },
+    "activities": [
+      "遇龙河竹筏漂流",
+      "十里画廊电动车或单车骑行",
+      "西街漫步与兴坪老寨山观日落"
+    ],
+    "transportNotes": "乘贵广高铁至阳朔站，出站换乘高铁专线大巴约50分钟直达阳朔县城。",
+    "seasonNotes": "4–10月山水苍翠、遇龙河水温宜人；雨后初晴群峰云雾缭绕如水墨国画。",
+    "source": {
+      "name": "维基百科：阳朔县",
+      "url": "https://zh.wikipedia.org/wiki/%E9%98%B3%E6%9C%94%E5%8E%BF",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/yangshuo-west-street-1.jpg",
+        "thumb": "assets/img/thumb/yangshuo-west-street-1.jpg",
+        "alt": "广西阳朔遇龙河碧水倒映喀斯特峰林画卷",
+        "credit": "Chensiyuan / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_aerial_yangshuo_panorama_2017.jpg"
+      },
+      {
+        "src": "assets/img/full/yangshuo-west-street-2.jpg",
+        "thumb": "assets/img/thumb/yangshuo-west-street-2.jpg",
+        "alt": "阳朔十里画廊田园风光与连绵奇峰",
+        "credit": "chensiyuan / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_guilin_panorama_2011_(cropped).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "baiyun-mountain",
+    "name": "广州白云山",
+    "province": "广东省",
+    "city": "广州市",
+    "district": "白云区",
+    "adcode": "440111",
+    "location": {
+      "lat": 23.1833,
+      "lng": 113.2975,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "nature",
+      "hiking",
+      "family"
+    ],
+    "summary": "素称“羊城第一秀”的南粤名山，三十余座苍翠山峰连绵起伏，登摩星岭可俯瞰广州城景与珠江新城天际线，云台花园四季繁花似锦。",
+    "highlights": [
+      "登顶广州第一峰摩星岭俯瞰羊城与广州塔",
+      "南麓四季花团锦簇的云台花园与索道",
+      "鸣春谷、桃花涧与林荫登山绿道"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "林荫步道登山徒步",
+      "摩星岭俯瞰广州天际线",
+      "云台花园赏花休闲"
+    ],
+    "transportNotes": "广州地铁11号线云台花园站出站即达南门，多条公交亦可直达西门或柯子岭门。",
+    "seasonNotes": "秋冬与初春凉爽舒适最宜登山，早春桃花涧桃花盛开如霞。",
+    "source": {
+      "name": "维基百科：白云山 (广州)",
+      "url": "https://zh.wikipedia.org/wiki/%E7%99%BD%E4%BA%91%E5%B1%B1_(%E5%B9%BF%E5%B7%9E)",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/baiyun-mountain-1.jpg",
+        "thumb": "assets/img/thumb/baiyun-mountain-1.jpg",
+        "alt": "广州白云山苍翠群峰与远眺珠江新城天际线",
+        "credit": "Unknown authorUnknown author / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1916%E5%BB%A3%E5%B7%9E%E7%99%BD%E9%9B%B2%E5%B1%B1.jpg"
+      },
+      {
+        "src": "assets/img/full/baiyun-mountain-2.jpg",
+        "thumb": "assets/img/thumb/baiyun-mountain-2.jpg",
+        "alt": "白云山林荫山道与岭南亭阁风光",
+        "credit": "蒋鹏飞 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006%E7%99%BD%E4%BA%91%E5%B1%B1_-_panoramio.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "chen-clan-ancestral-hall",
+    "name": "广州陈家祠",
+    "province": "广东省",
+    "city": "广州市",
+    "district": "荔湾区",
+    "adcode": "440103",
+    "location": {
+      "lat": 23.1258,
+      "lng": 113.245,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "photography"
+    ],
+    "summary": "清光绪年间合广东七十二县陈氏宗族之力修建的岭南建筑艺术明珠，以“三雕二塑一铸一画”的极致屋脊陶塑与木雕工艺闻名全国。",
+    "highlights": [
+      "色彩斑斓、人物栩栩如生的岭南屋脊灰塑与陶塑",
+      "精雕细镂的木雕屏门、砖雕与石雕工艺",
+      "三进九堂对称院落与广东民间工艺博物馆"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "岭南传统建筑装饰艺术鉴赏",
+      "广东民间工艺展陈参观",
+      "屋脊陶塑与青砖院落摄影"
+    ],
+    "transportNotes": "广州地铁1号线、8号线陈家祠站D口出站步行约2分钟即达正门。",
+    "seasonNotes": "全年皆宜，馆内庭院与展厅交替，晴日蓝天映衬彩色陶塑屋脊尤为惊艳。",
+    "source": {
+      "name": "维基百科：陈家祠",
+      "url": "https://zh.wikipedia.org/wiki/%E9%99%88%E5%AE%B6%E7%A5%A0",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/chen-clan-ancestral-hall-1.jpg",
+        "thumb": "assets/img/thumb/chen-clan-ancestral-hall-1.jpg",
+        "alt": "广州陈家祠精美繁复的岭南屋脊陶塑与灰塑",
+        "credit": "Windmemories / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20170305_Chen_Clan_Ancestral_Hall.jpg"
+      },
+      {
+        "src": "assets/img/full/chen-clan-ancestral-hall-2.jpg",
+        "thumb": "assets/img/thumb/chen-clan-ancestral-hall-2.jpg",
+        "alt": "陈家祠青砖院落与传统木雕门廊建筑",
+        "credit": "Yumeto / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20251227_Guangdong_Minjian_Gongyi_Bowuguan_(164052).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "du-fu-thatched-cottage",
+    "name": "成都杜甫草堂",
+    "province": "四川省",
+    "city": "成都市",
+    "district": "青羊区",
+    "adcode": "510105",
+    "location": {
+      "lat": 30.6594,
+      "lng": 104.0289,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "nature",
+      "photography"
+    ],
+    "summary": "唐代大诗人杜甫流寓成都时的故居遗址，浣花溪畔楠木参天、翠竹掩映红墙，茅屋故居、工部祠与大雅堂沉淀浓厚诗意。",
+    "highlights": [
+      "复建的唐代川西茅屋故居与柴门小桥",
+      "曲径通幽的红墙翠竹花径与影壁",
+      "工部祠、少陵草堂碑亭与唐代遗址陈列馆"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "诗人故居园林静心漫步",
+      "花径红墙翠竹摄影",
+      "顺游紧邻的浣花溪公园"
+    ],
+    "transportNotes": "成都地铁4号线草堂北路站B口出站步行约10分钟即可抵达北门。",
+    "seasonNotes": "四季清幽宜人，冬春腊梅与海棠先后绽放，细雨中游草堂别具诗情画意。",
+    "source": {
+      "name": "维基百科：杜甫草堂",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9D%9C%E7%94%AB%E8%8D%89%E5%A0%82",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/du-fu-thatched-cottage-1.jpg",
+        "thumb": "assets/img/thumb/du-fu-thatched-cottage-1.jpg",
+        "alt": "四川成都杜甫草堂茅屋故居与翠竹流水园林",
+        "credit": "Gary Todd from Xinzheng, China / Wikimedia Commons（本站已缩放）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Thatched_Cottage%22_Screen,_Dufu_Park,_Chengdu_(9964170224).jpg"
+      },
+      {
+        "src": "assets/img/full/du-fu-thatched-cottage-2.jpg",
+        "thumb": "assets/img/thumb/du-fu-thatched-cottage-2.jpg",
+        "alt": "杜甫草堂花径红墙与唐代诗人碑亭",
+        "credit": "xiquinhosilva / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:35297-Chengdu_(49060137631).jpg"
+      }
+    ]
+  }
+]
