@@ -55,12 +55,14 @@
       '<div class="passport-bar" id="map-passport" aria-label="旅行护照进度"></div>' +
       '<div class="map-layout">' +
       '<div class="map-canvas-card"><div id="map-svg-host"></div>' +
+      '<div class="map-route-bar" id="map-route-bar" hidden aria-label="地图连线选点路线栏"></div>' +
       '<div class="map-canvas-foot"><p class="atlas-map-tip" id="map-hover-tip">点击任意坐标点查看详情与周边联动。</p>' +
       '<div class="map-radar-tools"><span class="muted">雷达半径：</span>' +
       '<span class="disc-view-seg" role="group" aria-label="邻近雷达半径">' +
       '<button type="button" class="disc-view-btn" data-radar-km="150" aria-pressed="false">150km</button>' +
       '<button type="button" class="disc-view-btn active" data-radar-km="300" aria-pressed="true">300km</button>' +
       '<button type="button" class="disc-view-btn" data-radar-km="600" aria-pressed="false">600km</button></span>' +
+      '<button type="button" class="disc-tool-btn map-route-btn" data-toggle-route aria-pressed="false">✦ 地图连线选点</button>' +
       '<button type="button" class="disc-tool-btn" data-map-random>随机漫游</button></div></div></div>' +
       '<aside class="map-preview-panel" id="map-preview" aria-label="目的地预览"></aside></div>';
 
@@ -80,6 +82,9 @@
     }
 
     let radarKm = 300;
+    let routeMode = false;
+    let routeIds = [];
+    const routeBarEl = el.querySelector('#map-route-bar');
     const reqId = params && params.dest ? params.dest : '';
     let activeId = (reqId && index.some(x => x.id === reqId))
       ? reqId
@@ -213,10 +218,42 @@
           (sel ? '<text x="' + p.x + '" y="' + (p.y - 16) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">' + esc(d.name) + '</text>' : '') +
           '<title>' + esc(d.name) + '（' + esc(d.province) + '）</title></g>';
       }).join('');
+      /* B43：地图连线选点 SVG 路线层与底部交互条 */
+      let routeSvg = '';
+      const routePts = routeIds.map(id => index.find(x => x.id === id)).filter(Boolean);
+      if (routePts.length >= 2) {
+        let totalKm = 0;
+        for (let k = 0; k + 1 < routePts.length; k++) {
+          const a = project(routePts[k].location.lat, routePts[k].location.lng);
+          const b = project(routePts[k + 1].location.lat, routePts[k + 1].location.lng);
+          if (CTA.plannerGeo) totalKm += (CTA.plannerGeo.haversineKm(routePts[k].location, routePts[k + 1].location) || 0);
+          routeSvg += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="var(--brand)" stroke-width="2.4" stroke-dasharray="6 4" opacity="0.9"/>';
+        }
+        routePts.forEach((d, k) => {
+          const p = project(d.location.lat, d.location.lng);
+          routeSvg += '<g pointer-events="none"><circle cx="' + p.x + '" cy="' + p.y + '" r="9.5" fill="var(--brand)" stroke="#fff" stroke-width="1.8"/>' +
+            '<text x="' + p.x + '" y="' + (p.y + 3.5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">' + (k + 1) + '</text></g>';
+        });
+        if (routeBarEl) {
+          routeBarEl.hidden = false;
+          routeBarEl.innerHTML = '<div class="map-route-chips"><strong>已连线 ' + routePts.length + ' 站</strong><span class="muted">（直线跨度约 ' + Math.round(totalKm) + ' km）</span>' +
+            routePts.map((d, k) => '<span class="cmp-chip">' + (k + 1) + '. ' + esc(d.name) + '<button type="button" data-route-rm="' + esc(d.id) + '" aria-label="移除">×</button></span>').join('') +
+            '</div><div class="map-route-acts"><button type="button" class="btn-ghost" data-route-clear>清空</button>' +
+            '<a class="btn" href="#/planner?dest=' + routePts.map(d => encodeURIComponent(d.id)).join(',') + '&days=' + Math.max(3, routePts.length) + '&auto=1">生成这条路线行程 →</a></div>';
+        }
+      } else if (routeBarEl) {
+        if (routeMode) {
+          routeBarEl.hidden = false;
+          routeBarEl.innerHTML = '<div class="map-route-chips"><strong>地图连线选点已开启</strong><span class="muted">点击地图上的 2–6 个坐标点即可串联自定义路线' + (routePts.length === 1 ? '（已选第 1 站：' + esc(routePts[0].name) + '）' : '') + '</span></div>' +
+            (routePts.length ? '<div class="map-route-acts"><button type="button" class="btn-ghost" data-route-clear>清空</button></div>' : '');
+        } else {
+          routeBarEl.hidden = true;
+        }
+      }
       svgHost.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="china-atlas-svg map-full-svg" role="img" aria-label="中国目的地坐标分布图">' +
         grid + (CTA.chinaSilhouetteSvg ? CTA.chinaSilhouetteSvg(project) : '') + radarSvg +
         '<text x="690" y="28" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted)">N ↑ · WGS-84 · ' + list.length + ' 处</text>' +
-        dots + '</svg>';
+        dots + routeSvg + '</svg>';
       renderPreview(activeDest);
     }
 
@@ -243,6 +280,26 @@
       window.removeEventListener('hashchange', cleanupVis);
     });
     el.addEventListener('click', e => {
+      const toggleRouteBtn = e.target.closest('[data-toggle-route]');
+      if (toggleRouteBtn) {
+        routeMode = !routeMode;
+        toggleRouteBtn.classList.toggle('active', routeMode);
+        toggleRouteBtn.setAttribute('aria-pressed', String(routeMode));
+        toggleRouteBtn.textContent = routeMode ? '✓ 退出连线模式' : '✦ 地图连线选点';
+        renderMap();
+        return;
+      }
+      const rmRoute = e.target.closest('[data-route-rm]');
+      if (rmRoute) {
+        routeIds = routeIds.filter(id => id !== rmRoute.getAttribute('data-route-rm'));
+        renderMap();
+        return;
+      }
+      if (e.target.closest('[data-route-clear]')) {
+        routeIds = [];
+        renderMap();
+        return;
+      }
       const rBtn = e.target.closest('[data-radar-km]');
       if (rBtn) {
         radarKm = parseInt(rBtn.getAttribute('data-radar-km'), 10) || 300;
@@ -267,7 +324,14 @@
       }
       const pin = e.target.closest('[data-pick-dest]');
       if (!pin) return;
-      activeId = pin.getAttribute('data-pick-dest');
+      const pid = pin.getAttribute('data-pick-dest');
+      activeId = pid;
+      if (routeMode) {
+        const idx = routeIds.indexOf(pid);
+        if (idx !== -1) routeIds.splice(idx, 1);
+        else if (routeIds.length < 6) routeIds.push(pid);
+        else CTA.ui.toast('地图连线最多串联 6 站');
+      }
       renderMap();
     });
     svgHost.addEventListener('keydown', e => {

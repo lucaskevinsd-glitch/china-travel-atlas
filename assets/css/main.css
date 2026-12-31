@@ -1323,3 +1323,21 @@ button,a,input,select{touch-action:manipulation}
 .medal-top span{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .medal-card p{margin:4px 0 0;font-size:12.5px;color:var(--ink-soft)}
 @media (max-width:720px){.passport-medals{grid-template-columns:repeat(2,1fr)}}
+
+/* ================= B43 首页 3 步灵感匹配器 + 地图连线选点模式 ================= */
+.matcher-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow-sm)}
+.matcher-controls{display:flex;flex-direction:column;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.matcher-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.matcher-lbl{font-size:13px;font-weight:700;color:var(--muted);min-width:64px}
+.matcher-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 14px;font-size:14px;color:var(--ink-soft)}
+.matcher-meta b{color:var(--brand)}
+.matcher-meta-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.matcher-meta-acts .btn,.matcher-meta-acts .btn-ghost{min-height:36px;padding:6px 14px;font-size:13px;display:inline-flex;align-items:center;text-decoration:none}
+.matcher-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.matcher-grid{grid-template-columns:1fr}}
+.map-route-btn.active{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.map-route-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border:1px solid var(--brand);border-radius:12px;background:var(--surface-2)}
+.map-route-bar[hidden]{display:none}
+.map-route-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.map-route-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.map-route-acts .btn,.map-route-acts .btn-ghost{min-height:34px;padding:5px 12px;font-size:13px;display:inline-flex;align-items:center;text-decoration:none}

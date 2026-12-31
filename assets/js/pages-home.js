@@ -219,6 +219,27 @@
           '<span class="month-cnt">' + sCount[it.s] + ' 处适游</span></a>'
         ).join('') + '</div></div></section>';
 
+      /* —— B43：3 步旅行灵感匹配器（从 150 处正式目的地实时匹配前 3 处并支持一键串联生成行程） —— */
+      html += '<section class="home-band band-surface" id="home-matcher" aria-label="旅行灵感匹配器"><div class="wrap">' +
+        '<div class="band-head"><div><p class="kicker">Trip Matcher · 灵感匹配器</p><h2 class="sec-title">3 步选出你的下一站</h2>' +
+        '<p class="sec-sub">在全站 ' + index.length + ' 处目的地中按风景、时长与季节实时匹配，一键生成逐日路线</p></div></div>' +
+        '<div class="matcher-box">' +
+        '<div class="matcher-controls">' +
+        '<div class="matcher-row"><span class="matcher-lbl">想看风景</span>' +
+        '<button type="button" class="cmd-pill is-now" data-m-theme="nature">自然山水</button>' +
+        '<button type="button" class="cmd-pill" data-m-theme="historic">历史人文</button>' +
+        '<button type="button" class="cmd-pill" data-m-theme="ancient-town">古镇古城</button>' +
+        '<button type="button" class="cmd-pill" data-m-theme="coastal">海岛海岸</button>' +
+        '<button type="button" class="cmd-pill" data-m-theme="mountains">名山徒步</button></div>' +
+        '<div class="matcher-row"><span class="matcher-lbl">游玩时长</span>' +
+        '<button type="button" class="cmd-pill is-now" data-m-days="short">周末 1–2 天</button>' +
+        '<button type="button" class="cmd-pill" data-m-days="medium">小长假 2–3 天</button>' +
+        '<button type="button" class="cmd-pill" data-m-days="long">深度 3 天+</button></div>' +
+        '<div class="matcher-row"><span class="matcher-lbl">出发季节</span>' +
+        SEASONS.map(s => '<button type="button" class="cmd-pill' + (s.id === curSeason ? ' is-now' : '') + '" data-m-season="' + s.id + '">' + s.label + '</button>').join('') +
+        '</div></div>' +
+        '<div id="matcher-stage"></div></div></div></section>';
+
       /* —— 第四屏：编辑精选 Bento（零重复构图，1 巨幅 + 3 精选） —— */
       const feat = CURATED_FEAT_IDS.map(id => byId[id]).filter(Boolean);
       if (feat.length < 4) {
@@ -478,6 +499,54 @@
         provInput.addEventListener('input', function () {
           provGrid.innerHTML = renderRegionCards(curRegion, provInput.value);
         });
+      }
+
+      /* B43：灵感匹配器实时计算与交互 */
+      const matcherBox = body.querySelector('#home-matcher');
+      const matcherStage = body.querySelector('#matcher-stage');
+      if (matcherBox && matcherStage) {
+        const mState = { theme: 'nature', days: 'short', season: curSeason };
+        function matchDays(d, k) {
+          if (!d.suggestedDays) return true;
+          if (k === 'short') return d.suggestedDays.min <= 1 && d.suggestedDays.max <= 2;
+          if (k === 'medium') return d.suggestedDays.max >= 2 && d.suggestedDays.min <= 3;
+          return d.suggestedDays.max >= 3;
+        }
+        function renderMatcher() {
+          const hits = index.filter(d =>
+            (d.themes || []).indexOf(mState.theme) !== -1 &&
+            (d.bestSeasons || []).indexOf(mState.season) !== -1 &&
+            matchDays(d, mState.days)
+          );
+          const picks = (hits.length ? hits : index.filter(d => (d.themes || []).indexOf(mState.theme) !== -1)).slice(0, 3);
+          const planIds = picks.map(d => d.id);
+          const planDays = mState.days === 'short' ? 2 : (mState.days === 'medium' ? 3 : 4);
+          const discUrl = '#/discover?theme=' + encodeURIComponent(mState.theme) + '&season=' + encodeURIComponent(mState.season) + '&days=' + encodeURIComponent(mState.days);
+          matcherStage.innerHTML =
+            '<div class="matcher-meta"><span>' + (hits.length ? '为你精准匹配到 <b>' + hits.length + '</b> 处目的地（精选前 3 处）' : '该组合较稀缺，为你推荐同主题精选目的地') + '</span>' +
+            '<div class="matcher-meta-acts">' +
+            (planIds.length ? '<a class="btn" href="#/planner?dest=' + planIds.map(encodeURIComponent).join(',') + '&days=' + planDays + '&auto=1">一键串联这 ' + planIds.length + ' 处生成行程 →</a>' : '') +
+            '<a class="btn-ghost" href="' + discUrl + '">查看全部匹配</a></div></div>' +
+            '<div class="matcher-grid">' + picks.map(d => {
+              const place = esc(d.province) + (d.city && d.city !== d.province ? ' · ' + esc(d.city) : '');
+              const days = d.suggestedDays ? '建议 ' + d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天' : '';
+              return '<a class="hseason-card" href="#/dest/' + encodeURIComponent(d.id) + '">' +
+                '<div class="hseason-media"><img src="' + esc(d.coverThumb || d.coverFull) + '" alt="' + esc(d.name) + '" decoding="async" loading="lazy" onerror="CTA.imgErr(this,\'card\')">' +
+                (days ? '<span class="hseason-badge">' + esc(days) + '</span>' : '') + '</div>' +
+                '<div class="hseason-body"><b>' + esc(d.name) + '</b><span class="hseason-loc">' + place + '</span>' +
+                '<p>' + esc(trunc(d.summary, 36)) + '</p></div></a>';
+            }).join('') + '</div>';
+        }
+        matcherBox.addEventListener('click', e => {
+          const b = e.target.closest('button[data-m-theme],button[data-m-days],button[data-m-season]');
+          if (!b) return;
+          const attr = b.hasAttribute('data-m-theme') ? 'data-m-theme' : (b.hasAttribute('data-m-days') ? 'data-m-days' : 'data-m-season');
+          const key = attr.replace('data-m-', '');
+          mState[key] = b.getAttribute(attr);
+          matcherBox.querySelectorAll('[' + attr + ']').forEach(x => x.classList.toggle('is-now', x === b));
+          renderMatcher();
+        });
+        renderMatcher();
       }
 
       document.body.classList.remove('home-boot');
