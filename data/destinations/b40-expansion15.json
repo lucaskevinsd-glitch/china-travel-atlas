@@ -1,0 +1,994 @@
+[
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "old-summer-palace",
+    "name": "圆明园遗址公园",
+    "province": "北京市",
+    "city": "北京市",
+    "district": "海淀区",
+    "adcode": "110108",
+    "location": {
+      "lat": 40.0081,
+      "lng": 116.2981,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "nature",
+      "family",
+      "photography"
+    ],
+    "summary": "清代大型皇家园林遗址，由圆明、长春、绮春三园组成，西洋楼大水法断壁残垣与福海荷塘交织出厚重历史感。",
+    "highlights": [
+      "西洋楼大水法与观水法汉白玉石刻遗址",
+      "福海广阔湖面与夏日连片荷花",
+      "深秋金黄银杏大道与全景沙盘展厅"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "西洋楼遗址参观",
+      "福海环湖漫步",
+      "秋季银杏摄影"
+    ],
+    "transportNotes": "北京地铁4号线圆明园站B口出站即达南门（绮春园宫门）。",
+    "seasonNotes": "夏季赏荷、深秋看银杏最为经典，园区面积较大建议预留半天以上。",
+    "source": {
+      "name": "维基百科：圆明园",
+      "url": "https://zh.wikipedia.org/wiki/%E5%9C%86%E6%98%8E%E5%9B%AD",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/old-summer-palace-1.jpg",
+        "thumb": "assets/img/thumb/old-summer-palace-1.jpg",
+        "alt": "北京圆明园西洋楼大水法汉白玉遗址景观",
+        "credit": "颐园居 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Yuanmingyuan_Lantern_Fair_2026-02-17.jpg"
+      },
+      {
+        "src": "assets/img/full/old-summer-palace-2.jpg",
+        "thumb": "assets/img/thumb/old-summer-palace-2.jpg",
+        "alt": "圆明园遗址公园湖岸与古建残迹风光",
+        "credit": "颐园居 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Yuanmingyuan_Spring_Festival_Lantern_Show_20260217.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "confucius-temple-nanjing",
+    "name": "南京夫子庙与秦淮河",
+    "province": "江苏省",
+    "city": "南京市",
+    "district": "秦淮区",
+    "adcode": "320104",
+    "location": {
+      "lat": 32.0211,
+      "lng": 118.7892,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "ancient-town",
+      "family",
+      "photography"
+    ],
+    "summary": "南京十里秦淮核心历史文化街区，大成殿、江南贡院遗址、文德桥与画舫灯影共同演绎六朝古都金陵夜色。",
+    "highlights": [
+      "夜幕下灯火璀璨的秦淮河画舫游船",
+      "中国科举博物馆与江南贡院历史遗存",
+      "大成殿、照壁与乌衣巷古街漫步"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "秦淮河夜游画舫",
+      "中国科举博物馆参观",
+      "老门东与夫子庙古街漫步"
+    ],
+    "transportNotes": "南京地铁3号线夫子庙站或1号线三山街站出站步行约5分钟即达。",
+    "seasonNotes": "傍晚华灯初上至夜间氛围最佳，春节元宵秦淮灯会期间尤为热闹。",
+    "source": {
+      "name": "维基百科：南京夫子庙",
+      "url": "https://zh.wikipedia.org/wiki/%E5%8D%97%E4%BA%AC%E5%A4%AB%E5%AD%90%E5%BA%99",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/confucius-temple-nanjing-1.jpg",
+        "thumb": "assets/img/thumb/confucius-temple-nanjing-1.jpg",
+        "alt": "南京夫子庙秦淮河两岸古建与水面倒影",
+        "credit": "Windmemories / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240824_Former_Site_of_Qinhuai_High_School_01.jpg"
+      },
+      {
+        "src": "assets/img/full/confucius-temple-nanjing-2.jpg",
+        "thumb": "assets/img/thumb/confucius-temple-nanjing-2.jpg",
+        "alt": "夜幕下灯火璀璨的十里秦淮河画舫",
+        "credit": "Windmemories / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240824_Former_Site_of_Qinhuai_High_School_02.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "lingyin-temple",
+    "name": "杭州灵隐寺与飞来峰",
+    "province": "浙江省",
+    "city": "杭州市",
+    "district": "西湖区",
+    "adcode": "330106",
+    "location": {
+      "lat": 30.2408,
+      "lng": 120.1014,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "nature",
+      "mountains"
+    ],
+    "summary": "始建于东晋的江南千年禅宗古刹，背靠北高峰、面朝飞来峰，五代至宋元时期的数百尊石窟摩崖造像珍贵非凡。",
+    "highlights": [
+      "飞来峰五代至元代三百余尊石窟造像",
+      "古木参天的灵隐禅寺大雄宝殿与药师殿",
+      "冷泉溪谷与北高峰登高望西湖"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "飞来峰摩崖石刻参观",
+      "千年古刹静心漫步",
+      "北高峰索道或步行登高"
+    ],
+    "transportNotes": "可乘杭州7路、807路公交或西湖景区接驳线至灵隐站下车步行即达。",
+    "seasonNotes": "四季清幽，清晨入园可避开人流，细雨薄雾中的古刹尤为宁静。",
+    "source": {
+      "name": "维基百科：灵隐寺",
+      "url": "https://zh.wikipedia.org/wiki/%E7%81%B5%E9%9A%90%E5%AF%BA",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/lingyin-temple-1.jpg",
+        "thumb": "assets/img/thumb/lingyin-temple-1.jpg",
+        "alt": "杭州灵隐寺掩映在苍翠古木中的千年殿宇",
+        "credit": "《人民画报》 / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1962-01_1962%E5%B9%B4_%E6%9D%AD%E5%B7%9E%E7%81%B5%E9%9A%90%E9%A3%9E%E6%9D%A5%E5%B3%B0.jpg"
+      },
+      {
+        "src": "assets/img/full/lingyin-temple-2.jpg",
+        "thumb": "assets/img/thumb/lingyin-temple-2.jpg",
+        "alt": "飞来峰溪畔石窟造像与山林古刹风光",
+        "credit": "Windmemories / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20231124_Lingyin_Temple_01.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "yandang-mountain",
+    "name": "雁荡山",
+    "province": "浙江省",
+    "city": "温州市",
+    "district": "乐清市",
+    "adcode": "330382",
+    "location": {
+      "lat": 28.3667,
+      "lng": 121.0833,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "nature",
+      "hiking",
+      "photography"
+    ],
+    "summary": "白垩纪流纹岩古火山地貌奇观与东南第一名山，以灵峰夜景、灵岩飞渡、大龙湫百米飞瀑和方洞绝壁栈道著称。",
+    "highlights": [
+      "落差近两百米的大龙湫奇瀑",
+      "灵峰奇岩剪影与灵岩天柱峰飞渡",
+      "方洞悬崖铁索桥与火山流纹岩峡谷"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 2,
+      "max": 3
+    },
+    "activities": [
+      "大龙湫赏瀑",
+      "灵峰夜景漫游",
+      "方洞绝壁栈道徒步"
+    ],
+    "transportNotes": "乘杭深铁路至雁荡山站，出站换乘景区公交约15分钟进入响岭头游客中心。",
+    "seasonNotes": "春夏雨季大龙湫水量充沛最为壮观，秋季晴朗适合徒步群峰。",
+    "source": {
+      "name": "维基百科：雁荡山",
+      "url": "https://zh.wikipedia.org/wiki/%E9%9B%81%E8%8D%A1%E5%B1%B1",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/yandang-mountain-1.jpg",
+        "thumb": "assets/img/thumb/yandang-mountain-1.jpg",
+        "alt": "浙江雁荡山流纹岩奇峰与峡谷云雾景观",
+        "credit": "江上清风1961 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E5%8A%A0%E6%9D%91%E7%9C%8B%E9%9B%81%E8%8D%A1%E5%B1%B1%E5%A5%87%E5%B3%B0_-_panoramio.jpg"
+      },
+      {
+        "src": "assets/img/full/yandang-mountain-2.jpg",
+        "thumb": "assets/img/thumb/yandang-mountain-2.jpg",
+        "alt": "雁荡山峭壁飞瀑与青山古道风光",
+        "credit": "江上清风1961 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%8D%A7%E9%BE%99%E8%B0%B7%E5%A5%87%E5%B3%B0_-_panoramio.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "mount-jiuhua",
+    "name": "九华山",
+    "province": "安徽省",
+    "city": "池州市",
+    "district": "青阳县",
+    "adcode": "341723",
+    "location": {
+      "lat": 30.4833,
+      "lng": 117.8,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "historic",
+      "hiking",
+      "nature"
+    ],
+    "summary": "中国佛教四大名山之一，九十九座花岗岩奇峰如莲花绽放，化城寺、百岁宫、天台禅寺与高山云海相映成韵。",
+    "highlights": [
+      "九华街古刹群与开山祖寺化城寺",
+      "乘缆车或徒步登临天台峰俯瞰群山云海",
+      "百岁宫悬崖古建与天然睡佛山脊"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 2,
+      "max": 2
+    },
+    "activities": [
+      "九华街古寺巡礼",
+      "天台峰登山观云海",
+      "花台高山步道徒步"
+    ],
+    "transportNotes": "可乘高铁至池州站或九华山站，出站转乘景区直通班车约40分钟抵达游客服务中心。",
+    "seasonNotes": "春秋温和清朗，春季花台山杜鹃盛开，深秋银杏枫叶与古刹黄墙相映。",
+    "source": {
+      "name": "维基百科：九华山",
+      "url": "https://zh.wikipedia.org/wiki/%E4%B9%9D%E5%8D%8E%E5%B1%B1",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/mount-jiuhua-1.jpg",
+        "thumb": "assets/img/thumb/mount-jiuhua-1.jpg",
+        "alt": "安徽九华山莲花奇峰与云雾古刹景观",
+        "credit": "fish4fish / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20120404%E5%AE%89%E5%BE%BD%E4%B9%9D%E5%8D%8E%E5%B1%B1%E4%B8%9C%E9%BA%93%E4%B9%9D%E5%AD%90%E5%B2%A9%E6%99%AF%E5%8C%BA%E5%85%A5%E5%8F%A3%E5%81%9C%E8%BD%A6%E5%9C%BA_-_panoramio.jpg"
+      },
+      {
+        "src": "assets/img/full/mount-jiuhua-2.jpg",
+        "thumb": "assets/img/thumb/mount-jiuhua-2.jpg",
+        "alt": "九华山山间寺院殿宇与苍翠群峰",
+        "credit": "fish4fish / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20120404%E5%AE%89%E5%BE%BD%E4%B9%9D%E5%8D%8E%E5%B1%B1%E4%B8%9C%E9%BA%93%E5%B0%86%E5%86%9B%E6%B9%96%E6%B0%B4%E5%BA%93_-_panoramio.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "mount-wutai",
+    "name": "五台山",
+    "province": "山西省",
+    "city": "忻州市",
+    "district": "五台县",
+    "adcode": "140922",
+    "location": {
+      "lat": 39.0056,
+      "lng": 113.5917,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "historic",
+      "hiking",
+      "photography"
+    ],
+    "summary": "世界文化遗产与华北屋脊，五座平缓高山草甸台顶环抱台怀镇古寺群，显通寺、塔院寺大白塔与唐代木构佛光寺享誉中外。",
+    "highlights": [
+      "台怀镇标志性大白塔与明清古刹群",
+      "黛螺顶登阶俯瞰台怀盆地寺庙全景",
+      "东台望海峰日出与高山草甸牛羊风光"
+    ],
+    "bestSeasons": [
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 2,
+      "max": 3
+    },
+    "activities": [
+      "台怀镇古寺建筑群参观",
+      "五台朝台高山草甸徒步",
+      "夏季清凉避暑摄影"
+    ],
+    "transportNotes": "可从太原乘长途大巴直达五台山，或乘火车至五台山站后换乘景区班车约1小时抵达。",
+    "seasonNotes": "盛夏气候清凉素称“清凉山”，海拔较高昼夜温差显著，夏季亦需备防风保暖外套。",
+    "source": {
+      "name": "维基百科：五台山",
+      "url": "https://zh.wikipedia.org/wiki/%E4%BA%94%E5%8F%B0%E5%B1%B1",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/mount-wutai-1.jpg",
+        "thumb": "assets/img/thumb/mount-wutai-1.jpg",
+        "alt": "山西五台山塔院寺标志性大白塔与古刹群",
+        "credit": "N509FZ / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Administrative_Committee_of_Wutaishan_Scenic_Area_(20240608093410).jpg"
+      },
+      {
+        "src": "assets/img/full/mount-wutai-2.jpg",
+        "thumb": "assets/img/thumb/mount-wutai-2.jpg",
+        "alt": "五台山高山草甸与台怀镇山谷全景",
+        "credit": "N509FZ / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_Paifang_of_Shuxiang_Temple,_Wutaishan_(20240608081824).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "laoshan",
+    "name": "青岛崂山",
+    "province": "山东省",
+    "city": "青岛市",
+    "district": "崂山区",
+    "adcode": "370212",
+    "location": {
+      "lat": 36.1667,
+      "lng": 120.6167,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "coastal",
+      "nature",
+      "hiking"
+    ],
+    "summary": "中国海岸线第一高峰与海上名山，花岗岩奇峰拔海而起，太清宫千年古树、仰口海岸线与九水清溪构成山海奇景。",
+    "highlights": [
+      "濒临黄海的太清宫千年古建与山海公路",
+      "巨峰景区登高远眺山海云雾",
+      "仰口海滨奇岩、青山渔村与九水溪瀑"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "山海环线自驾或游览",
+      "太清宫与青山渔村漫步",
+      "巨峰或九水登山徒步"
+    ],
+    "transportNotes": "青岛地铁4号线大河东站直达崂山游客服务中心，或乘11号线至北九水站。",
+    "seasonNotes": "夏秋海风凉爽、海水蔚蓝，春季山花遍野，晴朗日子最能领略“海上名山第一”气势。",
+    "source": {
+      "name": "维基百科：崂山",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B4%82%E5%B1%B1",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/laoshan-1.jpg",
+        "thumb": "assets/img/thumb/laoshan-1.jpg",
+        "alt": "青岛崂山拔海而起的花岗岩群峰与海岸线",
+        "credit": "Doma-w at English Wikipedia (talk / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2008_Laoshan_Bicycle_Moto_Cross_(BMX)_Venue.JPG"
+      },
+      {
+        "src": "assets/img/full/laoshan-2.jpg",
+        "thumb": "assets/img/thumb/laoshan-2.jpg",
+        "alt": "崂山太清宫山海交汇风光与红瓦渔村",
+        "credit": "Doma-w / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2008_Laoshan_Velodrome.JPG"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "qutang-gorge-baidicheng",
+    "name": "长江三峡·白帝城与瞿塘峡",
+    "province": "重庆市",
+    "city": "重庆市",
+    "district": "奉节县",
+    "adcode": "500236",
+    "location": {
+      "lat": 31.0442,
+      "lng": 109.575,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "historic",
+      "mountains",
+      "photography"
+    ],
+    "summary": "长江三峡之首与“夔门天下雄”所在，白帝城孤岛矗立江心，赤甲山与白盐山夹江对峙构成第五套人民币十元背面实景。",
+    "highlights": [
+      "夔门绝壁夹江对峙的“十元人民币背景”实景",
+      "白帝城托孤堂与历代三峡诗碑林",
+      "登三峡之巅远眺百里瞿塘峡江天画卷"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "白帝城古迹参观与观夔门",
+      "三峡之巅步道登高",
+      "乘船穿行瞿塘峡"
+    ],
+    "transportNotes": "乘郑渝高铁至奉节站，出站换乘景区直通公交约40分钟即可抵达白帝城·瞿塘峡景区。",
+    "seasonNotes": "深秋11月下旬至12月漫山三峡红叶映碧水最为惊艳，春季江水清碧气候宜人。",
+    "source": {
+      "name": "维基百科：瞿塘峡",
+      "url": "https://zh.wikipedia.org/wiki/%E7%9E%BF%E5%A1%98%E5%B3%A1",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/qutang-gorge-baidicheng-1.jpg",
+        "thumb": "assets/img/thumb/qutang-gorge-baidicheng-1.jpg",
+        "alt": "重庆奉节长江三峡瞿塘峡夔门两岸绝壁雄姿",
+        "credit": "Yumeto / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20250523_Watchtower_of_the_Qutang_Pass.jpg"
+      },
+      {
+        "src": "assets/img/full/qutang-gorge-baidicheng-2.jpg",
+        "thumb": "assets/img/thumb/qutang-gorge-baidicheng-2.jpg",
+        "alt": "白帝城江心孤岛与碧绿长江峡谷风光",
+        "credit": "Hugh Llewelyn from Keynsham, UK / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qutang_Gorge_(43588474294).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "stone-forest-shilin",
+    "name": "云南石林",
+    "province": "云南省",
+    "city": "昆明市",
+    "district": "石林彝族自治县",
+    "adcode": "530126",
+    "location": {
+      "lat": 24.8153,
+      "lng": 103.3244,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "family",
+      "photography"
+    ],
+    "summary": "中国南方喀斯特世界自然遗产代表，历经亿万年溶蚀形成的剑状灰岩峰丛拔地而起，素有“天下第一奇观”之称。",
+    "highlights": [
+      "大石林剑峰林立的喀斯特迷宫步道",
+      "小石林池畔“阿诗玛”象形石柱",
+      "望峰亭俯瞰绵延起伏的灰色石海"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "大小石林喀斯特迷宫漫步",
+      "彝族民俗文化体验",
+      "奇岩峰丛地质摄影"
+    ],
+    "transportNotes": "昆明南站乘动车约20分钟达石林西站，出站转乘99路景区直通公交约30分钟即达。",
+    "seasonNotes": "昆明四季如春全年皆宜，晴日蓝天映衬灰白色剑状石林层次最为鲜明。",
+    "source": {
+      "name": "维基百科：石林风景名胜区",
+      "url": "https://zh.wikipedia.org/wiki/%E7%9F%B3%E6%9E%97%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/stone-forest-shilin-1.jpg",
+        "thumb": "assets/img/thumb/stone-forest-shilin-1.jpg",
+        "alt": "云南昆明石林世界自然遗产剑状喀斯特峰丛",
+        "credit": "Dan Lundberg / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1996_-255-36A_Kunming_Stone_Forest_of_Lunan_(40549599533).jpg"
+      },
+      {
+        "src": "assets/img/full/stone-forest-shilin-2.jpg",
+        "thumb": "assets/img/thumb/stone-forest-shilin-2.jpg",
+        "alt": "石林景区碧水倒映灰岩奇峰景观",
+        "credit": "Dan Lundberg / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1996_-256-0_Kunming_Stone_Forest_of_Lunan_(5068479489).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "erhai-lake",
+    "name": "洱海",
+    "province": "云南省",
+    "city": "大理白族自治州",
+    "district": "大理市",
+    "adcode": "532901",
+    "location": {
+      "lat": 25.7833,
+      "lng": 100.1833,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "photography",
+      "family"
+    ],
+    "summary": "云南第二大高原淡水湖，形似人耳静卧苍山脚下，百余公里生态廊道串联喜洲稻田、双廊水岸与白族村落。",
+    "highlights": [
+      "苍山十九峰倒映碧蓝洱海的“风花雪月”画卷",
+      "洱海生态廊道骑行与龙龛码头晨光",
+      "喜洲古镇白族民居与双廊临海风光"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "洱海生态廊道骑行",
+      "环湖自驾观光",
+      "日出红嘴鸥与苍山倒影摄影"
+    ],
+    "transportNotes": "大理站或大理古城均可便捷前往洱海生态廊道各码头，适合租单车骑行或包车环湖。",
+    "seasonNotes": "秋冬晴天率高且冬季可见西伯利亚红嘴鸥，春季油菜花与苍山残雪同框；高原紫外线强注意防晒。",
+    "source": {
+      "name": "维基百科：洱海",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B4%B1%E6%B5%B7",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/erhai-lake-1.jpg",
+        "thumb": "assets/img/thumb/erhai-lake-1.jpg",
+        "alt": "云南大理苍山脚下碧波荡漾的洱海高原湖景",
+        "credit": "Ngguls / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260223_Erhai_Park_in_Dali,_Yunnan.jpg"
+      },
+      {
+        "src": "assets/img/full/erhai-lake-2.jpg",
+        "thumb": "assets/img/thumb/erhai-lake-2.jpg",
+        "alt": "洱海环湖水岸与白族村落晴空倒影",
+        "credit": "Ngguls / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260223_Erhai_Park_in_Dali,_Yunnan_NE.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "tiger-leaping-gorge",
+    "name": "虎跳峡",
+    "province": "云南省",
+    "city": "迪庆藏族自治州",
+    "district": "香格里拉市",
+    "adcode": "533401",
+    "location": {
+      "lat": 27.19,
+      "lng": 100.1189,
+      "coordSystem": "WGS-84"
+    },
+    "type": "natural",
+    "themes": [
+      "nature",
+      "mountains",
+      "hiking",
+      "photography"
+    ],
+    "summary": "夹峙于玉龙雪山与哈巴雪山之间的世界最深峡谷之一，金沙江奔腾咆哮穿石而过，高路徒步线享誉国际户外圈。",
+    "highlights": [
+      "上虎跳江心虎跳石激流咆哮奇观",
+      "高路徒步线俯瞰玉龙十三峰与峡谷深渊",
+      "中虎跳险峻礁石与瀑布峡谷风光"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "上虎跳观景台赏激流",
+      "经典高路峡谷徒步",
+      "雪山与金沙江大峡谷摄影"
+    ],
+    "transportNotes": "位于丽江与香格里拉之间，可从丽江客运站乘班车约2小时至虎跳峡镇，或自驾/包车顺路游览。",
+    "seasonNotes": "春秋少雨路况稳妥最适合高路徒步；夏季丰水期江水最为磅礴，但需留意雨季山体落石提示。",
+    "source": {
+      "name": "维基百科：虎跳峡",
+      "url": "https://zh.wikipedia.org/wiki/%E8%99%8E%E8%B7%B3%E5%B3%A1",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/tiger-leaping-gorge-1.jpg",
+        "thumb": "assets/img/thumb/tiger-leaping-gorge-1.jpg",
+        "alt": "云南金沙江虎跳峡奔腾激流与两岸雪山峡谷",
+        "credit": "Romain Pontida / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Precarious_ladder,_tiger_leaping_gorge,_Yunnan,_China_-_%E8%99%8E%E8%B7%B3%E5%B3%A1%EF%BC%8C%E4%BA%91%E5%8D%97%EF%BC%8C%E4%B8%AD%E5%9B%BD_(10225901515).jpg"
+      },
+      {
+        "src": "assets/img/full/tiger-leaping-gorge-2.jpg",
+        "thumb": "assets/img/thumb/tiger-leaping-gorge-2.jpg",
+        "alt": "虎跳峡高路俯瞰玉龙雪山与深邃江谷",
+        "credit": "jm whalen / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiger_Leaping_Gorge_(6933843627).jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "jiaohe-ruins-turpan",
+    "name": "吐鲁番交河故城",
+    "province": "新疆维吾尔自治区",
+    "city": "吐鲁番市",
+    "district": "高昌区",
+    "adcode": "650402",
+    "location": {
+      "lat": 42.9508,
+      "lng": 89.0636,
+      "coordSystem": "WGS-84"
+    },
+    "type": "historic",
+    "themes": [
+      "historic",
+      "grassland-desert",
+      "photography"
+    ],
+    "summary": "两千年前车师前国都城与丝绸之路世界文化遗产，建于两河交汇的柳叶形黄土高台之上，是世界上保存最完整的生土建筑城市遗址。",
+    "highlights": [
+      "全城自生土崖台向下掏挖而成的奇特城建工艺",
+      "中央大道、大佛寺与官署遗址群",
+      "日落余晖下的苍茫丝路古城剪影"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "生土古城遗址探访",
+      "丝绸之路历史研学",
+      "落日大漠古城摄影"
+    ],
+    "transportNotes": "距吐鲁番市区约10公里，可从吐鲁番北高铁站打车或乘市内公交约20分钟抵达。",
+    "seasonNotes": "春秋气温舒适最为推荐；夏季吐鲁番极度炎热干燥，建议选择清晨或傍晚时段入园并备足饮水。",
+    "source": {
+      "name": "维基百科：交河故城",
+      "url": "https://zh.wikipedia.org/wiki/%E4%BA%A4%E6%B2%B3%E6%95%85%E5%9F%8E",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/jiaohe-ruins-turpan-1.jpg",
+        "thumb": "assets/img/thumb/jiaohe-ruins-turpan-1.jpg",
+        "alt": "新疆吐鲁番交河故城黄土高台上的丝路生土遗址",
+        "credit": "HaziiDozen / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22%E4%B8%9D%E7%BB%B8%E4%B9%8B%E8%B7%AF%EF%BC%9A%E9%95%BF%E5%AE%89%EF%BC%8D%E5%A4%A9%E5%B1%B1%E5%BB%8A%E9%81%93%E7%9A%84%E8%B7%AF%E7%BD%91%22%E2%80%94%E2%80%94%E4%BA%A4%E6%B2%B3%E6%95%85%E5%9F%8E%E7%A2%91.jpg"
+      },
+      {
+        "src": "assets/img/full/jiaohe-ruins-turpan-2.jpg",
+        "thumb": "assets/img/thumb/jiaohe-ruins-turpan-2.jpg",
+        "alt": "交河故城夕阳余晖下的千年城垣与佛塔遗迹",
+        "credit": "Zossolino / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015-09-18-075323_-_Ruinenstadt_Jiaohe.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "rongbuk-everest",
+    "name": "珠穆朗玛峰·绒布寺观景台",
+    "province": "西藏自治区",
+    "city": "日喀则市",
+    "district": "定日县",
+    "adcode": "540223",
+    "location": {
+      "lat": 28.1967,
+      "lng": 86.8275,
+      "coordSystem": "WGS-84"
+    },
+    "type": "mountain",
+    "themes": [
+      "mountains",
+      "nature",
+      "snow",
+      "photography"
+    ],
+    "summary": "海拔约五千一百五十米的绒布寺一带，是仰望世界第一高峰珠穆朗玛峰北坡金字塔形雪峰与日照金山的标志性观景地。",
+    "highlights": [
+      "正面仰望海拔8848.86米珠穆朗玛峰北坡雄姿",
+      "世界海拔最高的寺庙之一绒布寺与白塔",
+      "加乌拉山口同时眺望五座八千米级雪峰"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 2
+    },
+    "activities": [
+      "仰望珠峰日照金山",
+      "绒布寺高原人文观景",
+      "喜马拉雅群峰星空摄影"
+    ],
+    "transportNotes": "通常从拉萨或日喀则自驾、包车经318国道及珠峰盘山公路前往，需提前办理边防证并换乘景区环保车。",
+    "seasonNotes": "4–5月及9–10月云层较少、看到珠峰全貌概率最高；高海拔极寒低氧，务必做好高原适应与防寒准备。",
+    "source": {
+      "name": "维基百科：绒布寺",
+      "url": "https://zh.wikipedia.org/wiki/%E7%BB%92%E5%B8%83%E5%AF%BA",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/rongbuk-everest-1.jpg",
+        "thumb": "assets/img/thumb/rongbuk-everest-1.jpg",
+        "alt": "西藏绒布寺遥望世界第一高峰珠穆朗玛峰北坡",
+        "credit": "Windmemories / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20140507_Rongbuk_Monastery.jpg"
+      },
+      {
+        "src": "assets/img/full/rongbuk-everest-2.jpg",
+        "thumb": "assets/img/thumb/rongbuk-everest-2.jpg",
+        "alt": "晴空下的珠穆朗玛峰冰川雪峰与经幡",
+        "credit": "Original uploader was DamnYankees at en.wikipedia / Wikimedia Commons（本站已缩放）",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:China107.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "kumbum-monastery",
+    "name": "塔尔寺",
+    "province": "青海省",
+    "city": "西宁市",
+    "district": "湟中区",
+    "adcode": "630106",
+    "location": {
+      "lat": 36.4892,
+      "lng": 101.5697,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "photography"
+    ],
+    "summary": "藏传佛教格鲁派六大寺院之一与宗喀巴大师诞生地，汉藏合璧殿宇依山错落，以酥油花、壁画与堆绣“艺术三绝”著称。",
+    "highlights": [
+      "八宝如意塔与金瓦闪耀的大金瓦殿",
+      "酥油花、壁画与堆绣三绝艺术珍品",
+      "转经长廊与庄严的汉藏建筑群"
+    ],
+    "bestSeasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "藏传佛教古建群参观",
+      "欣赏酥油花与堆绣艺术",
+      "西宁周边人文一日游"
+    ],
+    "transportNotes": "距西宁市区约25公里，可乘909路专线公交、打车或包车约40分钟直达。",
+    "seasonNotes": "夏秋气候凉爽舒适，可作为青海湖或甘青大环线的首站人文体验；殿内请遵守礼仪勿随意拍照。",
+    "source": {
+      "name": "维基百科：塔尔寺",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A1%94%E5%B0%94%E5%AF%BA",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/kumbum-monastery-1.jpg",
+        "thumb": "assets/img/thumb/kumbum-monastery-1.jpg",
+        "alt": "青海西宁塔尔寺八宝如意塔与依山殿宇群",
+        "credit": "Charlie fong / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Temple_in_Kumbum_Monastery.jpg"
+      },
+      {
+        "src": "assets/img/full/kumbum-monastery-2.jpg",
+        "thumb": "assets/img/thumb/kumbum-monastery-2.jpg",
+        "alt": "塔尔寺金顶建筑与藏式彩绘廊柱",
+        "credit": "G41rn8 / Wikimedia Commons（本站已缩放）",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:China_May_2007_212.jpg"
+      }
+    ]
+  },
+  {
+    "status": "published",
+    "verifiedAt": "2026-12-31",
+    "id": "kaifeng-qingming-park",
+    "name": "开封清明上河园",
+    "province": "河南省",
+    "city": "开封市",
+    "district": "龙亭区",
+    "adcode": "410202",
+    "location": {
+      "lat": 34.8128,
+      "lng": 114.3375,
+      "coordSystem": "WGS-84"
+    },
+    "type": "cultural",
+    "themes": [
+      "historic",
+      "ancient-town",
+      "family",
+      "photography"
+    ],
+    "summary": "以北宋张择端《清明上河图》为蓝本按一比一比例复原的大型宋代历史文化主题园林，虹桥、汴河、市井百戏重现东京梦华。",
+    "highlights": [
+      "横跨汴河的标志性木构虹桥与游船",
+      "全天候宋代民俗演艺与水战马战实景剧",
+      "拂云阁登高俯瞰北宋园林建筑群与璀璨夜景"
+    ],
+    "bestSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "suggestedDays": {
+      "min": 1,
+      "max": 1
+    },
+    "activities": [
+      "北宋汴京市井风情漫步",
+      "观看实景演艺与夜景灯会",
+      "古风建筑与虹桥摄影"
+    ],
+    "transportNotes": "可乘郑开城际铁路至宋城路站或高铁至开封北站，换乘市内公交或打车约20分钟即达。",
+    "seasonNotes": "春季踏青与秋季开封菊花文化节期间花团锦簇最为出彩，夜间亮灯后的汴河水景尤为迷人。",
+    "source": {
+      "name": "维基百科：清明上河园",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B8%85%E6%98%8E%E4%B8%8A%E6%B2%B3%E5%9B%AD",
+      "retrievedAt": "2026-12-31"
+    },
+    "images": [
+      {
+        "src": "assets/img/full/kaifeng-qingming-park-1.jpg",
+        "thumb": "assets/img/thumb/kaifeng-qingming-park-1.jpg",
+        "alt": "河南开封清明上河园汴河虹桥与仿宋古建群",
+        "credit": "Gary Todd / Wikimedia Commons（本站已缩放）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Millennium_City_Park_Entrance.jpg"
+      },
+      {
+        "src": "assets/img/full/kaifeng-qingming-park-2.jpg",
+        "thumb": "assets/img/thumb/kaifeng-qingming-park-2.jpg",
+        "alt": "清明上河园亭台水榭与北宋园林风光",
+        "credit": "Gary Todd / Wikimedia Commons（本站已缩放）",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2008_Millennium_City_Park.jpg"
+      }
+    ]
+  }
+]

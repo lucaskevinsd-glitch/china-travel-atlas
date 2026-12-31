@@ -61,6 +61,37 @@
   }
  },
  {
+  "id": "mount-jiuhua",
+  "name": "九华山",
+  "province": "安徽省",
+  "city": "池州市",
+  "district": "青阳县",
+  "type": "mountain",
+  "themes": [
+   "mountains",
+   "historic",
+   "hiking",
+   "nature"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 2,
+   "max": 2
+  },
+  "summary": "中国佛教四大名山之一，九十九座花岗岩奇峰如莲花绽放，化城寺、百岁宫、天台禅寺与高山云海相映成韵。",
+  "coverThumb": "assets/img/thumb/mount-jiuhua-1.jpg",
+  "coverFull": "assets/img/full/mount-jiuhua-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 30.4833,
+   "lng": 117.8,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "forbidden-city",
   "name": "故宫博物院",
   "province": "北京市",
@@ -180,6 +211,38 @@
   }
  },
  {
+  "id": "old-summer-palace",
+  "name": "圆明园遗址公园",
+  "province": "北京市",
+  "city": "北京市",
+  "district": "海淀区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "nature",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "清代大型皇家园林遗址，由圆明、长春、绮春三园组成，西洋楼大水法断壁残垣与福海荷塘交织出厚重历史感。",
+  "coverThumb": "assets/img/thumb/old-summer-palace-1.jpg",
+  "coverFull": "assets/img/full/old-summer-palace-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 40.0081,
+   "lng": 116.2981,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "hongya-cave",
   "name": "洪崖洞",
   "province": "重庆市",
@@ -237,6 +300,37 @@
   "location": {
    "lat": 29.4294,
    "lng": 107.8047,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "qutang-gorge-baidicheng",
+  "name": "长江三峡·白帝城与瞿塘峡",
+  "province": "重庆市",
+  "city": "重庆市",
+  "district": "奉节县",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "historic",
+   "mountains",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "长江三峡之首与“夔门天下雄”所在，白帝城孤岛矗立江心，赤甲山与白盐山夹江对峙构成第五套人民币十元背面实景。",
+  "coverThumb": "assets/img/thumb/qutang-gorge-baidicheng-1.jpg",
+  "coverFull": "assets/img/full/qutang-gorge-baidicheng-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 31.0442,
+   "lng": 109.575,
    "coordSystem": "WGS-84"
   }
  },
@@ -876,6 +970,37 @@
   }
  },
  {
+  "id": "kaifeng-qingming-park",
+  "name": "开封清明上河园",
+  "province": "河南省",
+  "city": "开封市",
+  "district": "龙亭区",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "ancient-town",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "以北宋张择端《清明上河图》为蓝本按一比一比例复原的大型宋代历史文化主题园林，虹桥、汴河、市井百戏重现东京梦华。",
+  "coverThumb": "assets/img/thumb/kaifeng-qingming-park-1.jpg",
+  "coverFull": "assets/img/full/kaifeng-qingming-park-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 34.8128,
+   "lng": 114.3375,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "longmen-grottoes",
   "name": "龙门石窟",
   "province": "河南省",
@@ -1355,6 +1480,38 @@
   "location": {
    "lat": 42.0265,
    "lng": 128.0669,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "confucius-temple-nanjing",
+  "name": "南京夫子庙与秦淮河",
+  "province": "江苏省",
+  "city": "南京市",
+  "district": "秦淮区",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "ancient-town",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "南京十里秦淮核心历史文化街区，大成殿、江南贡院遗址、文德桥与画舫灯影共同演绎六朝古都金陵夜色。",
+  "coverThumb": "assets/img/thumb/confucius-temple-nanjing-1.jpg",
+  "coverFull": "assets/img/full/confucius-temple-nanjing-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 32.0211,
+   "lng": 118.7892,
    "coordSystem": "WGS-84"
   }
  },
@@ -1842,6 +1999,36 @@
   }
  },
  {
+  "id": "kumbum-monastery",
+  "name": "塔尔寺",
+  "province": "青海省",
+  "city": "西宁市",
+  "district": "湟中区",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "藏传佛教格鲁派六大寺院之一与宗喀巴大师诞生地，汉藏合璧殿宇依山错落，以酥油花、壁画与堆绣“艺术三绝”著称。",
+  "coverThumb": "assets/img/thumb/kumbum-monastery-1.jpg",
+  "coverFull": "assets/img/full/kumbum-monastery-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 36.4892,
+   "lng": 101.5697,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "penglai-pavilion",
   "name": "蓬莱阁",
   "province": "山东省",
@@ -1904,6 +2091,38 @@
   }
  },
  {
+  "id": "laoshan",
+  "name": "青岛崂山",
+  "province": "山东省",
+  "city": "青岛市",
+  "district": "崂山区",
+  "type": "mountain",
+  "themes": [
+   "mountains",
+   "coastal",
+   "nature",
+   "hiking"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "中国海岸线第一高峰与海上名山，花岗岩奇峰拔海而起，太清宫千年古树、仰口海岸线与九水清溪构成山海奇景。",
+  "coverThumb": "assets/img/thumb/laoshan-1.jpg",
+  "coverFull": "assets/img/full/laoshan-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 36.1667,
+   "lng": 120.6167,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "mount-tai",
   "name": "泰山",
   "province": "山东省",
@@ -1959,6 +2178,37 @@
   "location": {
    "lat": 37.2013,
    "lng": 112.1764,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "mount-wutai",
+  "name": "五台山",
+  "province": "山西省",
+  "city": "忻州市",
+  "district": "五台县",
+  "type": "mountain",
+  "themes": [
+   "mountains",
+   "historic",
+   "hiking",
+   "photography"
+  ],
+  "bestSeasons": [
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 2,
+   "max": 3
+  },
+  "summary": "世界文化遗产与华北屋脊，五座平缓高山草甸台顶环抱台怀镇古寺群，显通寺、塔院寺大白塔与唐代木构佛光寺享誉中外。",
+  "coverThumb": "assets/img/thumb/mount-wutai-1.jpg",
+  "coverFull": "assets/img/full/mount-wutai-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 39.0056,
+   "lng": 113.5917,
    "coordSystem": "WGS-84"
   }
  },
@@ -2560,6 +2810,37 @@
   }
  },
  {
+  "id": "rongbuk-everest",
+  "name": "珠穆朗玛峰·绒布寺观景台",
+  "province": "西藏自治区",
+  "city": "日喀则市",
+  "district": "定日县",
+  "type": "mountain",
+  "themes": [
+   "mountains",
+   "nature",
+   "snow",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "海拔约五千一百五十米的绒布寺一带，是仰望世界第一高峰珠穆朗玛峰北坡金字塔形雪峰与日照金山的标志性观景地。",
+  "coverThumb": "assets/img/thumb/rongbuk-everest-1.jpg",
+  "coverFull": "assets/img/full/rongbuk-everest-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 28.1967,
+   "lng": 86.8275,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "kanas-lake",
   "name": "喀纳斯湖",
   "province": "新疆维吾尔自治区",
@@ -2712,6 +2993,36 @@
   }
  },
  {
+  "id": "jiaohe-ruins-turpan",
+  "name": "吐鲁番交河故城",
+  "province": "新疆维吾尔自治区",
+  "city": "吐鲁番市",
+  "district": "高昌区",
+  "type": "historic",
+  "themes": [
+   "historic",
+   "grassland-desert",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "两千年前车师前国都城与丝绸之路世界文化遗产，建于两河交汇的柳叶形黄土高台之上，是世界上保存最完整的生土建筑城市遗址。",
+  "coverThumb": "assets/img/thumb/jiaohe-ruins-turpan-1.jpg",
+  "coverFull": "assets/img/full/jiaohe-ruins-turpan-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 42.9508,
+   "lng": 89.0636,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
   "id": "dali-ancient-city",
   "name": "大理古城",
   "province": "云南省",
@@ -2738,6 +3049,68 @@
   "location": {
    "lat": 25.698269,
    "lng": 100.162485,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "erhai-lake",
+  "name": "洱海",
+  "province": "云南省",
+  "city": "大理白族自治州",
+  "district": "大理市",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "photography",
+   "family"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "云南第二大高原淡水湖，形似人耳静卧苍山脚下，百余公里生态廊道串联喜洲稻田、双廊水岸与白族村落。",
+  "coverThumb": "assets/img/thumb/erhai-lake-1.jpg",
+  "coverFull": "assets/img/full/erhai-lake-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 25.7833,
+   "lng": 100.1833,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "tiger-leaping-gorge",
+  "name": "虎跳峡",
+  "province": "云南省",
+  "city": "迪庆藏族自治州",
+  "district": "香格里拉市",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "mountains",
+   "hiking",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 2
+  },
+  "summary": "夹峙于玉龙雪山与哈巴雪山之间的世界最深峡谷之一，金沙江奔腾咆哮穿石而过，高路徒步线享誉国际户外圈。",
+  "coverThumb": "assets/img/thumb/tiger-leaping-gorge-1.jpg",
+  "coverFull": "assets/img/full/tiger-leaping-gorge-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 27.19,
+   "lng": 100.1189,
    "coordSystem": "WGS-84"
   }
  },
@@ -2861,6 +3234,68 @@
   "location": {
    "lat": 23.0974614,
    "lng": 102.7844998,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "stone-forest-shilin",
+  "name": "云南石林",
+  "province": "云南省",
+  "city": "昆明市",
+  "district": "石林彝族自治县",
+  "type": "natural",
+  "themes": [
+   "nature",
+   "family",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "中国南方喀斯特世界自然遗产代表，历经亿万年溶蚀形成的剑状灰岩峰丛拔地而起，素有“天下第一奇观”之称。",
+  "coverThumb": "assets/img/thumb/stone-forest-shilin-1.jpg",
+  "coverFull": "assets/img/full/stone-forest-shilin-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 24.8153,
+   "lng": 103.3244,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "lingyin-temple",
+  "name": "杭州灵隐寺与飞来峰",
+  "province": "浙江省",
+  "city": "杭州市",
+  "district": "西湖区",
+  "type": "cultural",
+  "themes": [
+   "historic",
+   "nature",
+   "mountains"
+  ],
+  "bestSeasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "suggestedDays": {
+   "min": 1,
+   "max": 1
+  },
+  "summary": "始建于东晋的江南千年禅宗古刹，背靠北高峰、面朝飞来峰，五代至宋元时期的数百尊石窟摩崖造像珍贵非凡。",
+  "coverThumb": "assets/img/thumb/lingyin-temple-1.jpg",
+  "coverFull": "assets/img/full/lingyin-temple-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 30.2408,
+   "lng": 120.1014,
    "coordSystem": "WGS-84"
   }
  },
@@ -3013,6 +3448,38 @@
   "location": {
    "lat": 30.9436,
    "lng": 120.8922,
+   "coordSystem": "WGS-84"
+  }
+ },
+ {
+  "id": "yandang-mountain",
+  "name": "雁荡山",
+  "province": "浙江省",
+  "city": "温州市",
+  "district": "乐清市",
+  "type": "mountain",
+  "themes": [
+   "mountains",
+   "nature",
+   "hiking",
+   "photography"
+  ],
+  "bestSeasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "suggestedDays": {
+   "min": 2,
+   "max": 3
+  },
+  "summary": "白垩纪流纹岩古火山地貌奇观与东南第一名山，以灵峰夜景、灵岩飞渡、大龙湫百米飞瀑和方洞绝壁栈道著称。",
+  "coverThumb": "assets/img/thumb/yandang-mountain-1.jpg",
+  "coverFull": "assets/img/full/yandang-mountain-1.jpg",
+  "shard": "b40-expansion15",
+  "location": {
+   "lat": 28.3667,
+   "lng": 121.0833,
    "coordSystem": "WGS-84"
   }
  }
