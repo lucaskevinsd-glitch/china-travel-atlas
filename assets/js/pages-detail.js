@@ -113,6 +113,7 @@
       '<button class="fav-btn" data-fav="' + esc(d.id) + '" aria-pressed="' + fav + '">' + (fav ? '⭐ 已收藏' : '☆ 收藏') + '</button>' +
       '<button type="button" class="btn-ghost detail-visit-btn" data-visited="' + esc(d.id) + '" aria-pressed="' + visited + '">' + (visited ? '✓ 已去过' : '○ 标记去过') + '</button>' +
       '<button type="button" class="btn-ghost detail-cmp-btn" data-compare="' + esc(d.id) + '" aria-pressed="false">⇄ 对比</button>' +
+      '<button type="button" class="btn-ghost detail-postcard-btn" data-export-postcard>明信片 (.png)</button>' +
       '<button type="button" class="btn-ghost detail-share-btn" data-share-dest>分享链接</button></div>' +
       '<div class="chip-row">' + (d.themes || []).map(t => '<a class="chip link-chip" href="#/discover?theme=' + encodeURIComponent(t) + '">' + esc((CTA.themeLabels || {})[t] || t) + '</a>').join('') + '</div>' +
       '</header>' +
@@ -175,6 +176,134 @@
           );
         } else {
           CTA.ui.toast('当前浏览器不支持一键复制');
+        }
+      });
+    }
+    /* B45：零依赖 HTML5 Canvas 目的地旅行明信片导出（1200x800 高清 PNG，使用本地同源实拍主图与真实元数据） */
+    const postcardBtn = el.querySelector('[data-export-postcard]');
+    if (postcardBtn) {
+      postcardBtn.addEventListener('click', function () {
+        const c = document.createElement('canvas');
+        c.width = 1200; c.height = 800;
+        const ctx = c.getContext('2d');
+        const isVisNow = CTA.store && typeof CTA.store.isVisited === 'function' ? CTA.store.isVisited(d.id) : false;
+
+        function drawCard(photoImg) {
+          ctx.fillStyle = '#F7F3EA';
+          ctx.fillRect(0, 0, 1200, 800);
+          ctx.strokeStyle = '#DDD5C4';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(24, 24, 1152, 752);
+
+          /* 左侧 700x712 实拍主图（居中 cover 裁切） */
+          const px = 44, py = 44, pw = 700, ph = 712;
+          ctx.save();
+          ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.clip();
+          ctx.fillStyle = '#E6DFD1';
+          ctx.fillRect(px, py, pw, ph);
+          if (photoImg && photoImg.naturalWidth && photoImg.naturalHeight) {
+            const scale = Math.max(pw / photoImg.naturalWidth, ph / photoImg.naturalHeight);
+            const dw = photoImg.naturalWidth * scale;
+            const dh = photoImg.naturalHeight * scale;
+            ctx.drawImage(photoImg, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
+          }
+          ctx.restore();
+
+          /* 右侧杂志明信片文案区 */
+          const rx = 782, rw = 370;
+          ctx.fillStyle = '#9C5622';
+          ctx.font = 'bold 14px sans-serif';
+          ctx.fillText('CHINA TRAVEL ATLAS · POSTCARD', rx, 86);
+
+          ctx.fillStyle = '#1E2A26';
+          ctx.font = 'bold 38px Georgia, serif';
+          const titleLines = [];
+          let tCur = '';
+          for (const ch of String(d.name || '')) {
+            if (ctx.measureText(tCur + ch).width > rw && tCur) { titleLines.push(tCur); tCur = ch; }
+            else tCur += ch;
+          }
+          if (tCur) titleLines.push(tCur);
+          let ty = 142;
+          titleLines.slice(0, 2).forEach(line => { ctx.fillText(line, rx, ty); ty += 48; });
+
+          ctx.fillStyle = '#4B5B54';
+          ctx.font = '18px sans-serif';
+          const locLine = d.province + (d.city && d.city !== d.province ? ' · ' + d.city : '');
+          ctx.fillText(locLine, rx, ty + 6);
+          ty += 42;
+
+          ctx.strokeStyle = '#DDD5C4';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(rx, ty); ctx.lineTo(rx + rw, ty); ctx.stroke();
+          ty += 34;
+
+          /* 真实元数据行：坐标、适游季节、建议天数 */
+          ctx.font = '15px sans-serif';
+          ctx.fillStyle = '#1F5C4D';
+          if (d.location && typeof d.location.lat === 'number') {
+            ctx.fillText('WGS-84 · ' + d.location.lat.toFixed(2) + '°N, ' + d.location.lng.toFixed(2) + '°E', rx, ty);
+            ty += 28;
+          }
+          if (d.bestSeasons && d.bestSeasons.length) {
+            ctx.fillText('适游季节 · ' + d.bestSeasons.map(s => CTA.ui.seasonLabel(s)).join(' / '), rx, ty);
+            ty += 28;
+          }
+          if (d.suggestedDays) {
+            ctx.fillText('建议游玩 · ' + d.suggestedDays.min + '–' + d.suggestedDays.max + ' 天', rx, ty);
+            ty += 38;
+          }
+
+          /* 简介自动换行（最多 6 行） */
+          ctx.fillStyle = '#33413B';
+          ctx.font = '16px sans-serif';
+          const sLines = [];
+          let sCur = '';
+          for (const ch of String(d.summary || '')) {
+            if (ctx.measureText(sCur + ch).width > rw && sCur) { sLines.push(sCur); sCur = ch; }
+            else sCur += ch;
+          }
+          if (sCur) sLines.push(sCur);
+          sLines.slice(0, 6).forEach((line, idx) => {
+            const text = (idx === 5 && sLines.length > 6) ? line.slice(0, -1) + '…' : line;
+            ctx.fillText(text, rx, ty);
+            ty += 28;
+          });
+
+          /* 右下角邮戳印章 */
+          ctx.save();
+          ctx.translate(1070, 668);
+          ctx.rotate(-0.14);
+          ctx.strokeStyle = isVisNow ? '#B8841E' : '#1F5C4D';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = isVisNow ? '#9A6E12' : '#1F5C4D';
+          ctx.font = 'bold 14px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(isVisNow ? '★ 已去过' : '中国图鉴', 0, -4);
+          ctx.font = '11px sans-serif';
+          ctx.fillText(new Date().toISOString().slice(0, 10), 0, 16);
+          ctx.restore();
+
+          ctx.fillStyle = '#6B7A74';
+          ctx.font = '13px sans-serif';
+          ctx.fillText('中国旅行图鉴 · China Travel Atlas', rx, 746);
+
+          const a = document.createElement('a');
+          a.href = c.toDataURL('image/png');
+          a.download = 'postcard-' + d.id + '.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          CTA.ui.toast('已生成「' + d.name + '」旅行明信片 (.png)');
+        }
+
+        if (imgs.length && imgs[0].src) {
+          const im = new Image();
+          im.onload = () => drawCard(im);
+          im.onerror = () => drawCard(null);
+          im.src = imgs[0].src;
+        } else {
+          drawCard(null);
         }
       });
     }

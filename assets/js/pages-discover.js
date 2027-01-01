@@ -143,25 +143,36 @@
       quickEl.querySelectorAll('.theme-quick-chip').forEach(b =>
         b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === cur)));
     }
-    /* B6-B3：结果排序——仅视图内排序，不进 URL、不改数据顺序、不改“筛选首选”band（band 仍取索引首条）。
-       sortMode 为本页会话内状态，筛选变化后保留。 */
+    /* B6-B3 + B45：结果排序与“仅看未去过”——视图内状态，筛选变化后保留。 */
     let sortMode = 'index';
     let viewMode = 'grid';
+    let unvisitedOnly = false;
     let lastResults = null;
+    function applyUnvisited(arr) {
+      if (!unvisitedOnly || !CTA.store || typeof CTA.store.getVisited !== 'function') return (arr || []).slice();
+      const vis = new Set(CTA.store.getVisited());
+      return (arr || []).filter(d => !vis.has(d.id));
+    }
     function sortList(arr) {
       const out = (arr || []).slice();
       if (sortMode === 'name') out.sort((a, b) => String(a.name).localeCompare(String(b.name), 'zh'));
       else if (sortMode === 'province') out.sort((a, b) => String(a.province).localeCompare(String(b.province), 'zh') || String(a.name).localeCompare(String(b.name), 'zh'));
+      else if (sortMode === 'days-asc') out.sort((a, b) => ((a.suggestedDays && a.suggestedDays.min) || 99) - ((b.suggestedDays && b.suggestedDays.min) || 99) || ((a.suggestedDays && a.suggestedDays.max) || 99) - ((b.suggestedDays && b.suggestedDays.max) || 99));
+      else if (sortMode === 'days-desc') out.sort((a, b) => ((b.suggestedDays && b.suggestedDays.max) || 0) - ((a.suggestedDays && a.suggestedDays.max) || 0) || ((b.suggestedDays && b.suggestedDays.min) || 0) - ((a.suggestedDays && a.suggestedDays.min) || 0));
       return out;
     }
     function sortSelectHtml() {
+      const visCnt = (CTA.store && typeof CTA.store.getVisited === 'function') ? CTA.store.getVisited().length : 0;
       return '<span class="disc-view-tools">' +
+        (visCnt ? '<button type="button" class="disc-tool-btn' + (unvisitedOnly ? ' active' : '') + '" data-unvisited-only aria-pressed="' + unvisitedOnly + '" title="隐藏旅行护照中已标记去过的目的地">' + (unvisitedOnly ? '✓ 仅看未去过' : '仅看未去过') + '</button>' : '') +
         '<button type="button" class="disc-tool-btn" data-random-dest title="从当前列表中随机挑选一处目的地">随机去一处</button>' +
         '<span class="disc-view-seg" role="group" aria-label="视图切换">' +
         '<button type="button" class="disc-view-btn' + (viewMode === 'grid' ? ' active' : '') + '" data-view-mode="grid" aria-pressed="' + (viewMode === 'grid') + '">画报</button>' +
         '<button type="button" class="disc-view-btn' + (viewMode === 'list' ? ' active' : '') + '" data-view-mode="list" aria-pressed="' + (viewMode === 'list') + '">清单</button></span>' +
         '<label class="disc-sort">排序 <select id="disc-sort">' +
         '<option value="index"' + (sortMode === 'index' ? ' selected' : '') + '>默认顺序</option>' +
+        '<option value="days-asc"' + (sortMode === 'days-asc' ? ' selected' : '') + '>天数：短→长</option>' +
+        '<option value="days-desc"' + (sortMode === 'days-desc' ? ' selected' : '') + '>天数：长→短</option>' +
         '<option value="name"' + (sortMode === 'name' ? ' selected' : '') + '>按名称</option>' +
         '<option value="province"' + (sortMode === 'province' ? ' selected' : '') + '>按省份</option></select></label></span>';
     }
@@ -347,6 +358,7 @@
         const bucket = DAYS_BUCKETS.find(b => b.id === daysFilter);
         if (bucket) list = list.filter(bucket.match);
       }
+      list = applyUnvisited(list);
       lastResults = list;
       const band = bandHtml(list[0], '筛选首选', false);
       let more = '';
@@ -385,12 +397,15 @@
       const fun = funGrid();
       if (fun) parts.push('<section class="disc-mod" id="disc-sec-fun" aria-label="趣味探索">' +
         modHead('EXPLORE · 趣味探索', '不知道去哪？从一个问题开始', '四个问题，通向四个主题筛选。') + fun + '</section>');
-      /* B6-B3：无筛选灵感视图的“全部目的地”同样提供排序（与结果视图同一控件与状态源）；排序只重排本区网格。 */
-      lastResults = index.slice();
+      /* B6-B3 + B45：无筛选灵感视图的“全部目的地”同样提供排序与“仅看未去过”筛选。 */
+      const allShown = applyUnvisited(index);
+      lastResults = allShown;
       parts.push('<section class="disc-mod" id="disc-sec-all" aria-label="全部目的地">' +
         modHead('ALL · 全部目的地', '全部目的地', '共 ' + index.length + ' 个目的地，覆盖 31 个省级地区。') +
-        '<p class="muted disc-result-meta"><span>共 ' + index.length + ' 个目的地</span>' + sortSelectHtml() + '</p>' +
-        '<div class="card-grid' + (viewMode === 'list' ? ' is-compact' : '') + '">' + sortList(index).map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('') + '</div></section>');
+        '<p class="muted disc-result-meta"><span>' + (unvisitedOnly ? '未去过 ' + allShown.length + ' / ' + index.length + ' 个目的地' : '共 ' + index.length + ' 个目的地') + '</span>' + sortSelectHtml() + '</p>' +
+        (allShown.length
+          ? '<div class="card-grid' + (viewMode === 'list' ? ' is-compact' : '') + '">' + sortList(allShown).map(d => CTA.ui.destCard(d, { no: noOf(d) })).join('') + '</div>'
+          : '<p class="muted">恭喜！当前全部目的地都已在你的旅行护照中点亮。</p>') + '</section>');
       /* B6-B1：本页导航——只列实际存在的模块；按钮滚动，不改 hash，不触发路由。 */
       const navItems = [['disc-sec-featured', '今日精选']];
       if (seasonal) navItems.push(['disc-sec-season', '当季旅行']);
@@ -442,6 +457,8 @@
       }
       const next = e.target.closest('[data-next-featured]');
       if (next) { featOffset = (featOffset + 1) % FEATURED_IDS.length; render(); return; }
+      const unvisBtn = e.target.closest('[data-unvisited-only]');
+      if (unvisBtn) { unvisitedOnly = !unvisitedOnly; render(); return; }
       const randBtn = e.target.closest('[data-random-dest]');
       if (randBtn) {
         const pool = (lastResults && lastResults.length) ? lastResults : index;

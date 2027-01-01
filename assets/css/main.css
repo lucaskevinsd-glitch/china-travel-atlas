@@ -1361,3 +1361,4 @@ button,a,input,select{touch-action:manipulation}
 .prov-pill.is-complete{border-width:1.5px;box-shadow:0 2px 8px rgba(212,160,55,.18)}
 #pin-sort-geo{border-color:var(--brand);color:var(--brand)}
 #pin-sort-geo:hover{background:var(--brand);color:var(--brand-ink)}
+.disc-tool-btn.active{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
