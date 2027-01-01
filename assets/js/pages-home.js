@@ -14,11 +14,14 @@
   ];
   /* 编辑精选：精选 4 处高辨识度户外名胜，与上方主题卡零重复 */
   const CURATED_FEAT_IDS = ['li-river', 'potala-palace', 'kanas-lake', 'zhangye-danxia'];
-  /* 经典路线模板：均指向正式已发布 ID，一键带入规划器 */
+  /* 经典路线模板：均指向正式已发布 ID，一键带入规划器（B46 扩充至 6 条覆盖华东/西南/华北/西北/华南） */
   const HOME_ROUTES = [
     { title: '江南诗画 3 日', tag: '水乡园林', days: 3, coverId: 'west-lake-hangzhou', ids: ['west-lake-hangzhou', 'wuzhen', 'suzhou-humble-garden'], stops: '杭州西湖 → 乌镇 → 拙政园' },
     { title: '川西秘境 5 日', tag: '高原彩林', days: 5, coverId: 'jiuzhaigou', ids: ['jiuzhaigou', 'daocheng-yading'], stops: '九寨沟 → 稻城亚丁' },
     { title: '古都人文 4 日', tag: '千年文脉', days: 4, coverId: 'terracotta-army', ids: ['forbidden-city', 'pingyao-ancient-city', 'terracotta-army'], stops: '故宫 → 平遥古城 → 兵马俑' },
+    { title: '丝路河西 5 日', tag: '大漠丹霞', days: 5, coverId: 'zhangye-danxia', ids: ['zhangye-danxia', 'mingsha-crescent-lake', 'mogao-caves'], stops: '张掖丹霞 → 鸣沙山月牙泉 → 莫高窟' },
+    { title: '桂北山水 4 日', tag: '喀斯特田园', days: 4, coverId: 'li-river', ids: ['li-river', 'yangshuo-west-street', 'longji-rice-terraces'], stops: '漓江 → 阳朔十里画廊 → 龙脊梯田' },
+    { title: '滇西北秘境 5 日', tag: '雪山古城', days: 5, coverId: 'dali-ancient-city', ids: ['dali-ancient-city', 'lijiang-old-town', 'potatso-national-park'], stops: '大理古城 → 丽江古城 → 普达措' },
   ];
   /* 中国七大地理分区（覆盖全部 31 省，替代冗长电话簿列表） */
   const REGIONS = [

@@ -52,6 +52,7 @@
       '<label>适宜季节<select id="map-season"><option value="">不限季节</option><option value="spring">春季</option><option value="summer">夏季</option><option value="autumn">秋季</option><option value="winter">冬季</option></select></label>' +
       '<label>足迹状态<select id="map-visited"><option value="">全部</option><option value="visited">仅看已去过</option><option value="unvisited">仅看待探索</option></select></label>' +
       '<div class="map-stat-pill" id="map-count">加载中…</div></div>' +
+      '<div class="map-region-pills" id="map-region-pills" role="group" aria-label="按中国七大地理大区快捷切换"></div>' +
       '<div class="passport-bar" id="map-passport" aria-label="旅行护照进度"></div>' +
       '<div class="map-layout">' +
       '<div class="map-canvas-card"><div id="map-svg-host"></div>' +
@@ -95,10 +96,22 @@
     const seasonSel = el.querySelector('#map-season');
     const visitSel = el.querySelector('#map-visited');
     const countEl = el.querySelector('#map-count');
+    const regionPillsEl = el.querySelector('#map-region-pills');
     const passportEl = el.querySelector('#map-passport');
     const svgHost = el.querySelector('#map-svg-host');
     const previewEl = el.querySelector('#map-preview');
     const tipEl = el.querySelector('#map-hover-tip');
+
+    /* B46：中国七大地理大区快捷切换胶囊条（附实时收录景点数） */
+    function renderRegionPills() {
+      if (!regionPillsEl) return;
+      const cur = regSel.value;
+      regionPillsEl.innerHTML = REGIONS.map(r => {
+        const cnt = r.provs ? index.filter(d => r.provs.indexOf(d.province) !== -1).length : index.length;
+        return '<button type="button" class="theme-quick-chip" data-map-reg="' + esc(r.id) + '" aria-pressed="' + (cur === r.id) + '">' +
+          esc(r.label) + ' · ' + cnt + '</button>';
+      }).join('');
+    }
 
     function visitedSet() {
       const arr = CTA.store && typeof CTA.store.getVisited === 'function' ? CTA.store.getVisited() : [];
@@ -204,6 +217,7 @@
         radarSvg = '<ellipse cx="' + ap.x + '" cy="' + ap.y + '" rx="' + rx + '" ry="' + ry + '" fill="rgba(31,92,77,.07)" stroke="var(--brand)" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.7"/>' + links;
       }
       const vSet = visitedSet();
+      renderRegionPills();
       renderPassport();
       const dots = index.map(d => {
         const p = project(d.location.lat, d.location.lng);
@@ -238,7 +252,9 @@
           routeBarEl.hidden = false;
           routeBarEl.innerHTML = '<div class="map-route-chips"><strong>已连线 ' + routePts.length + ' 站</strong><span class="muted">（直线跨度约 ' + Math.round(totalKm) + ' km）</span>' +
             routePts.map((d, k) => '<span class="cmp-chip">' + (k + 1) + '. ' + esc(d.name) + '<button type="button" data-route-rm="' + esc(d.id) + '" aria-label="移除">×</button></span>').join('') +
-            '</div><div class="map-route-acts"><button type="button" class="btn-ghost" data-route-clear>清空</button>' +
+            '</div><div class="map-route-acts">' +
+            (routePts.length >= 3 && CTA.plannerGeo && typeof CTA.plannerGeo.optimizePinOrder === 'function' ? '<button type="button" class="btn-ghost" data-route-opt title="以第 1 站为起点，按直线距离顺路优化连线">顺路优化连线</button>' : '') +
+            '<button type="button" class="btn-ghost" data-route-clear>清空</button>' +
             '<a class="btn" href="#/planner?dest=' + routePts.map(d => encodeURIComponent(d.id)).join(',') + '&days=' + Math.max(3, routePts.length) + '&auto=1">生成这条路线行程 →</a></div>';
         }
       } else if (routeBarEl) {
@@ -280,6 +296,12 @@
       window.removeEventListener('hashchange', cleanupVis);
     });
     el.addEventListener('click', e => {
+      const regPill = e.target.closest('[data-map-reg]');
+      if (regPill) {
+        regSel.value = regPill.getAttribute('data-map-reg') || '';
+        renderMap();
+        return;
+      }
       const toggleRouteBtn = e.target.closest('[data-toggle-route]');
       if (toggleRouteBtn) {
         routeMode = !routeMode;
@@ -287,6 +309,21 @@
         toggleRouteBtn.setAttribute('aria-pressed', String(routeMode));
         toggleRouteBtn.textContent = routeMode ? '✓ 退出连线模式' : '✦ 地图连线选点';
         renderMap();
+        return;
+      }
+      if (e.target.closest('[data-route-opt]')) {
+        if (routeIds.length >= 3 && CTA.plannerGeo && typeof CTA.plannerGeo.optimizePinOrder === 'function') {
+          const cmap = {};
+          index.forEach(d => { cmap[d.id] = d.location; });
+          const res = CTA.plannerGeo.optimizePinOrder(routeIds, cmap);
+          if (res.changed && res.savedKm > 0) {
+            routeIds = res.order;
+            renderMap();
+            CTA.ui.toast('已按直线距离优化地图连线（约减少 ' + res.savedKm + ' km 跨度）');
+          } else {
+            CTA.ui.toast('当前地图连线顺序已基本顺路');
+          }
+        }
         return;
       }
       const rmRoute = e.target.closest('[data-route-rm]');

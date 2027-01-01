@@ -1362,3 +1362,4 @@ button,a,input,select{touch-action:manipulation}
 #pin-sort-geo{border-color:var(--brand);color:var(--brand)}
 #pin-sort-geo:hover{background:var(--brand);color:var(--brand-ink)}
 .disc-tool-btn.active{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.map-region-pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
